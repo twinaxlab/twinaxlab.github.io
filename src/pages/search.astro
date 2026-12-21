@@ -1,0 +1,47 @@
+---
+import Page from "../layouts/Page.astro";
+import { to } from "../site.mjs";
+---
+<Page title="Search: twinax lab" description="Search the features, labs and documentation of twinax lab.">
+  <div class="wrap find" data-pagefind-ignore data-index={to("pagefind/pagefind.js")}>
+    <h1>Search</h1>
+    <form role="search"><label class="sr" for="q">Search the site</label><input id="q" name="q" type="search" autocomplete="off" spellcheck="false" autofocus /></form>
+    <p role="status" data-said></p>
+    <ol data-results></ol>
+    <noscript><p>Search needs JavaScript. The <a class="link" href={to("docs/")}>documentation</a> lists every page.</p></noscript>
+  </div>
+</Page>
+<style>
+  .find { padding-block: clamp(48px, 5.6vw, 80px) 120px; min-height: 70vh; max-width: 860px; }
+  h1 { font: 700 clamp(2.375rem, 1.2rem + 3.2vw, 3.75rem)/1.08 var(--display); letter-spacing: -.02em; }
+  input { width: 100%; margin-top: 28px; min-height: 64px; padding: 0 22px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: 1.375rem; }
+  [data-said] { margin-top: 20px; min-height: 1.6em; color: var(--text-2); }
+  ol { list-style: none; margin: 0; padding: 0; } ol :global(li) { padding: 24px 0; border-bottom: 1px solid var(--line); }
+  ol :global(a) { font: 650 1.5rem/1.3 var(--display); color: var(--accent); text-decoration: none; } ol :global(a:hover) { color: var(--accent-hover); }
+  ol :global(p) { margin-top: 8px; color: var(--text-2); font-size: 1.125rem; } ol :global(mark) { background: none; color: var(--text); font-weight: 600; }
+</style>
+<script>
+  const box = document.querySelector<HTMLElement>("[data-index]")!, input = box.querySelector("input")!, said = box.querySelector("[data-said]")!, list = box.querySelector("[data-results]")!;
+  let index: any, n = 0;
+  async function search() {
+    const q = input.value.trim(), mine = ++n;
+    history.replaceState(null, "", q ? `?q=${encodeURIComponent(q)}` : location.pathname);
+    if (!q) { list.replaceChildren(); said.textContent = ""; return; }
+    try {
+      index ??= await import(/* @vite-ignore */ box.dataset.index!);
+      const got = await index.search(q), top = await Promise.all(got.results.slice(0, 12).map((r: any) => r.data()));
+      if (mine !== n) return;
+      said.textContent = got.results.length ? `${got.results.length} ${got.results.length === 1 ? "page" : "pages"}` : `Nothing found for "${q}".`;
+      list.replaceChildren(...top.map((d: any) => {
+        const li = document.createElement("li"), a = document.createElement("a"), p = document.createElement("p");
+        a.href = d.url; a.textContent = d.meta.title.replace(/: twinax lab$/, ""); p.innerHTML = d.excerpt; li.append(a, p);
+        return li;
+      }));
+    } catch { index = undefined; said.textContent = "Search could not be loaded. Check the connection and try again."; }
+  }
+  let wait: number;
+  input.addEventListener("input", () => { clearTimeout(wait); wait = window.setTimeout(search, 120); });
+  box.querySelector("form")!.addEventListener("submit", (e) => { e.preventDefault(); search(); });
+  const asked = new URLSearchParams(location.search).get("q");
+  if (asked) { input.value = asked; search(); }
+</script>

@@ -1,0 +1,23 @@
+---
+// A picture of the real app from src/assets/shots, in the sizes a screen needs. A name without a file stops the build.
+// It opens at full size; on a phone the part that matters is shown at a size one can read. inLink: it already sits in a link.
+import { getImage } from "astro:assets";
+const { name, alt, dir = "shots", sizes = dir === "shots" ? "(max-width: 599px) 150vw, (max-width: 1440px) 90vw, 1280px" : "(max-width: 1440px) 90vw, 1280px", eager = false, inLink = dir !== "shots", class: cls } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/{shots,labs}/*.png", { eager: true });
+const src = files[`../assets/${dir}/${name}.png`]?.default;
+if (!src && !process.env.SITE_DRAFT) throw new Error(`no picture src/assets/${dir}/${name}.png`);
+const widths = src ? [...new Set([480, 800, 1200, 1680, 2400, src.width].filter((w) => w <= src.width))] : [];
+const focus = { consoles: "right", "console-record": "right", screen: "right", placement: "right", capture: "left", machines: "left", people: "left", "labs-page": "left", images: "left", export: "left", "add-device": "left", migrate: "42%" }[name as string] ?? "center";
+const Box = inLink ? "span" : "a";
+const set = await Promise.all(widths.map((width) => getImage({ src: src!, width, format: "webp", quality: 86 })));
+---
+{src
+  ? <Box class="box" {...(inLink ? {} : { href: set.at(-1)!.src, title: "Open the picture at full size" })}><img class:list={["shot", dir === "shots" && "app", cls]} style={dir === "shots" ? `object-position: ${focus}` : `--w: ${src.width}`} src={set[Math.min(2, set.length - 1)].src} srcset={set.map((i, n) => `${i.src} ${widths[n]}w`).join(", ")} {sizes} width={src.width} height={src.height} {alt} loading={eager ? "eager" : "lazy"} decoding="async" /></Box>
+  : <div class:list={["shot", "todo", cls]}>{name}</div>}
+
+<style>
+  .shot { width: 100%; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #0d171d; }
+  .box { display: contents; } a.box { display: block; cursor: zoom-in; }
+  @media (max-width: 599px) { .app { aspect-ratio: 1; object-fit: cover; } }
+  .todo { display: grid; place-items: center; aspect-ratio: 16 / 9; color: var(--text-2); }
+</style>

@@ -1,0 +1,32 @@
+---
+import Page from "../../layouts/Page.astro";
+import Shot from "../../components/Shot.astro";
+import { features } from "../../data/features.mjs";
+import { to } from "../../site.mjs";
+---
+<Page title="Features: twinax lab" description="Topology editor, consoles, packet capture, cable conditions, startup configs, workbooks, save points, cluster, roles, import and API.">
+  <header class="page-head wrap">
+    <h1>Features</h1>
+    <p>What you can do with a lab, from drawing it to handing it to someone else.</p>
+  </header>
+  <ul class="wrap list">
+    {features.map((f, i) => (
+      <li>
+        <a href={to(`features/${f.slug}/`)}>
+          <Shot name={f.shot} alt="" inLink eager={i < 2} sizes="(max-width: 767px) 90vw, 620px" />
+          <h2>{f.name}</h2>
+        </a>
+        <p>{f.line}</p>
+      </li>
+    ))}
+  </ul>
+</Page>
+
+<style>
+  .list { display: grid; grid-template-columns: 1fr 1fr; gap: 72px 40px; padding-bottom: 120px; }
+  a { display: block; text-decoration: none; }
+  a :global(.shot) { aspect-ratio: 16 / 10; object-fit: contain; }
+  h2 { margin-top: 24px; font-size: 1.875rem; transition: color .15s ease-out; } a:hover h2 { color: var(--accent); }
+  p { margin-top: 8px; color: var(--text-2); }
+  @media (max-width: 767px) { .list { grid-template-columns: 1fr; gap: 56px; } }
+</style>

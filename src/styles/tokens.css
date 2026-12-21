@@ -1,0 +1,21 @@
+/* The app's dark theme (eveplus/app/src/ds/tokens.css), so the site and the product are one thing. */
+@font-face { font-family: "Red Hat Display"; src: url("../assets/fonts/RedHatDisplay-var-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Red Hat Text"; src: url("../assets/fonts/RedHatText-var-latin.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/JetBrainsMono-400-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --ground: #0b1419; --raised: #132028; --line: #20313b; --line-strong: #324651;
+  --text: #dfe8ed; --text-2: #a3b4be; --code: #0d171d;
+  --accent: #6db4d6; --accent-hover: #8cc6e2; --on-accent: #08161d;
+  --display: "Red Hat Display", system-ui, sans-serif;
+  --body: "Red Hat Text", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --bar: 80px; --edge: clamp(20px, 5vw, 80px); --radius: 8px;
+}
+:root[data-theme="light"] {   /* the documentation only */
+  color-scheme: light;
+  --ground: #fafbfc; --raised: #eff2f4; --line: #dbe1e6; --line-strong: #bfc9d1;
+  --text: #16232b; --text-2: #4b5a65; --code: #f1f4f6;
+  --accent: #1f5671; --accent-hover: #1b4c65; --on-accent: #ffffff;
+}

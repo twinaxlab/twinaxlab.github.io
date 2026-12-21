@@ -1,0 +1,9 @@
+---
+import Page from "./Page.astro";
+const { title, line, description = line } = Astro.props;
+---
+<Page title={`${title}: twinax lab`} {description}>
+  <header class="page-head wrap"><h1>{title}</h1><p>{line}</p></header>
+  <div class="wrap"><div class="prose"><slot /></div></div>
+</Page>
+<style>.prose { padding-bottom: 120px; } .prose > :global(h2:first-child) { margin-top: 0; }</style>

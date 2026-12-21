@@ -1,0 +1,44 @@
+[
+ {
+  "name": "twinax-agent-0.9.5-1.noarch.rpm",
+  "part": "machine",
+  "kind": "rpm",
+  "size": 2801622,
+  "sha256": "9f7b6677a67779f73fcacbccd21f43fc02cee359e442fef7d8e6958e49d9b2ab"
+ },
+ {
+  "name": "twinax-agent-0.9.5.tar.gz",
+  "part": "machine",
+  "kind": "tar",
+  "size": 4415138,
+  "sha256": "697a8bfd2286a55ff709d98aec11c52aeeb242409c57770d7cad668d2e99ae33"
+ },
+ {
+  "name": "twinax-agent_0.9.5_all.deb",
+  "part": "machine",
+  "kind": "deb",
+  "size": 2668140,
+  "sha256": "f2b18d3f167b04902c85988e19e27f6c5660f80e103026eee45422bb8e8b58dd"
+ },
+ {
+  "name": "twinax-master-0.4.0-1.noarch.rpm",
+  "part": "server",
+  "kind": "rpm",
+  "size": 4733091,
+  "sha256": "5e2a9d41121d393fc839dee01574e2fe55ff212c71fd0ae7c55d4d4267fe32c3"
+ },
+ {
+  "name": "twinax-master-0.4.0.tar.gz",
+  "part": "server",
+  "kind": "tar",
+  "size": 6513248,
+  "sha256": "ad46c34d0d3450a2d365aa1da16aecce77cd3d7e6067a4ffab58f16666ce73b3"
+ },
+ {
+  "name": "twinax-master_0.4.0_all.deb",
+  "part": "server",
+  "kind": "deb",
+  "size": 4341552,
+  "sha256": "e021efd2c4ab4cdc7523a85bb97687bbe56fad0a4d3b6a482bc600134fbc55d5"
+ }
+]

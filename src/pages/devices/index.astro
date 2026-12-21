@@ -1,0 +1,92 @@
+---
+import Page from "../../layouts/Page.astro";
+import devices from "../../data/devices.json";
+import { to } from "../../site.mjs";
+const vendors = [...new Set(devices.map((d) => d.vendor))], types = [...new Set(devices.map((d) => d.type))].sort();
+const gb = (mb) => (mb == null ? "" : mb >= 1024 ? `${+(mb / 1024).toFixed(1)} GB` : `${mb} MB`);
+const ready = [["FRRouting router", "OSPF, BGP, IS-IS, VRRP and more in a container"], ["Linux host", "Debian 12 with cloud-init"], ["PC", "Simulated PC with ping, trace and DHCP"],
+  ["Ethernet switch", "Access, trunk and dot1q tunnel ports"], ["Ethernet hub", "Every port sees every frame"], ["Frame Relay and ATM switches", "For serial WAN labs"],
+  ["DNS server", "dnsmasq"], ["RADIUS server", "FreeRADIUS"], ["Syslog server", "rsyslog"]];
+---
+<Page title="Devices: twinax lab" description="Every device definition in twinax lab, with memory, processors, ports, console and startup config support.">
+  <header class="page-head wrap">
+    <h1>Devices</h1>
+    <p>{devices.length} device definitions for the images you own, and a set of devices that need no vendor image.</p>
+  </header>
+
+  <section class="wrap">
+    <h2>Ready to use</h2>
+    <dl class="ready">{ready.map(([n, w]) => <div><dt>{n}</dt><dd>{w}</dd></div>)}</dl>
+  </section>
+
+  <section class="section wrap">
+    <h2>With your image</h2>
+    <p class="text under">The columns show the starting values. You can change them on each device. Tested means we have started that image on twinax lab ourselves. <a class="link" href={to("docs/images/names/")}>How to name an image</a></p>
+    <form class="filter" data-filter hidden>
+      <label><span>Name</span><input type="search" name="q" autocomplete="off" spellcheck="false" /></label>
+      <label><span>Vendor</span><select name="vendor"><option value="">All vendors</option>{vendors.map((v) => <option>{v}</option>)}</select></label>
+      <label><span>Type</span><select name="type"><option value="">All types</option>{types.map((t) => <option>{t}</option>)}</select></label>
+      <label class="check"><input type="checkbox" name="tested" value="1" />Tested only</label>
+      <p role="status" data-count></p>
+    </form>
+    <div class="scroll" tabindex="0" role="region" aria-label="Device definitions">
+      <table data-table>
+        <thead><tr><th scope="col">Device</th><th scope="col">Type</th><th scope="col">Memory</th><th scope="col">CPU</th><th scope="col">Ports</th><th scope="col">Console</th><th scope="col">Startup config</th><th scope="col">Tested</th></tr></thead>
+        <tbody>
+          {devices.map((d) => (
+            <tr data-vendor={d.vendor} data-type={d.type} data-tested={d.tested ? "1" : undefined}>
+              <th scope="row">{d.name}<code>{d.id}</code><span class="phone">{[d.type, gb(d.ram), d.tested && "Tested"].filter(Boolean).join(", ")}</span></th><td>{d.type}</td><td>{gb(d.ram)}</td><td>{d.cpu}</td><td>{d.ports}</td><td>{d.console}</td><td>{d.startup && "Yes"}</td><td>{d.tested && "Yes"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="none" data-none hidden>No definition matches. Any other image that runs on QEMU can use the generic definition.</p>
+    <p class="text foot">Is one missing? <a class="link" href={to("docs/devices/your-own-type/")}>Make your own device type</a> from an existing one and share it with the project.</p>
+  </section>
+</Page>
+
+<style>
+  .ready { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin: 28px 0 0; }
+  .ready div { padding: 18px 0; border-bottom: 1px solid var(--line); } dt { font-weight: 600; } dd { margin: 4px 0 0; color: var(--text-2); font-size: 1.125rem; }
+  .under { margin-top: 16px; } .foot { margin-top: 32px; }
+  .filter { display: grid; grid-template-columns: 2fr 1.2fr 1.2fr auto; gap: 16px 20px; align-items: end; margin: 36px 0 20px; }
+  .filter[hidden] { display: none; }
+  .filter span { display: block; margin-bottom: 8px; font-size: 1.0625rem; color: var(--text-2); }
+  .filter input[type="search"], select { width: 100%; min-height: 52px; padding: 0 16px; background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: 1.125rem; }
+  .check { display: flex; align-items: center; gap: 12px; min-height: 52px; font-size: 1.125rem; cursor: pointer; } .check input { width: 22px; height: 22px; accent-color: var(--accent); }
+  .filter p { grid-column: 1 / -1; color: var(--text-2); font-size: 1.0625rem; }
+  table { min-width: 1060px; font-size: 1.0625rem; } th, td { padding: 13px 20px 13px 0; }
+  tbody th { width: 34%; font-weight: 500; } tbody code { display: block; margin-top: 4px; padding: 0; background: none; border: 0; font-size: .9375rem; font-weight: 400; color: var(--text-2); }
+  .phone { display: none; }
+  @media (max-width: 599px) { table { min-width: 0; } thead, tbody td { display: none; } tbody th { width: 100%; } .phone { display: block; margin-top: 4px; font-weight: 400; color: var(--text-2); } }
+  .none { padding: 40px 0; color: var(--text-2); } .none[hidden] { display: none; }
+  tbody tr:hover { background: var(--raised); }
+  @media (max-width: 1023px) { .ready { grid-template-columns: 1fr 1fr; } .filter { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 599px) { .ready, .filter { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  // The table is whole without this; the filter only hides rows, and its choice is in the address so it can be shared.
+  const form = document.querySelector<HTMLFormElement>("[data-filter]")!, table = document.querySelector<HTMLElement>("[data-table]")!;
+  const rows = [...table.querySelectorAll<HTMLTableRowElement>("tbody tr")], count = form.querySelector("[data-count]")!, none = document.querySelector<HTMLElement>("[data-none]")!;
+  const text = rows.map((r) => (r.cells[0].textContent + " " + r.dataset.vendor).toLowerCase());
+  function filter() {
+    const f = new FormData(form), words = String(f.get("q")).toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    rows.forEach((r, i) => {
+      const on = words.every((w) => text[i].includes(w)) && (!f.get("vendor") || r.dataset.vendor === f.get("vendor")) && (!f.get("type") || r.dataset.type === f.get("type")) && (!f.get("tested") || r.dataset.tested);
+      r.hidden = !on; n += +!!on;
+    });
+    count.textContent = `${n} of ${rows.length} definitions`;
+    none.hidden = !!n; table.hidden = !n;
+    const p = new URLSearchParams([...f].filter(([, v]) => v) as [string, string][]);
+    history.replaceState(null, "", location.pathname + (p.size ? "?" + p : ""));
+  }
+  const asked = new URLSearchParams(location.search);
+  for (const k of ["q", "vendor", "type"]) { const e = form.elements.namedItem(k) as HTMLInputElement; if (asked.get(k)) e.value = asked.get(k)!; }
+  (form.elements.namedItem("tested") as HTMLInputElement).checked = asked.has("tested");
+  form.addEventListener("input", filter);
+  form.addEventListener("submit", (e) => e.preventDefault());
+  form.hidden = false; filter();
+</script>

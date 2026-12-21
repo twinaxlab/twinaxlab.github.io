@@ -1,0 +1,18 @@
+---
+import { site } from "../site.mjs";
+---
+<table class="needs">
+  <thead><tr><td></td><th scope="col">To start</th><th scope="col">Recommended</th></tr></thead>
+  <tbody>{site.needs.map(([what, min, good]) => (
+    <tr><th scope="row">{what}</th>{min === good ? <td colspan="2">{min}</td> : <><td data-for="To start">{min}</td><td data-for="Recommended">{good}</td></>}</tr>
+  ))}</tbody>
+</table>
+
+<style>
+  thead th { color: var(--text); font-weight: 600; } tbody th { width: 24%; }
+  @media (max-width: 599px) {
+    table, tbody, tr, th, td { display: block; } thead { display: none; }
+    tr { padding: 16px 0; border-bottom: 1px solid var(--line); } tbody th, td { width: auto; padding: 2px 0; border: 0; }
+    td[data-for]::before { content: attr(data-for) ": "; color: var(--text); }
+  }
+</style>

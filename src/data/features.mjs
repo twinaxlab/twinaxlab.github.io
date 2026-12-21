@@ -1,0 +1,150 @@
+// The twelve areas of the platform: the Features page, one page each, and the six on the home page.
+// `shot` names a picture in src/assets/shots; `docs` are pages under /docs/.
+export const features = [
+  {
+    slug: "topology-editor", more: "More about the editor", name: "Topology editor", shot: "editor", alt: "A lab of routers, switches and a firewall drawn in the topology editor, with port names on every cable",
+    line: "Draw the network, start it, and keep changing it while it runs.",
+    home: "Add devices from the list, cable them port to port and start the lab. Cables can be added, moved and pulled while the devices run, and everyone who has the lab open sees the change.",
+    parts: [
+      { h: "Cabling while the lab runs", p: "Drag from one device to another and pick the port at each end. Pull a cable and the device sees its link go down; plug it back and it comes up.", shot: "cable-menu", alt: "The menu of a cable, with capture, quality, stop traffic and pull cable" },
+      { h: "A drawing you can hand to someone", p: "Text, shapes, pictures and colours sit beside the devices. Cables can be straight, curved or right-angled, with their own colour and label. Export the result as PNG or SVG.", shot: "drawing", alt: "Areas, notes and coloured cables drawn around the devices of a lab" },
+      { h: "Start from a diagram you already have", p: "Upload the picture of a network, mark its boxes and cables, and each mark becomes a device or a cable of the lab." },
+    ],
+    list: ["Device table and cable table next to the drawing", "Undo and redo for every edit", "Grid, snap and port names", "Lock a device or the whole lab", "Search any device or command with Ctrl+K", "Light and dark theme, four symbol styles or your own", "Several people in one lab, live"],
+    docs: [["The editor", "labs/editor"], ["Drawing cables", "cables/draw"], ["Notes, shapes and pictures", "labs/drawing"], ["Manage your labs", "labs/manage"], ["Appearance and shortcuts", "labs/appearance"]],
+  },
+  {
+    slug: "migration", more: "How migration works", name: "Migration and lab files", shot: "migrate", alt: "A GNS3 project listed with its devices and images before it is brought into twinax lab",
+    line: "Bring your labs from EVE-NG, PNETLab, GNS3, containerlab or netlab.",
+    home: "Your labs come with their configs, and from a server with their images, accounts and the disks of the devices, so a router boots with what you saved on it. twinax lab lists everything before it copies and only reads the old setup.",
+    parts: [
+      { h: "EVE-NG and PNETLab, the whole server", p: "Attach the old server's disk, real or virtual. twinax lab copies the labs in their folders, the images, the accounts with their passwords, your own templates and the disk of every device, and compares each file with the original.",
+        code: "cd /opt/twinax\nsudo python3 -m movein.copystep /mnt/old-disk        # list what comes\nsudo python3 -m movein.copystep /mnt/old-disk --do   # copy it" },
+      { h: "GNS3 projects", p: "Give the address of a GNS3 2.2 or 3 server and pick a project, or choose a portable project file. Devices keep their disks, configs, memory, network cards and MAC addresses." },
+      { h: "containerlab and netlab topologies", p: "A containerlab topology brings its Linux and cEOS nodes, links and startup configs. A netlab topology brings its devices, links and address pools, and twinax lab plans the addresses and OSPF." },
+      { h: "The old server stays as it was", p: "twinax lab only reads it. Copy early, try your labs here, and run the copy again on the day you switch to bring what changed since." },
+      { h: "One file per lab", p: "In twinax lab a lab is a single YAML file with its topology, configs, drawing, workbook and cable settings. Read it, compare it in Git, or send it to a colleague." },
+      { h: "Take labs elsewhere", p: "Write a lab as a GNS3 project, a containerlab or netlab topology, or a .unl file. twinax lab lists what the other format cannot hold.", shot: "export", alt: "The Lab menu with the lab file, PNG and SVG exports" },
+    ],
+    list: ["Single .unl labs and archives of many", "Projects that use several GNS3 computes", "Clouds matched to the new server's networks", "Example labs from known authors, fetched on request", "Pictures as PNG or SVG"],
+    docs: [["Move to twinax lab", "migrate/overview"], ["From EVE-NG or PNETLab", "migrate/eve-ng-and-pnetlab"], ["From GNS3", "migrate/gns3"], ["From containerlab or netlab", "migrate/containerlab-and-netlab"], ["Import and export", "labs/import-export"], ["The lab file", "how-it-works/lab-file"]],
+  },
+  {
+    slug: "consoles", more: "More about consoles", name: "Consoles and remote desktops", shot: "consoles", alt: "Two router consoles open beside the topology, one with its OSPF neighbours and one with its routes",
+    line: "Every console opens in the browser, with everything it printed since boot.",
+    home: "Text consoles, VNC screens and RDP desktops open next to the topology. A text console holds everything the device printed since it started, so the boot messages are there even if you open it an hour later.",
+    parts: [
+      { h: "Text consoles with their history", p: "Open one tab per device, show two at once, or give a console its own window. The record is kept for each boot, so you can go back to what a router said before it reloaded.", shot: "console-record", alt: "The record of a router console from its first boot message" },
+      { h: "Screens and desktops", p: "Firewalls, servers and Windows guests open with their screen over VNC, or their own desktop over RDP, in the same place as a console.", shot: "screen", alt: "The sign-in screen of a Red Hat server open beside the lab" },
+      { h: "Your own terminal", p: "Use the terminal, VNC viewer or RDP client installed on your computer. A helper for Windows and Linux opens the links straight from the lab." },
+    ],
+    list: ["Copy and paste", "Colour schemes and text size", "Share one console with someone, read-only or not, for a set time", "A mark on devices whose console has something new", "Open a device's own web page through the server", "A browser placed inside a lab network"],
+    docs: [["Consoles in the browser", "consoles/browser"], ["Screens and desktops", "consoles/screens"], ["Your own terminal", "consoles/own-programs"], ["Device web pages", "consoles/web-pages"]],
+  },
+  {
+    slug: "packet-capture", more: "More about captures", name: "Packet capture", shot: "capture", alt: "Packets captured on a cable, with one OSPF packet decoded field by field",
+    line: "Capture on any cable and read the packets in the browser.",
+    home: "Right-click a cable and start a capture. Read the packets in the browser with display filters and full decoding, download the pcap, or follow the traffic live in Wireshark on your computer.",
+    parts: [
+      { h: "Decoded in the browser", p: "Packet list, protocol tree and bytes, with the display filters you know. Follow a running capture or open one that has ended." },
+      { h: "Live in Wireshark", p: "Choose Live view on a cable and Wireshark opens on your computer with the traffic of that cable. The helper for Windows and Linux sets up the link." },
+      { h: "Only the traffic you want", p: "Give a filter and a time limit before you start, and the file holds what you asked for and nothing else.", shot: "capture-start", alt: "Starting a capture on a cable with a filter and a time limit" },
+    ],
+    list: ["Capture filters and time limits", "Several captures at once", "Download as pcap", "Captures from the API", "A warning before captures fill the disk"],
+    docs: [["Capture packets", "cables/capture"]],
+  },
+  {
+    slug: "cable-conditions", more: "More about cable conditions", name: "Cable conditions", shot: "quality", alt: "Delay, jitter, loss and rate set on a WAN cable",
+    line: "Give any cable the delay, loss and rate of the link it stands for.",
+    home: "Set delay, jitter, loss and bandwidth on a cable, separately for each direction, while the lab runs. Save the values as a profile and use it on every WAN link.",
+    parts: [
+      { h: "Each direction on its own", p: "Delay, jitter, loss, bandwidth, duplicated, reordered and corrupted packets, per direction. A satellite link or a poor last mile takes a few seconds to set up." },
+      { h: "Failures", p: "Stop the traffic while both ports stay up, or pull the cable so both devices see it unplugged. These are two different faults, and routing protocols treat them differently.", shot: "cable-down", alt: "A pulled cable in the topology, marked on the drawing" },
+    ],
+    list: ["Presets to start from", "Your own named profiles", "Many cables at once", "Marks on the drawing", "Counters per end and direction in the API"],
+    docs: [["Delay, loss and rate", "cables/quality"]],
+  },
+  {
+    slug: "devices-and-images", name: "Devices and images", shot: "add-device", alt: "The device list open beside the topology, with routers, switches and firewalls",
+    line: "Virtual machines, IOL, Dynamips and containers in the same lab.",
+    home: "",
+    parts: [
+      { h: "Real network operating systems", p: "twinax lab runs the vendor's own image, so commands, bugs and features are those of the real device. Definitions for 172 device types set the memory, processors, ports and console for you." },
+      { h: "Images in the browser", p: "Drop an image on the Images page and it is checked, named and ready. VirtualBox and VMware disks and .ova appliances are converted on upload.", shot: "images", alt: "The Images page with the images installed on the server" },
+      { h: "Works without a vendor image", p: "FRRouting routers, Debian hosts, DNS, RADIUS and syslog servers, Ethernet, Frame Relay and ATM switches, hubs and simulated PCs. twinax lab fetches or builds what they need." },
+    ],
+    list: ["Containers without Docker", "Your own device types", "Save a configured device as a new image", "Open the files on a stopped device's disk", "Shrink images", "Chassis made of several machines shown as one device", "Processor, memory and traffic of each device over a week"],
+    docs: [["Add devices", "devices/add"], ["Upload an image", "images/upload"], ["Image names", "images/names"], ["Devices ready to use", "images/ready-made"], ["Chassis of several machines", "devices/chassis"]],
+  },
+  {
+    slug: "startup-configs", name: "Startup configs", shot: "startup", alt: "The startup config of a router open in the editor",
+    line: "Boot every device with the config you gave it.",
+    home: "",
+    parts: [
+      { h: "Written by you or planned for you", p: "Edit a device's startup config in the lab, or let twinax lab plan hostnames, descriptions and addresses for the whole topology and show you the result before you apply it.", shot: "plan", alt: "The address plan of a lab before it is applied" },
+      { h: "Config sets", p: "Save the configs of all devices under a name, such as start, solved or broken. Load a set to put the lab in that state, or compare two sets line by line.", shot: "config-sets", alt: "Two config sets of a lab compared line by line" },
+    ],
+    list: ["Export running configs", "Push commands to several devices", "OSPF for the whole lab in one step", "First-boot files for containers and cloud images", "Boot from saved configs or from scratch"],
+    docs: [["Startup configs", "devices/startup-configs"], ["Config sets", "devices/config-sets"]],
+  },
+  {
+    slug: "workbook-and-experiments", more: "More about workbooks", name: "Workbook and experiments", shot: "workbook", alt: "The workbook of a lab with its tasks and passed checks",
+    line: "Tasks with checks, and faults measured before and after.",
+    home: "Write tasks in the lab and attach checks to them: a ping, a show command, an open port. An experiment injects a fault, measures the network before and after, then puts everything back.",
+    parts: [
+      { h: "Tasks that check themselves", p: "Each task holds its text and its checks. Check my work runs them on the devices and shows what each one answered. Good for a class, an exam or your own practice." },
+      { h: "Experiments", p: "Choose the probes, choose the fault: a cable cut, a device stopped, a slow link. twinax lab measures, injects, measures again and removes the fault. You read both results side by side and export them as CSV or JSON.", shot: "experiment", alt: "The results of an experiment, before and after a fault" },
+    ],
+    list: ["Lab timer for exams", "Groups of devices started together", "Schedules", "An activity log of who did what", "The workbook travels in the lab file"],
+    docs: [["The workbook", "practice/workbook"], ["Experiments", "practice/experiments"], ["Timer, groups and schedules", "practice/groups-and-timer"]],
+  },
+  {
+    slug: "save-points-and-history", name: "Save points and history", shot: "savepoints", alt: "The save points of a lab with their names and dates",
+    line: "Go back to the lab as it was before you broke it.",
+    home: "",
+    parts: [
+      { h: "Save points", p: "A save point keeps the whole lab: topology, configs, disks and the memory of running virtual machines. Restore it and the machines continue from that moment." },
+      { h: "History", p: "Every saved change is recorded. Open an older version, see what changed and put its configs back. Keep a copy on your own Git server or in a private GitHub repository.", shot: "history", alt: "The history of a lab with its saved versions" },
+    ],
+    list: ["Snapshots of a single device", "A save point is taken before every restore", "Copies pushed to Git by hand or automatically"],
+    docs: [["Save points", "labs/save-points"], ["History and Git", "labs/history"], ["Device snapshots", "devices/snapshots"]],
+  },
+  {
+    slug: "cluster", more: "More about clusters", name: "Cluster", shot: "machines", alt: "The Machines page with the processors, memory and devices of each server",
+    line: "Several Linux machines, one lab.",
+    home: "Add another Linux machine by its IP address and labs can use its memory and processors. Devices are placed where there is room, and a running device can be moved to another machine.",
+    parts: [
+      { h: "Added by IP address", p: "Install the machine package, then type its address in twinax lab. The two pair with certificates of their own, and no VPN is needed." },
+      { h: "Placed for you, or by you", p: "Start a lab and each device goes where there is free memory, close to its neighbours. Pin a device to a machine when it has to run there.", shot: "placement", alt: "The panel where a device is pinned to a machine or moved to another" },
+      { h: "Room for the system", p: "Every machine keeps back memory and processor time that labs cannot use. A heavy lab slows down its own devices and leaves the server responsive." },
+    ],
+    list: ["Images copied to the machines that need them", "Move running devices", "Restart the devices of a failed machine elsewhere", "Take a machine out for maintenance", "Running devices start again after a reboot", "Updated from the server"],
+    docs: [["Add a machine", "cluster/add-a-machine"], ["Where devices run", "cluster/placement"], ["Move a device", "cluster/move-a-device"], ["When a machine fails", "cluster/when-a-machine-fails"], ["Restarts and power cuts", "admin/restarts"]],
+  },
+  {
+    slug: "people-and-roles", name: "People and roles", shot: "people", alt: "The People page with accounts, their roles and limits",
+    line: "One server for a team or a class.",
+    home: "",
+    parts: [
+      { h: "Three roles", p: "Administrators run the server. Editors build and run labs. Users open and run labs without changing them." },
+      { h: "Limits per account", p: "Give an account its own folder, a limit on memory and processors, and an end date. Set the role or the end date of a whole class at once.", shot: "account", alt: "One account with its folder, memory and processor limits and its end date" },
+      { h: "In the same lab", p: "Open a lab that someone else is running and you join it. Moves and changes appear for both of you as they happen." },
+    ],
+    list: ["Shared folder", "Shared consoles", "Who changed what, kept for 90 days", "Backups of labs, accounts and settings"],
+    docs: [["Accounts and roles", "admin/people"], ["Work together", "labs/share"], ["Backups", "admin/backups"]],
+  },
+  {
+    slug: "api-and-command-line", name: "API and command line", shot: "automation", alt: "The Automation window with the command line tool and its setup",
+    line: "Everything a pipeline needs to deploy, test and remove a lab.",
+    home: "",
+    parts: [
+      { h: "A documented API", p: "Create a token and control labs, devices, cables, captures and save points over HTTP. The server describes its own API as OpenAPI." },
+      { h: "One command for your pipeline", p: "The twinax command deploys a lab from its file, waits until the devices are ready, runs your checks and removes the lab.",
+        code: "twinax deploy branch.yaml --start --wait 300\ntwinax check branch checks.json\ntwinax destroy branch" },
+      { h: "Inventory for Ansible", p: "Download the devices of a lab with their addresses as an Ansible inventory or JSON." },
+    ],
+    list: ["Tokens you can revoke", "Wait until a lab is ready", "Captures and counters over the API", "Cable conditions over the API"],
+    docs: [["The API", "automation/api"], ["Command line", "automation/command-line"], ["Inventory", "automation/inventory"], ["API reference", "automation/api-reference"]],
+  },
+];
+export const onHome = ["topology-editor", "consoles", "packet-capture", "cable-conditions", "workbook-and-experiments", "cluster"].map((s) => features.find((f) => f.slug === s));

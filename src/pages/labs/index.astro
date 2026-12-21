@@ -1,0 +1,32 @@
+---
+import Page from "../../layouts/Page.astro";
+import LabList from "../../components/LabList.astro";
+import { site, to } from "../../site.mjs";
+---
+<Page title="Labs: twinax lab" description="Ready network labs with their topology, tasks and checks. Download the file, import it and start.">
+  <header class="page-head wrap">
+    <h1>Labs</h1>
+    <p>Import a lab and start it. The network works from the first minute: you read it, change it, break it and repair it, and the lab checks the result. No vendor image is needed unless the lab's page names one.</p>
+  </header>
+  <div class="wrap"><LabList h="h2" /></div>
+  <section class="section wrap more">
+    <div>
+      <h2>In the app</h2>
+      <p class="text">The Examples page of twinax lab lists 38 more labs by other authors. Choose one and your server fetches it from its author, with its credit and licence.</p>
+    </div>
+    <div>
+      <h2>Share yours</h2>
+      <p class="text">A lab with a clear goal and checks that pass can join this page. <a class="link" href={to("community/#labs")}>How to send a lab</a></p>
+    </div>
+    <div>
+      <h2>For a class</h2>
+      <p class="text">Give each student an account, a folder and a memory limit, and put a copy of the lab in each folder. <a class="link" href={to("docs/admin/people/#a-class")}>Set up a class</a></p>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .more { padding-top: clamp(64px, 8.4vw, 120px) !important; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 40px; } .more p { margin-top: 16px; }
+  .wrap > :global(.labs) { margin-top: 0; }
+  @media (max-width: 1023px) { .more { grid-template-columns: 1fr; } }
+</style>

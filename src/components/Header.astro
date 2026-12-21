@@ -1,0 +1,74 @@
+---
+import logo from "../assets/logo.webp";
+import { site, to } from "../site.mjs";
+const here = (path: string) => (Astro.url.pathname.startsWith(to(path)) ? "page" : undefined);
+---
+<header class="bar">
+  <div class="inner">
+    <a class="logo" href={to()} aria-label="twinax lab, home"><img src={logo.src} width={logo.width} height={logo.height} alt="" /></a>
+    <nav class="wide" aria-label="Main">
+      <ul>{site.nav.map(([name, path]) => <li><a href={to(path)} aria-current={here(path)}>{name}</a></li>)}</ul>
+    </nav>
+    <div class="right">
+      <a class="plain" href={to("search/")}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>Search
+      </a>
+      <a class="plain" href={site.source}>GitHub</a>
+      {!here("download/") && <a class="get button small" href={to("download/")} data-bar-download>Download</a>}
+      <button class="menu" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menu</button>
+    </div>
+  </div>
+  <nav class="sheet" id="menu" aria-label="Menu" hidden>
+    <ul>
+      {site.nav.map(([name, path]) => <li><a href={to(path)} aria-current={here(path)}>{name}</a></li>)}
+      <li><a href={to("search/")}>Search</a></li>
+      <li><a href={site.source}>GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .bar { position: sticky; top: 0; z-index: 10; background: var(--ground); border-bottom: 1px solid var(--line); }
+  .inner { width: min(1280px, 100% - 2 * var(--edge)); margin-inline: auto; min-height: var(--bar); display: flex; align-items: center; gap: clamp(24px, 3.2vw, 48px); }
+  .logo { flex: none; } .logo img { height: 56px; width: auto; }
+  .wide ul { display: flex; gap: clamp(18px, 2.2vw, 32px); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  a { text-decoration: none; } a:not(.button) { color: inherit; }
+  .wide a, .plain { font-size: 1.125rem; font-weight: 500; color: var(--text); white-space: nowrap; padding: 12px 0; transition: color .15s ease-out; }
+  .wide a:hover, .plain:hover, .sheet a:hover { color: var(--accent); }
+  .wide a[aria-current] { color: var(--accent); }
+  .right { margin-left: auto; display: flex; align-items: center; gap: 24px; }
+  .wide a, .plain { display: inline-flex; align-items: center; gap: 10px; }
+  /* the bar's Download is there only while the page's own is off screen (one Download at a time) */
+  .bar { font-family: var(--body); color: var(--text); line-height: 1.55; } .menu { min-width: 96px; color: inherit; }
+  .get { display: none; }
+  .bar.with-download .get { display: inline-flex; }
+  .menu { display: none; min-height: 48px; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: none; font-size: 1.125rem; font-weight: 500; }
+  .sheet { position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--bar)); overflow: auto; overscroll-behavior: contain; background: var(--ground); padding: 16px var(--edge) 40px; }
+  .sheet[hidden] { display: none; }
+  .sheet a { display: block; padding: 18px 0; border-bottom: 1px solid var(--line); font: 600 1.5rem/1.3 var(--display); }
+  @media (max-width: 1279px) { .wide, .plain { display: none; } .menu { display: block; } .right { gap: 12px; } }
+  @media (max-width: 599px) { .logo img { height: 48px; } .inner { gap: 12px; } .right { gap: 8px; } .menu { min-width: 0; padding: 0 16px; } .get { padding-inline: 16px; } }
+  @media (max-width: 359px) { .logo img { height: 40px; } .menu, .get { padding-inline: 12px; } }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>(".bar")!;
+  const button = bar.querySelector<HTMLButtonElement>("[data-menu]")!;
+  const sheet = document.getElementById("menu")!;
+  const rest = () => document.querySelectorAll<HTMLElement>("main, footer");
+  function show(open: boolean) {
+    sheet.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "Close" : "Menu";
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    rest().forEach((e) => (e.inert = open));
+  }
+  button.addEventListener("click", () => show(sheet.hidden));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { show(false); button.focus(); } });
+  matchMedia("(min-width: 1280px)").addEventListener("change", () => show(false));
+
+  const own = document.querySelector("[data-download]");
+  if (!own) bar.classList.add("with-download");
+  else new IntersectionObserver(([e]) => bar.classList.toggle("with-download", !e.isIntersecting), { rootMargin: "-80px 0px 0px" }).observe(own);
+</script>

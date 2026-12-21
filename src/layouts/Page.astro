@@ -1,0 +1,49 @@
+---
+import "../styles/base.css";
+import display from "../assets/fonts/RedHatDisplay-var-latin.woff2?url";
+import body from "../assets/fonts/RedHatText-var-latin.woff2?url";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site, to } from "../site.mjs";
+const address = new URL(Astro.url.pathname, site.address).href;
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!site.released && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0b1419" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={address} />
+    <meta property="og:image" content={new URL(to("share.png"), site.address).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={address} />
+    <link rel="alternate" type="application/rss+xml" title="twinax lab releases" href={to("releases/feed.xml")} />
+    <link rel="icon" type="image/png" href={to("favicon.png")} />
+    <link rel="preload" as="font" type="font/woff2" href={display} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={body} crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" data-pagefind-body><slot /></main>
+    <Footer />
+    <script>
+      // a Copy button in every command box; it copies the command, not itself
+      if (navigator.clipboard) for (const pre of document.querySelectorAll("main pre")) {
+        const b = Object.assign(document.createElement("button"), { type: "button", className: "copy", textContent: "Copy" });
+        b.onclick = async () => {
+          try { await navigator.clipboard.writeText(pre.querySelector("code")!.textContent!); b.textContent = "Copied"; } catch { b.textContent = "Not copied"; }
+          setTimeout(() => (b.textContent = "Copy"), 2000);
+        };
+        pre.prepend(b);
+      }
+    </script>
+  </body>
+</html>

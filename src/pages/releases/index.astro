@@ -1,0 +1,23 @@
+---
+import Page from "../../layouts/Page.astro";
+import { releases } from "../../data/releases.mjs";
+import { to } from "../../site.mjs";
+---
+<Page title="Releases: twinax lab" description="Every version of twinax lab, with what is new and what is fixed.">
+  <header class="page-head wrap"><h1>Releases</h1><p>What changed in each version. <a class="link" href={to("releases/feed.xml")}>Follow the feed</a></p></header>
+  <ul class="wrap">
+    {releases.map((r) => (
+      <li>
+        <div><h2><a href={to(`releases/${r.version}/`)}>{r.version}</a></h2>{r.date && <p class="muted">{r.date}</p>}</div>
+        <div><p class="text">{r.intro}</p><ul class="hi">{r.highlights.map((h) => <li>{h}</li>)}</ul></div>
+      </li>
+    ))}
+  </ul>
+</Page>
+
+<style>
+  ul { padding-bottom: 120px; } .hi { padding: 0; margin-top: 16px; color: var(--text-2); }
+  .wrap > li { display: grid; grid-template-columns: 3fr 9fr; gap: 16px 64px; padding: 40px 0; border-top: 1px solid var(--line); } .hi li { padding: 8px 0; }
+  h2 a { text-decoration: none; transition: color .15s ease-out; } h2 a:hover { color: var(--accent); }
+  @media (max-width: 767px) { .wrap > li { grid-template-columns: 1fr; } }
+</style>

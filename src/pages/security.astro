@@ -1,0 +1,40 @@
+---
+import Text from "../layouts/Text.astro";
+import { site, to } from "../site.mjs";
+---
+<Text title="Security and privacy" line="Your labs stay on your servers.">
+  <h2>What leaves your server</h2>
+  <p>Nothing on its own. twinax lab sends no telemetry, usage data or crash reports, and there is no account with us. It works without an internet connection.</p>
+  <p>It connects to the outside when you ask it to: to fetch a container image or an example lab, to copy a backup to another machine, or to look for a new release. An administrator can turn on a daily check for new releases.</p>
+
+  <h2>What is kept, and for how long</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="What is kept"><table>
+    <thead><tr><th scope="col">Data</th><th scope="col">Kept</th></tr></thead>
+    <tbody>
+      <tr><td>Labs, device disks, save points, images</td><td>Until you delete them</td></tr>
+      <tr><td>Packet captures</td><td>Until you delete them</td></tr>
+      <tr><td>Console records</td><td>The newest 4 MB of each boot, 16 MB for each device</td></tr>
+      <tr><td>Activity: who did what</td><td>90 days</td></tr>
+      <tr><td>Processor and memory use of devices</td><td>7 days</td></tr>
+      <tr><td>Accounts, with hashed passwords, and API tokens</td><td>Until you delete them</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Where to run it</h2>
+  <p>twinax lab is made for a network you trust: your own machines, a team, a classroom. Keep the server off the public internet and reach it over a VPN if you work remotely. The server answers over HTTPS as well as HTTP.</p>
+  <p>Roles and folders keep people's work apart. Traffic between the machines of a cluster is encrypted, and each machine proves who it is with its own certificate.</p>
+
+  <h2>What runs with which rights</h2>
+  <p>The three services run as root, and so do the devices they start. They create network interfaces, attach disks and give virtual machines direct use of the processor. Each device is a systemd unit of its own with a memory limit, visible in <code>systemctl</code> like any other.</p>
+  <p>Treat an administrator of twinax lab as an administrator of the server, and give the server to labs only. Load images from sources you trust.</p>
+
+  <h2>Signed releases</h2>
+  <p>Every release is signed, and the app checks the signature before it installs an update. The <a href={to("download/")}>download page</a> shows how to check a file by hand. The SHA-256 of the release key, <code>twinax-release.pem</code>, is:</p>
+  <p><code style="white-space: normal">e959654eb894df6ab00dc87db4788175322241e2607227013d06a97e6bbf73e0</code></p>
+
+  <h2>Report a vulnerability</h2>
+  <p>Use <a href={`${site.source}/security/advisories/new`}>Report a vulnerability</a> on GitHub, which is private. Say what you found, how to reproduce it and which version you ran. We answer in that thread, release a fix, then publish the details with your name unless you prefer otherwise. Fixes go to the latest release.</p>
+
+  <h2>This website</h2>
+  <p>The site has no cookies, no analytics and no content from other hosts. GitHub hosts it and sees the address of each visitor, as any host does.</p>
+</Text>

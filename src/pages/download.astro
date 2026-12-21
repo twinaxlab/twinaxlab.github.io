@@ -1,0 +1,96 @@
+---
+import Page from "../layouts/Page.astro";
+import Needs from "../components/Needs.astro";
+import packages from "../data/packages.json";
+import { site, to } from "../site.mjs";
+const out = !!site.released;
+const file = (n: string) => `${site.source}/releases/download/v${site.version}/${n}`;
+const size = (b: number) => `${(b / 1048576).toFixed(1)} MB`;
+const master = packages.filter((p) => p.part === "server"), agent = packages.filter((p) => p.part === "machine");
+const names = (kind: string) => [agent, master].map((l) => l.find((p) => p.kind === kind)!.name);
+const fetch = `R=${file("").replace(/\/$/, "")}\n${names("deb").map((n) => `curl -LO $R/${n}`).join("\n")}`;
+const systems = [
+  ["Debian and Ubuntu", `sudo apt install ./${agent.find((p) => p.kind === "deb")!.name} \\\n  ./${master.find((p) => p.kind === "deb")!.name}`],
+  ["Fedora", `sudo rpm --import twinax-rpm-key.asc\nsudo dnf install ./${agent.find((p) => p.kind === "rpm")!.name} \\\n  ./${master.find((p) => p.kind === "rpm")!.name}`],
+];
+---
+<Page title="Download: twinax lab" description="Download twinax lab for Debian, Ubuntu and Fedora, install it with one command and sign in from your browser.">
+  <header class="page-head wrap">
+    <h1>Download</h1>
+    <p>Version {site.version}{out && `, ${site.released}`}, for 64-bit Linux on Intel and AMD. Free, and no account to create.</p>
+  </header>
+
+  <section class="wrap step">
+    <h2>1. Get the packages</h2>
+    <div>
+      <p class="text">A server needs both packages: <code>twinax-master</code> is the server and its web app, <code>twinax-agent</code> runs the devices. A second machine needs only <code>twinax-agent</code>. Each has its own version number.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Packages">
+        <table>
+          <thead><tr><th scope="col">System</th><th scope="col">Package</th><th scope="col">Size</th></tr></thead>
+          <tbody>{[...packages].sort((a, b) => a.kind.localeCompare(b.kind)).map((p) => (
+            <tr><td>{{ deb: "Debian, Ubuntu", rpm: "Fedora", tar: "Other distributions" }[p.kind]}</td>
+              <th scope="row">{out ? <a class="link" href={file(p.name)}>{p.name}</a> : p.name}</th><td>{size(p.size)}</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+      {out && <p class="text after">Also in this release: <a class="link" href={file("SHA256SUMS")}>SHA256SUMS</a>, <a class="link" href={file("SHA256SUMS.sig")}>its signature</a>, <a class="link" href={file("twinax-release.pem")}>the release key</a> and <a class="link" href={file("twinax-rpm-key.asc")}>the rpm key</a>.</p>}
+      <p class="text after">On a server without a browser, fetch them from the terminal. For Debian and Ubuntu:</p>
+      <pre tabindex="0"><code>{fetch}</code></pre>
+    </div>
+  </section>
+
+  <section class="wrap step">
+    <h2>2. Install</h2>
+    <div>
+      {systems.map(([name, cmd]) => <><h3>{name}</h3><pre tabindex="0"><code>{cmd}</code></pre></>)}
+      <p class="text after">The installer pulls in QEMU and the other programs it needs and opens ports 80 and 443 if a firewall is running. <a class="link" href={to("docs/start/install/")}>Full installation guide</a></p>
+    </div>
+  </section>
+
+  <section class="wrap step">
+    <h2>3. Sign in</h2>
+    <div>
+      <p class="text">Open <code>http://</code> and the server's address in Chrome, Edge, Brave or Opera. The first account is <code>admin</code> with the password <code>twinax</code>; you choose a new password right away. Then <a class="link" href={to("docs/start/first-lab/")}>build your first lab</a>, or <a class="link" href={to("docs/migrate/overview/")}>bring the labs you have</a> from another platform.</p>
+    </div>
+  </section>
+
+  <section class="section band sect">
+    <div class="wrap step flat">
+      <h2>Requirements</h2>
+      <Needs />
+    </div>
+  </section>
+
+  <section class="wrap step">
+    <h2>Check the files</h2>
+    <div>
+      <p class="text">Every release is signed. Put the files in one folder and run:</p>
+      <pre tabindex="0"><code>{`openssl pkeyutl -verify -pubin -inkey twinax-release.pem -rawin \\
+  -in SHA256SUMS -sigfile SHA256SUMS.sig
+sha256sum -c --ignore-missing SHA256SUMS`}</code></pre>
+      <details><summary>SHA-256 of each package</summary><dl>{packages.map((p) => <><dt>{p.name}</dt><dd><code>{p.sha256}</code></dd></>)}</dl></details>
+    </div>
+  </section>
+
+  <section class="wrap step">
+    <h2>Update, or add a machine</h2>
+    <div>
+      <p class="text">Update from the browser under Settings, Updates. Your labs stay as they are, and a version that does not come up is replaced by the previous one. <a class="link" href={to("docs/admin/update/")}>Updating</a></p>
+      <p class="text after">To run devices on another machine, install twinax-agent there and add its IP address on the Machines page. <a class="link" href={to("docs/cluster/add-a-machine/")}>Add a machine</a></p>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .step { display: grid; grid-template-columns: 4fr 8fr; gap: 24px 64px; padding-bottom: clamp(56px, 6.4vw, 96px); }
+  .step > * { min-width: 0; } .flat { padding-bottom: 0; }
+  .sect { margin-bottom: clamp(56px, 6.4vw, 96px); }
+  .step h2 { font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.25rem); }
+  h3 { margin: 32px 0 12px; font-size: 1.25rem; } h3:first-child { margin-top: 0; }
+  .scroll table { margin-top: 20px; min-width: 560px; font-size: 1.125rem; }
+  .scroll th[scope=row] { font-weight: 500; } .after { margin-top: 20px; } .text + pre { margin-top: 20px; }
+  details { margin-top: 28px; } summary { min-height: 44px; font-weight: 500; } dt { margin-top: 14px; font-size: 1.0625rem; } dd { margin: 4px 0 0; } dd code { white-space: normal; overflow-wrap: anywhere; font-size: .9375rem; padding: 0; background: none; border: 0; color: var(--text-2); }
+  @media (max-width: 1023px) { .step { grid-template-columns: 1fr; } }
+  @media (max-width: 599px) { .scroll table { min-width: 0; } .scroll thead { display: none; } .scroll tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .scroll td, .scroll th { display: block; padding: 2px 0; border: 0; overflow-wrap: anywhere; } }
+</style>

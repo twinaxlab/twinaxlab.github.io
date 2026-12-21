@@ -1,0 +1,59 @@
+---
+import Page from "../../layouts/Page.astro";
+import Shot from "../../components/Shot.astro";
+import { labs } from "../../data/labs.mjs";
+import { to } from "../../site.mjs";
+export const getStaticPaths = () => labs.map((l) => ({ params: { slug: l.slug }, props: { l } }));
+const { l } = Astro.props;
+const next = labs[(labs.findIndex((x) => x.slug === l.slug) + 1) % labs.length];
+const kinds = Object.entries(l.devices.reduce((a, d) => ({ ...a, [d.kind]: [...(a[d.kind] ?? []), d.name] }), {} as Record<string, string[]>));
+---
+<Page title={`${l.title}: twinax lab`} description={l.what}>
+  <header class="page-head wrap">
+    <h1>{l.title}</h1>
+    <p>{l.what}</p>
+    <div class="act">
+      <a class="button" href={to(`labs/${l.slug}.yaml`)} download data-download>Download the lab</a>
+      <p>{l.level}, about {l.minutes} minutes</p>
+    </div>
+  </header>
+  <div class="wrap map" tabindex="0" role="region" aria-label="Topology"><Shot dir="labs" name={l.slug} alt={`The topology of the lab: ${l.devices.map((d) => d.name).join(", ")}`} sizes="(max-width: 599px) 800px, 1200px" eager /></div>
+
+  <div class="wrap cols">
+    <div>
+      <section><h2>Tasks</h2>
+        <ol>{l.tasks.map((t) => (
+          <li><h3>{t.title}</h3>{t.text.split("\n").filter(Boolean).map((p) => <p>{p.split("`").map((w, i) => (i % 2 ? <code>{w}</code> : w))}</p>)}
+            {t.checks.length > 0 && <p class="checks"><strong>Checked by the lab:</strong> {t.checks.join(". ")}</p>}</li>
+        ))}</ol>
+      </section>
+      <section><h2>Experiment</h2><p>{l.experiment}. Open Workbook, choose the experiment and run it. The lab measures before and after, then takes the fault away.</p></section>
+    </div>
+    <aside>
+      <h2>You will learn to</h2>
+      <ul>{l.learn.map((x) => <li>{x}</li>)}</ul>
+      <h2>Devices</h2>
+      <ul>{kinds.map(([k, names]) => <li>{k}: {names.join(", ")}</li>)}</ul>
+      <h2>Images</h2>
+      <p>{l.images ?? "No vendor image needed."}</p>
+      <h2>Open it</h2>
+      <p>On the Labs page of twinax lab press <strong>Import</strong>, pick the file and press <strong>Start all</strong>. <a class="link" href={to("docs/labs/import-export/")}>More on importing</a></p>
+      <h2>Next lab</h2>
+      <p><a class="link" href={to(`labs/${next.slug}/`)}>{next.title}</a></p>
+    </aside>
+  </div>
+</Page>
+
+<style>
+  .act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; } .act p { margin: 0; font-size: 1.125rem; }
+  .map { display: grid; place-items: center; padding: 24px; background: #0f1a21; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+  .map :global(.shot) { border: 0; background: none; width: auto; max-width: 100%; max-height: 640px; }
+  .cols { display: grid; grid-template-columns: 7fr 4fr; gap: 56px 80px; padding-block: clamp(56px, 6.4vw, 96px) 120px; }
+  ol { list-style: none; counter-reset: t; margin: 0; padding: 0; } ol li { counter-increment: t; position: relative; padding: 28px 0 28px 56px; border-bottom: 1px solid var(--line); }
+  ol li::before { content: counter(t); position: absolute; left: 0; top: 26px; font: 700 1.5rem/1.3 var(--display); color: var(--accent); }
+  li p, section > p { margin-top: 10px; color: var(--text-2); max-width: 40em; } .checks strong { color: var(--text); font-weight: 500; }
+  section + section { margin-top: 56px; }
+  aside h2 { font-size: 1.5rem; } aside h2 + * { margin: 10px 0 36px; color: var(--text-2); font-size: 1.125rem; } aside li { padding: 6px 0; } aside strong { color: var(--text); font-weight: 500; }
+  @media (max-width: 1023px) { .cols { grid-template-columns: 1fr; } }
+  @media (max-width: 599px) { .act .button { width: 100%; } .map { justify-items: start; padding: 12px; overflow-x: auto; } .map :global(.shot) { max-width: none; width: calc(var(--w) * .36px); } }
+</style>

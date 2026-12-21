@@ -1,0 +1,30 @@
+---
+import Text from "../layouts/Text.astro";
+import { site, to } from "../site.mjs";
+---
+<Text title="Community" line="Ask a question, report a fault, or add something to twinax lab.">
+  <h2>Ask and discuss</h2>
+  <p>Questions, ideas and labs you want to show go to <a href={`${site.source}/discussions`}>Discussions</a> on GitHub. Look through the <a href={to("faq/")}>questions and answers</a> and the <a href={to("docs/help/troubleshooting/")}>troubleshooting page</a> first; yours may be there.</p>
+
+  <h2>Report a fault</h2>
+  <p>Open an <a href={`${site.source}/issues`}>issue</a> with what you did, what you expected and what happened. Attach the bug report from Settings, System. It holds the versions, the state of the services and the recent logs, without passwords, keys or names.</p>
+  <p>Report a security problem in private, as the <a href={to("security/")}>security page</a> describes.</p>
+
+  <h2>Contribute code</h2>
+  <p>The server is written in Python, the app in Svelte, and the parts that handle consoles and packets in Rust and C. Fork the repository, make one change per pull request, add a test for it and sign your commits with <code>git commit -s</code>. <a href={`${site.source}/blob/main/CONTRIBUTING.md`}>Contribution guide</a></p>
+
+  <h2 id="devices">Contribute a device definition</h2>
+  <p>A definition is one short file that says how an image starts: memory, processors, ports, console and startup config. <a href={to("docs/devices/your-own-type/")}>Make the type in the app</a>, export it, and send the file with the image version you tested. Never send the image.</p>
+
+  <h2 id="labs">Contribute a lab</h2>
+  <p>Export the lab file and open a pull request on the <a href={site.siteSource}>repository of this site</a>. We publish a lab when:</p>
+  <ul>
+    <li>it teaches one thing and says what;</li>
+    <li>its tasks have checks, and all of them pass on a clean import;</li>
+    <li>it lists the images it needs, or needs none;</li>
+    <li>it is your own work, shared under Apache-2.0.</li>
+  </ul>
+
+  <h2>Conduct</h2>
+  <p>Be kind and stay on the subject. No insults, no harassment, no sharing of vendor images or licence keys. Maintainers remove what breaks these rules and can block an account that keeps doing it.</p>
+</Text>

@@ -1,0 +1,23 @@
+---
+import Page from "../layouts/Page.astro";
+import { faq } from "../data/faq.mjs";
+import { to } from "../site.mjs";
+---
+<Page title="Questions and answers: twinax lab" description="Answers to common questions about twinax lab: systems, images, labs and running the server.">
+  <header class="page-head wrap"><h1>Questions and answers</h1><p>What people ask before and after installing twinax lab.</p></header>
+  <div class="wrap all">
+    {faq.map(([title, items]) => (
+      <section>
+        <h2>{title}</h2>
+        <div>{items.map(([q, a, more]) => <details><summary>{q}</summary><p>{a} <a class="link" href={to(more)}>Read more<span class="sr">: {q}</span></a></p></details>)}</div>
+      </section>
+    ))}
+  </div>
+</Page>
+<style>
+  .all { padding-bottom: 120px; } section { display: grid; grid-template-columns: 4fr 8fr; gap: 16px 64px; padding: 48px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.875rem; } details { border-bottom: 1px solid var(--line); }
+  summary { padding: 18px 0; font-weight: 500; transition: color .15s ease-out; } summary:hover { color: var(--accent); } summary::marker { color: var(--accent); }
+  details p { padding: 0 0 24px 1.1em; max-width: 42em; color: var(--text-2); }
+  @media (max-width: 1023px) { section { grid-template-columns: 1fr; } }
+</style>

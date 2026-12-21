@@ -1,0 +1,58 @@
+---
+import { getImage } from "astro:assets";
+import still from "../assets/hero/still.png";
+import tablet from "../assets/hero/tablet.png";
+import phone from "../assets/hero/phone.png";
+import { to } from "../site.mjs";
+const wide = await Promise.all([960, 1360, 1920, 2720].map((width) => getImage({ src: still, width, format: "webp", quality: 88 })));
+const middle = await Promise.all([700, 1100, 1528].map((width) => getImage({ src: tablet, width, format: "webp", quality: 88 })));
+const small = await Promise.all([480, 720, 1050].map((width) => getImage({ src: phone, width, format: "webp", quality: 88 })));
+const set = (list: { src: string; attributes: Record<string, any> }[]) => list.map((i) => `${i.src} ${i.attributes.width}w`).join(", ");
+const alt = "The enterprise-wan lab open in twinax lab: routers, switches and a firewall running, with traffic on the cables.";
+---
+<div class="film" data-film>
+  <picture>
+    <source media="(max-width: 767px)" srcset={set(small)} sizes="calc(100vw - 40px)" width={phone.width} height={phone.height} />
+    <source media="(max-width: 1023px)" srcset={set(middle)} sizes="90vw" width={tablet.width} height={tablet.height} />
+    <img src={wide[1].src} srcset={set(wide)} sizes="(max-width: 1440px) 90vw, 1280px" width={still.width} height={still.height} {alt} fetchpriority="high" />
+  </picture>
+  <video muted loop playsinline preload="none" width="1500" height="884" aria-hidden="true" tabindex="-1" data-webm={to("media/hero.webm")} data-mp4={to("media/hero.mp4")}></video>
+</div>
+
+<style>
+  .film { position: relative; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; background: #0d171d; }
+  img { width: 100%; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .4s ease-out; }
+  .film.on video { opacity: 1; }
+  @media (max-width: 1023px) { video { width: 196.4%; max-width: none; height: auto; inset: 0 auto auto 0; } }   /* the tablet's cut: the app's left 764 of 1500 px */
+</style>
+
+<script>
+  // The still picture is the page; the recording is laid over it only where it helps: a wide screen, motion wanted, no data saving.
+  const film = document.querySelector<HTMLElement>("[data-film]")!;
+  const video = film.querySelector("video")!;
+  const button = document.querySelector<HTMLButtonElement>("[data-toggle]")!;
+  const wanted = matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+  const link = (navigator as any).connection;
+  const slow = () => !!link && (link.saveData || /(^|-)[23]g$/.test(link.effectiveType || ""));
+  let byHand = false, seen = true;
+
+  function sync() {
+    if (!wanted.matches || slow()) { video.pause(); film.classList.remove("on"); button.hidden = true; return; }
+    if (!video.src) video.src = (video.canPlayType('video/webm; codecs="av01.0.08M.08"') ? video.dataset.webm : video.dataset.mp4)!;
+    if (byHand || !seen) video.pause(); else video.play().catch(() => {});
+  }
+  video.addEventListener("playing", () => { film.classList.add("on"); button.hidden = false; });
+  video.addEventListener("error", () => {
+    if (!video.src.endsWith(video.dataset.mp4!)) { video.src = video.dataset.mp4!; sync(); }
+    else { film.classList.remove("on"); button.hidden = true; }
+  });
+  button.addEventListener("click", () => {
+    byHand = !byHand;
+    button.classList.toggle("paused", byHand);
+    button.querySelector("span")!.textContent = byHand ? "Play" : "Pause";
+    sync();
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(film);
+  wanted.addEventListener("change", sync);
+</script>
