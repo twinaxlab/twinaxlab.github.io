@@ -30,4 +30,4 @@ One account can run several labs at the same time as long as their running devic
 
 ## Browsers and processors
 
-The app supports Chrome, Edge, Brave and Opera. The server runs on 64-bit Intel and AMD processors.
+The app runs in any browser based on Chromium. The server runs on 64-bit Intel and AMD processors.

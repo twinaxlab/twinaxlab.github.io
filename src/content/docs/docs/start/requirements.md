@@ -32,4 +32,4 @@ A device writes only its changes to disk, so ten routers use one copy of the ima
 
 ## Your computer
 
-Chrome, Edge, Brave or Opera, and a network connection to the server.
+Any browser based on Chromium, such as Chrome, Edge or Brave, and a network connection to the server.

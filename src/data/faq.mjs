@@ -5,7 +5,7 @@ export const faq = [
     ["Which system do I need?", "A 64-bit Linux server or PC with an Intel or AMD processor. Packages are made for Debian, Ubuntu and Fedora, and there is a tar archive for other distributions.", "docs/start/requirements/"],
     ["Can I run it in a virtual machine?", "Yes, in VMware, VirtualBox, KVM or Hyper-V. Turn on nested virtualisation for the machine, or virtual devices will not start.", "docs/start/virtual-machine/"],
     ["Does it run on Windows or a Mac?", "Install it in a Linux virtual machine and use it from the browser of your Windows PC or Intel Mac. ARM processors, Apple silicon included, are not supported.", "docs/start/virtual-machine/"],
-    ["Which browsers work?", "Chrome, Edge, Brave and Opera. Firefox is on the roadmap.", "roadmap/"],
+    ["Which browsers work?", "Any browser based on Chromium, such as Chrome, Edge, Brave, Opera or Vivaldi. Firefox is on the roadmap.", "roadmap/"],
     ["Does it need the internet?", "No. Installing pulls packages from your distribution, and some ready-made devices are fetched the first time you use them. After that a lab runs offline.", "docs/start/install/"],
   ]],
   ["Moving from another platform", [

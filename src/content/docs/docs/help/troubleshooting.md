@@ -15,7 +15,7 @@ journalctl -u twinax -n 50
 
 - **Another program has port 80.** `ss` shows its name. Stop Apache or nginx on that server and restart `twinax`.
 - **It opens on the server and nowhere else.** A firewall is in between. [Ports](/docs/admin/network/#ports)
-- **It says that the browser is not supported.** Use Chrome, Edge, Brave or Opera.
+- **It says that the browser is not supported.** Use a Chromium-based one, such as Chrome or Edge.
 
 ## A device does not start
 
