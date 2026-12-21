@@ -1,0 +1,8 @@
+---
+import Default from "@astrojs/starlight/components/ThemeProvider.astro";
+---
+<script is:inline>
+  // dark like the rest of the site until the reader chooses
+  try { if (localStorage.getItem("starlight-theme") === null) localStorage.setItem("starlight-theme", "dark"); } catch {}
+</script>
+<Default />

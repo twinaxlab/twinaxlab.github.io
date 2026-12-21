@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import { tree } from "./tree.mjs";
+import { site } from "../site.mjs";
+const title = Object.fromEntries((await getCollection("docs")).map((d) => [d.id, d.data.title]));
+---
+<div class="all">
+  {tree.map(([group, folder, pages]) => (
+    <section>
+      <h2 id={folder}>{group}</h2>
+      <ul>{pages.map((p) => <li><a href={`${site.base}docs/${folder}/${p}/`}>{title[`docs/${folder}/${p}`]}</a></li>)}</ul>
+    </section>
+  ))}
+</div>
+<style>
+  .all { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2.5rem 2rem; margin-top: 2.5rem; }
+  .all section { margin: 0; }
+  h2 { font-size: 1.125rem; margin: 0 0 .625rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { margin: 0; }
+  a { display: block; padding-block: .3125rem; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
