@@ -1,0 +1,210 @@
+# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+version: 1
+id: "81591048-f0bc-4869-970f-e51f9d22f17d"
+name: static-routes
+meta:
+  scripttimeout: 600
+  lock: 0
+  version: 1
+topology:
+  nodes:
+    - id: 1
+      name: PC1
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 80
+      top: 220
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 2
+      name: R1
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 300
+      top: 200
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+        - {id: 1, name: eth1, type: ethernet}
+    - id: 3
+      name: R2
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 560
+      top: 200
+      interfaces:
+        - {id: 1, name: eth1, type: ethernet}
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 4
+      name: PC2
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 780
+      top: 220
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+  links:
+    - endpoints: ["PC1:eth0", "R1:eth0"]
+      id: 1
+      type: bridge
+      name: w0
+      left: 0
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["R1:eth1", "R2:eth1"]
+      id: 2
+      type: bridge
+      name: w1
+      left: 50
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["R2:eth0", "PC2:eth0"]
+      id: 3
+      type: bridge
+      name: w2
+      left: 100
+      top: 400
+      visibility: 0
+      icon: lan.png
+objects:
+  textobjects:
+    - id: 1
+      name: text 1
+      type: text
+      html: "<div id=\"customText1\" class=\"customShape customText context-menu\" data-path=\"1\" style=\"position:absolute;top:290px;left:125px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">10.0.1.0/24</p></div>"
+    - id: 2
+      name: text 2
+      type: text
+      html: "<div id=\"customText2\" class=\"customShape customText context-menu\" data-path=\"2\" style=\"position:absolute;top:290px;left:365px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">10.0.12.0/30</p></div>"
+    - id: 3
+      name: text 3
+      type: text
+      html: "<div id=\"customText3\" class=\"customShape customText context-menu\" data-path=\"3\" style=\"position:absolute;top:290px;left:605px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">10.0.2.0/24</p></div>"
+  configs:
+    - id: 1
+      text: |
+        ip 10.0.1.10/24 10.0.1.1
+    - id: 4
+      text: |
+        ip 10.0.2.10/24 10.0.2.1
+beside:
+  day0:
+    "2":
+      frr.conf: |
+        frr defaults traditional
+        hostname R1
+        service integrated-vtysh-config
+        !
+        interface eth0
+         ip address 10.0.1.1/24
+        exit
+        !
+        interface eth1
+         ip address 10.0.12.1/30
+        exit
+        !
+        ip route 10.0.2.0/24 10.0.12.2
+        !
+        end
+    "3":
+      frr.conf: |
+        frr defaults traditional
+        hostname R2
+        service integrated-vtysh-config
+        !
+        interface eth0
+         ip address 10.0.2.1/24
+        exit
+        !
+        interface eth1
+         ip address 10.0.12.2/30
+        exit
+        !
+        ip route 10.0.1.0/24 10.0.12.1
+        !
+        end
+  workbook:
+    tasks:
+      - id: t1
+        title: Read the routing table
+        text: "Open the console of R1 and run `show ip route`. Find the two connected networks and the static route to 10.0.2.0/24."
+        checks:
+          - name: R1 has a static route to 10.0.2.0/24
+            node: 2
+            command: show ip route static
+            expect: "S>\\*\\s+10\\.0\\.2\\.0/24"
+            wait_s: 5
+      - id: t2
+        title: Follow a packet
+        text: "On PC1 run `trace 10.0.2.10 -P 1`. The packet crosses 10.0.1.1, then 10.0.12.2, then reaches PC2."
+        checks:
+          - name: The path goes through R2
+            node: 1
+            command: trace 10.0.2.10 -P 1
+            expect: "10\\.0\\.12\\.2"
+            wait_s: 5
+      - id: t3
+        title: Remove the way back
+        text: "On R2 run `configure terminal`, then `no ip route 10.0.1.0/24 10.0.12.1`. Ping PC2 from PC1 again: the request arrives and the answer has no way back. Capture on the cable between R1 and R2 to see it. Put the route back when you are done."
+        checks: []
+    checks:
+      - id: cda5b3cf9
+        kind: ping
+        node: 1
+        expect: pass
+        name: PC1 reaches PC2
+        target: "10.0.2.10"
+        count: 4
+        min_replies: 3
+      - id: c4a0aff68
+        kind: ping
+        node: 4
+        expect: pass
+        name: PC2 reaches PC1
+        target: "10.0.1.10"
+        count: 4
+        min_replies: 3
+      - id: c1a1d8a31
+        kind: command
+        node: 3
+        expect: pass
+        name: R2 knows the way back
+        command: show ip route static
+        match: "10\\.0\\.1\\.0/24"
+    experiments:
+      - id: e9328a885
+        name: The link between the routers goes down
+        probes:
+          - id: pcc7128
+            kind: ping
+            node: 1
+            target: "10.0.2.10"
+            count: 10
+        fault:
+          kind: suspend_link
+          links:
+            - node: 2
+              iface: 1

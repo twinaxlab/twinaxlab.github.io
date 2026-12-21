@@ -1,0 +1,63 @@
+{
+ "title": "DHCP and NAT behind one public address",
+ "level": "Beginner",
+ "minutes": 30,
+ "what": "A Linux gateway gives addresses to a small office and hides it behind one public address.",
+ "learn": [
+  "Follow a DHCP exchange packet by packet",
+  "See the source address change as a packet leaves",
+  "Know what a provider sees of a private network"
+ ],
+ "slug": "dhcp-nat",
+ "checks": 6,
+ "devices": [
+  {
+   "name": "PC1",
+   "kind": "PC"
+  },
+  {
+   "name": "PC2",
+   "kind": "PC"
+  },
+  {
+   "name": "SW1",
+   "kind": "Switch"
+  },
+  {
+   "name": "GATEWAY",
+   "kind": "Linux host"
+  },
+  {
+   "name": "ISP",
+   "kind": "FRR router"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Ask for an address",
+   "text": "On PC1 run `ip dhcp`. The four letters DORA are the four packets: discover, offer, request, acknowledge. Do the same on PC2.",
+   "checks": [
+    "PC1 has an address from the pool",
+    "PC2 has an address from the pool"
+   ]
+  },
+  {
+   "title": "Leave the office",
+   "text": "Ping 192.0.2.1 from PC1. ISP has no route to 192.168.10.0/24, and the answer still comes back.",
+   "checks": [
+    "ISP does not know the office"
+   ]
+  },
+  {
+   "title": "Catch the change",
+   "text": "Capture on the cable PC1 to SW1 and on the cable GATEWAY to ISP at the same time, and ping again. The same packet has two source addresses.",
+   "checks": []
+  }
+ ],
+ "alwaysChecked": [
+  "PC1 reaches the internet side",
+  "PC2 reaches the internet side",
+  "PC1 reaches its gateway"
+ ],
+ "experiment": "The line to the provider is cut"
+}

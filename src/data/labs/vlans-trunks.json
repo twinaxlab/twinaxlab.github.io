@@ -1,0 +1,75 @@
+{
+ "title": "VLANs and trunks",
+ "level": "Beginner",
+ "minutes": 30,
+ "what": "Two switches carry two VLANs over one trunk, and one router port routes between them.",
+ "learn": [
+  "See what the VLAN of a port decides",
+  "See the VLAN tag on a trunk",
+  "Route between VLANs through one cable"
+ ],
+ "slug": "vlans-trunks",
+ "checks": 5,
+ "devices": [
+  {
+   "name": "PC1",
+   "kind": "PC"
+  },
+  {
+   "name": "PC2",
+   "kind": "PC"
+  },
+  {
+   "name": "SW1",
+   "kind": "Switch"
+  },
+  {
+   "name": "R1",
+   "kind": "FRR router"
+  },
+  {
+   "name": "SW2",
+   "kind": "Switch"
+  },
+  {
+   "name": "PC3",
+   "kind": "PC"
+  },
+  {
+   "name": "PC4",
+   "kind": "PC"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Stay inside a VLAN",
+   "text": "Ping 10.0.10.13 from PC1. Both PCs are in VLAN 10, on two switches, and the router sees nothing of it.",
+   "checks": [
+    "PC1 reaches PC3 in its own VLAN"
+   ]
+  },
+  {
+   "title": "Find the tag",
+   "text": "Capture on the cable between SW1 and SW2 and ping again. The frames carry an 802.1Q header with VLAN 10. On the cable of PC1 there is none.",
+   "checks": []
+  },
+  {
+   "title": "Cross to the other VLAN",
+   "text": "Run `trace 10.0.20.12 -P 1` on PC1. PC2 is on the same switch, and the packet still goes through R1.",
+   "checks": [
+    "The way to PC2 goes through R1"
+   ]
+  },
+  {
+   "title": "Forget a VLAN on the trunk",
+   "text": "Pick SW2, open Ports and take VLAN 20 off the trunk. PC4 loses everything, PC3 nothing. Put it back when you are done.",
+   "checks": []
+  }
+ ],
+ "alwaysChecked": [
+  "PC1 reaches PC4 in the other VLAN",
+  "PC2 reaches PC4",
+  "R1 has both networks"
+ ],
+ "experiment": "The trunk is cut"
+}

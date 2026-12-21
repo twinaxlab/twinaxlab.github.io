@@ -1,0 +1,214 @@
+# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+version: 1
+id: "55508806-4dac-42c3-b5b3-5d2902ea82ad"
+name: slow-wan
+meta:
+  scripttimeout: 600
+  lock: 0
+  version: 1
+topology:
+  nodes:
+    - id: 1
+      name: PC1
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 80
+      top: 220
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 2
+      name: PARIS
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 300
+      top: 200
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+        - {id: 1, name: eth1, type: ethernet}
+    - id: 3
+      name: ALGIERS
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 600
+      top: 200
+      interfaces:
+        - {id: 1, name: eth1, type: ethernet}
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 4
+      name: PC2
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 820
+      top: 220
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+  links:
+    - endpoints: ["PC1:eth0", "PARIS:eth0"]
+      id: 1
+      type: bridge
+      name: w0
+      left: 0
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["PARIS:eth1", "ALGIERS:eth1"]
+      id: 2
+      type: bridge
+      name: w1
+      left: 50
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["ALGIERS:eth0", "PC2:eth0"]
+      id: 3
+      type: bridge
+      name: w2
+      left: 100
+      top: 400
+      visibility: 0
+      icon: lan.png
+objects:
+  configs:
+    - id: 1
+      text: |
+        ip 10.10.1.10/24 10.10.1.1
+    - id: 4
+      text: |
+        ip 10.10.2.10/24 10.10.2.1
+  textobjects:
+    - id: 1
+      name: text 1
+      type: text
+      html: "<div id=\"customText1\" class=\"customShape customText context-menu\" data-path=\"1\" style=\"position:absolute;top:290px;left:375px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">WAN 10.10.0.0/30</p></div>"
+  extra:
+    order: [configs, textobjects]
+beside:
+  day0:
+    "2":
+      frr.conf: |
+        frr defaults traditional
+        hostname PARIS
+        service integrated-vtysh-config
+        !
+        interface eth0
+         ip address 10.10.1.1/24
+         ip ospf area 0
+         ip ospf passive
+        exit
+        !
+        interface eth1
+         ip address 10.10.0.1/30
+         ip ospf area 0
+         ip ospf network point-to-point
+        exit
+        !
+        router ospf
+         ospf router-id 1.1.1.1
+        exit
+        !
+        end
+    "3":
+      frr.conf: |
+        frr defaults traditional
+        hostname ALGIERS
+        service integrated-vtysh-config
+        !
+        interface eth0
+         ip address 10.10.2.1/24
+         ip ospf area 0
+         ip ospf passive
+        exit
+        !
+        interface eth1
+         ip address 10.10.0.2/30
+         ip ospf area 0
+         ip ospf network point-to-point
+        exit
+        !
+        router ospf
+         ospf router-id 2.2.2.2
+        exit
+        !
+        end
+  workbook:
+    tasks:
+      - id: t1
+        title: Measure the clean link
+        text: "On PC1 run `ping 10.10.2.10 -c 10` and note the times."
+        checks:
+          - name: PC1 reaches the other office
+            node: 1
+            command: ping 10.10.2.10 -c 3
+            expect: "bytes from 10\\.10\\.2\\.10"
+            wait_s: 5
+      - id: t2
+        title: Make it a satellite link
+        text: "Right-click the cable between PARIS and ALGIERS, open Quality and pick Satellite. Ping again."
+        checks: []
+      - id: t3
+        title: Let the lab measure it
+        text: "Open Lab, Workbook, Experiments and run \"Satellite on the WAN\". It pings, changes the cable, pings again, puts the cable back and shows both results side by side."
+        checks: []
+      - id: t4
+        title: Find where OSPF gives up
+        text: "Raise the loss on the cable step by step and watch `show ip ospf neighbor` on PARIS. The neighbour leaves when four hellos in a row are lost."
+        checks:
+          - name: PARIS and ALGIERS are neighbours
+            node: 2
+            command: show ip ospf neighbor
+            expect: "2\\.2\\.2\\.2.*Full"
+            wait_s: 5
+    checks:
+      - id: caf5d8f41
+        kind: ping
+        node: 1
+        expect: pass
+        name: PC1 reaches PC2
+        target: "10.10.2.10"
+        count: 4
+        min_replies: 3
+      - id: c302d79bb
+        kind: ping
+        node: 4
+        expect: pass
+        name: PC2 reaches PC1
+        target: "10.10.1.10"
+        count: 4
+        min_replies: 3
+    experiments:
+      - id: e9dd3ec16
+        name: Satellite on the WAN
+        probes:
+          - id: pada505
+            kind: ping
+            node: 1
+            target: "10.10.2.10"
+            count: 10
+        fault:
+          kind: impairment
+          profile: Satellite
+          links:
+            - node: 2
+              iface: 1

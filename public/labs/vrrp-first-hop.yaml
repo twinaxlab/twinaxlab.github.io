@@ -1,0 +1,394 @@
+# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+version: 1
+id: "70848116-4c7b-40cf-a983-d12cdb445a26"
+name: vrrp-first-hop
+meta:
+  scripttimeout: 600
+  lock: 0
+  version: 1
+topology:
+  nodes:
+    - id: 1
+      name: PC1
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 60
+      top: 80
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 2
+      name: PC2
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 60
+      top: 330
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 3
+      name: SW1
+      type: ethswitch
+      template: ethswitch
+      image: ""
+      ethernet: 8
+      ram: 64
+      cpu: 0
+      console: telnet
+      delay: 0
+      icon: nest-affinity-square-blue-switch.svg
+      config: 0
+      left: 250
+      top: 205
+      interfaces:
+        - {id: 0, name: e0, type: ethernet}
+        - {id: 1, name: e1, type: ethernet}
+        - {id: 2, name: e2, type: ethernet}
+        - {id: 3, name: e3, type: ethernet}
+    - id: 4
+      name: GW1
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 470
+      top: 60
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+        - {id: 1, name: eth1, type: ethernet}
+    - id: 5
+      name: GW2
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 470
+      top: 340
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+        - {id: 1, name: eth1, type: ethernet}
+    - id: 6
+      name: CORE
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 700
+      top: 200
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+        - {id: 1, name: eth1, type: ethernet}
+        - {id: 2, name: eth2, type: ethernet}
+    - id: 7
+      name: SRV
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 900
+      top: 220
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+  links:
+    - endpoints: ["PC1:eth0", "SW1:e0"]
+      id: 1
+      type: bridge
+      name: w0
+      left: 0
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["PC2:eth0", "SW1:e1"]
+      id: 2
+      type: bridge
+      name: w1
+      left: 50
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["SW1:e2", "GW1:eth0"]
+      id: 3
+      type: bridge
+      name: w2
+      left: 100
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["SW1:e3", "GW2:eth0"]
+      id: 4
+      type: bridge
+      name: w3
+      left: 150
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["GW1:eth1", "CORE:eth0"]
+      id: 5
+      type: bridge
+      name: w4
+      left: 200
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["GW2:eth1", "CORE:eth1"]
+      id: 6
+      type: bridge
+      name: w5
+      left: 250
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["CORE:eth2", "SRV:eth0"]
+      id: 7
+      type: bridge
+      name: w6
+      left: 300
+      top: 400
+      visibility: 0
+      icon: lan.png
+objects:
+  textobjects:
+    - id: 1
+      name: text 1
+      type: text
+      html: "<div id=\"customText1\" class=\"customShape customText context-menu\" data-path=\"1\" style=\"position:absolute;top:300px;left:195px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">Gateway 10.0.10.1</p></div>"
+  configs:
+    - id: 1
+      text: |
+        ip 10.0.10.11/24 10.0.10.1
+    - id: 2
+      text: |
+        ip 10.0.10.12/24 10.0.10.1
+    - id: 7
+      text: |
+        ip 10.0.99.10/24 10.0.99.1
+beside:
+  day0:
+    "4":
+      frr.conf: |
+        frr defaults traditional
+        hostname GW1
+        service integrated-vtysh-config
+        !
+        interface eth0
+         ip address 10.0.10.2/24
+         vrrp 10 version 3
+         vrrp 10 priority 200
+         vrrp 10 advertisement-interval 1000
+         vrrp 10 ip 10.0.10.1
+         ip ospf area 0
+         ip ospf passive
+        exit
+        !
+        interface eth1
+         ip address 10.0.1.1/30
+         ip ospf area 0
+         ip ospf network point-to-point
+         ip ospf hello-interval 1
+         ip ospf dead-interval 4
+        exit
+        !
+        router ospf
+         ospf router-id 1.1.1.1
+        exit
+        !
+        end
+      daemons: |
+        zebra=yes
+        bgpd=no
+        ospfd=yes
+        ospf6d=no
+        ripd=no
+        ripngd=no
+        isisd=no
+        pimd=no
+        ldpd=no
+        nhrpd=no
+        eigrpd=no
+        babeld=no
+        sharpd=no
+        pbrd=no
+        bfdd=no
+        fabricd=no
+        vrrpd=yes
+        staticd=yes
+        vtysh_enable=yes
+        zebra_options="  -A 127.0.0.1 -s 90000000"
+        ospfd_options="  -A 127.0.0.1"
+        vrrpd_options="  -A 127.0.0.1"
+        staticd_options="-A 127.0.0.1"
+        # the shared address lives on an interface of its own, with the VRRP group's MAC address
+        # and only the master answers for it: without arp_ignore the backup answers too, with its own MAC address
+        echo 1 > /proc/sys/net/ipv4/conf/all/arp_ignore
+        ip link show vrrp10 >/dev/null 2>&1 || { ip link add vrrp10 link eth0 type macvlan mode bridge; ip link set vrrp10 address 00:00:5e:00:01:0a; ip addr add 10.0.10.1/32 dev vrrp10; ip link set vrrp10 up; }
+    "5":
+      frr.conf: |
+        frr defaults traditional
+        hostname GW2
+        service integrated-vtysh-config
+        !
+        interface eth0
+         ip address 10.0.10.3/24
+         vrrp 10 version 3
+         vrrp 10 priority 100
+         vrrp 10 advertisement-interval 1000
+         vrrp 10 ip 10.0.10.1
+         ip ospf area 0
+         ip ospf passive
+        exit
+        !
+        interface eth1
+         ip address 10.0.2.1/30
+         ip ospf area 0
+         ip ospf network point-to-point
+         ip ospf hello-interval 1
+         ip ospf dead-interval 4
+        exit
+        !
+        router ospf
+         ospf router-id 2.2.2.2
+        exit
+        !
+        end
+      daemons: |
+        zebra=yes
+        bgpd=no
+        ospfd=yes
+        ospf6d=no
+        ripd=no
+        ripngd=no
+        isisd=no
+        pimd=no
+        ldpd=no
+        nhrpd=no
+        eigrpd=no
+        babeld=no
+        sharpd=no
+        pbrd=no
+        bfdd=no
+        fabricd=no
+        vrrpd=yes
+        staticd=yes
+        vtysh_enable=yes
+        zebra_options="  -A 127.0.0.1 -s 90000000"
+        ospfd_options="  -A 127.0.0.1"
+        vrrpd_options="  -A 127.0.0.1"
+        staticd_options="-A 127.0.0.1"
+        # the shared address lives on an interface of its own, with the VRRP group's MAC address
+        # and only the master answers for it: without arp_ignore the backup answers too, with its own MAC address
+        echo 1 > /proc/sys/net/ipv4/conf/all/arp_ignore
+        ip link show vrrp10 >/dev/null 2>&1 || { ip link add vrrp10 link eth0 type macvlan mode bridge; ip link set vrrp10 address 00:00:5e:00:01:0a; ip addr add 10.0.10.1/32 dev vrrp10; ip link set vrrp10 up; }
+    "6":
+      frr.conf: |
+        frr defaults traditional
+        hostname CORE
+        service integrated-vtysh-config
+        !
+        interface eth0
+         ip address 10.0.1.2/30
+         ip ospf area 0
+         ip ospf network point-to-point
+         ip ospf hello-interval 1
+         ip ospf dead-interval 4
+        exit
+        !
+        interface eth1
+         ip address 10.0.2.2/30
+         ip ospf area 0
+         ip ospf network point-to-point
+         ip ospf hello-interval 1
+         ip ospf dead-interval 4
+        exit
+        !
+        interface eth2
+         ip address 10.0.99.1/24
+         ip ospf area 0
+         ip ospf passive
+        exit
+        !
+        router ospf
+         ospf router-id 9.9.9.9
+        exit
+        !
+        end
+  workbook:
+    tasks:
+      - id: t1
+        title: Find the master
+        text: "On GW1 run `show vrrp`. GW1 is master because its priority is 200 and GW2 has 100."
+        checks:
+          - name: GW1 is master
+            node: 4
+            command: show vrrp
+            expect: "Status \\(v4\\)\\s+Master"
+            wait_s: 5
+          - name: GW2 waits
+            node: 5
+            command: show vrrp
+            expect: "Status \\(v4\\)\\s+Backup"
+            wait_s: 5
+      - id: t2
+        title: Look at the shared MAC address
+        text: "Ping 10.0.10.1 from PC1, then run `arp`. The address starts with 00:00:5e:00:01, the range kept for VRRP, and ends with the group number."
+        checks:
+          - name: PC1 learned the shared address
+            node: 1
+            command: ping 10.0.10.1 -c 1
+            expect: "bytes from 10\\.0\\.10\\.1"
+            wait_s: 5
+      - id: t3
+        title: Stop the master
+        text: "Start `ping 10.0.99.10 -t` on PC1, then stop GW1 from its right-click menu. Count the lost answers. Start GW1 again and watch it take its place back."
+        checks: []
+    checks:
+      - id: c3bc5d4ea
+        kind: ping
+        node: 1
+        expect: pass
+        name: PC1 reaches the server
+        target: "10.0.99.10"
+        count: 4
+        min_replies: 3
+      - id: c745535d8
+        kind: ping
+        node: 2
+        expect: pass
+        name: PC2 reaches the server
+        target: "10.0.99.10"
+        count: 4
+        min_replies: 3
+    experiments:
+      - id: e544b9d81
+        name: The master gateway stops
+        probes:
+          - id: p41d985
+            kind: ping
+            node: 1
+            target: "10.0.99.10"
+            count: 10
+        fault:
+          kind: stop_device
+          node: 4

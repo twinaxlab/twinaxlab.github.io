@@ -1,0 +1,62 @@
+{
+ "title": "A slow and lossy WAN link",
+ "level": "Beginner",
+ "minutes": 25,
+ "what": "Two offices over a WAN cable. You give the cable the delay and loss of a satellite link and measure both sides of the change.",
+ "learn": [
+  "Set delay, jitter, loss and rate on a cable",
+  "Measure a path before and after a change",
+  "Read the difference between latency and loss"
+ ],
+ "slug": "slow-wan",
+ "checks": 4,
+ "devices": [
+  {
+   "name": "PC1",
+   "kind": "PC"
+  },
+  {
+   "name": "PARIS",
+   "kind": "FRR router"
+  },
+  {
+   "name": "ALGIERS",
+   "kind": "FRR router"
+  },
+  {
+   "name": "PC2",
+   "kind": "PC"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Measure the clean link",
+   "text": "On PC1 run `ping 10.10.2.10 -c 10` and note the times.",
+   "checks": [
+    "PC1 reaches the other office"
+   ]
+  },
+  {
+   "title": "Make it a satellite link",
+   "text": "Right-click the cable between PARIS and ALGIERS, open Quality and pick Satellite. Ping again.",
+   "checks": []
+  },
+  {
+   "title": "Let the lab measure it",
+   "text": "Open Lab, Workbook, Experiments and run \"Satellite on the WAN\". It pings, changes the cable, pings again, puts the cable back and shows both results side by side.",
+   "checks": []
+  },
+  {
+   "title": "Find where OSPF gives up",
+   "text": "Raise the loss on the cable step by step and watch `show ip ospf neighbor` on PARIS. The neighbour leaves when four hellos in a row are lost.",
+   "checks": [
+    "PARIS and ALGIERS are neighbours"
+   ]
+  }
+ ],
+ "alwaysChecked": [
+  "PC1 reaches PC2",
+  "PC2 reaches PC1"
+ ],
+ "experiment": "Satellite on the WAN"
+}

@@ -1,0 +1,348 @@
+# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+version: 1
+id: d8cdda53-50ac-46c4-92b4-7c26b38a6bc2
+name: firewall-dmz
+meta:
+  scripttimeout: 600
+  lock: 0
+  version: 1
+topology:
+  nodes:
+    - id: 1
+      name: OUTSIDE
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 60
+      top: 220
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 2
+      name: FW
+      type: qemu
+      template: linux-host
+      image: linux-nest-debian-12-20261117-2665
+      console: telnet
+      cpu: 1
+      cpulimit: 1
+      ram: 512
+      ethernet: 3
+      uuid: "0d71fd5a-e3e5-4b28-8345-e7df53b85c44"
+      firstmac: ""
+      qemu_options: "-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host"
+      qemu_version: "2.12.0"
+      qemu_arch: x86_64
+      qemu_nic: virtio-net-pci
+      delay: 0
+      icon: Server.png
+      config: 0
+      left: 340
+      top: 200
+      interfaces:
+        - {id: 0, name: e0, type: ethernet}
+        - {id: 1, name: e1, type: ethernet}
+        - {id: 2, name: e2, type: ethernet}
+    - id: 3
+      name: OFFICE
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 340
+      top: 420
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 4
+      name: SW1
+      type: ethswitch
+      template: ethswitch
+      image: ""
+      ethernet: 8
+      ram: 64
+      cpu: 0
+      console: telnet
+      delay: 0
+      icon: nest-affinity-square-blue-switch.svg
+      config: 0
+      left: 580
+      top: 205
+      interfaces:
+        - {id: 0, name: e0, type: ethernet}
+        - {id: 1, name: e1, type: ethernet}
+        - {id: 2, name: e2, type: ethernet}
+    - id: 5
+      name: WEB
+      type: qemu
+      template: linux-host
+      image: linux-nest-debian-12-20261117-2665
+      console: telnet
+      cpu: 1
+      cpulimit: 1
+      ram: 512
+      ethernet: 1
+      uuid: "1a9840ac-26c4-417b-94b6-a42ae5f1d09a"
+      firstmac: ""
+      qemu_options: "-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host"
+      qemu_version: "2.12.0"
+      qemu_arch: x86_64
+      qemu_nic: virtio-net-pci
+      delay: 0
+      icon: Server.png
+      config: 0
+      left: 800
+      top: 80
+      interfaces:
+        - {id: 0, name: e0, type: ethernet}
+    - id: 6
+      name: MAIL
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 800
+      top: 340
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+  links:
+    - endpoints: ["OUTSIDE:eth0", "FW:e0"]
+      id: 1
+      type: bridge
+      name: w0
+      left: 0
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["FW:e1", "OFFICE:eth0"]
+      id: 2
+      type: bridge
+      name: w1
+      left: 50
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["FW:e2", "SW1:e0"]
+      id: 3
+      type: bridge
+      name: w2
+      left: 100
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["SW1:e1", "WEB:e0"]
+      id: 4
+      type: bridge
+      name: w3
+      left: 150
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["SW1:e2", "MAIL:eth0"]
+      id: 5
+      type: bridge
+      name: w4
+      left: 200
+      top: 400
+      visibility: 0
+      icon: lan.png
+objects:
+  textobjects:
+    - id: 1
+      name: text 1
+      type: text
+      html: "<div id=\"customText1\" class=\"customShape customText context-menu\" data-path=\"1\" style=\"position:absolute;top:160px;left:135px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">Internet</p></div>"
+    - id: 2
+      name: text 2
+      type: text
+      html: "<div id=\"customText2\" class=\"customShape customText context-menu\" data-path=\"2\" style=\"position:absolute;top:400px;left:415px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">Office 10.0.1.0/24</p></div>"
+    - id: 3
+      name: text 3
+      type: text
+      html: "<div id=\"customText3\" class=\"customShape customText context-menu\" data-path=\"3\" style=\"position:absolute;top:110px;left:535px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">DMZ 203.0.113.0/24</p></div>"
+  configs:
+    - id: 1
+      text: |
+        ip 198.51.100.10/24 198.51.100.1
+    - id: 3
+      text: |
+        ip 10.0.1.10/24 10.0.1.1
+    - id: 6
+      text: |
+        ip 203.0.113.20/24 203.0.113.1
+beside:
+  day0:
+    "2":
+      meta-data: |
+        instance-id: fw
+        local-hostname: fw
+        network-interfaces: |
+          auto ens3
+          iface ens3 inet static
+            address 198.51.100.1
+            netmask 255.255.255.0
+          auto ens4
+          iface ens4 inet static
+            address 10.0.1.1
+            netmask 255.255.255.0
+          auto ens5
+          iface ens5 inet static
+            address 203.0.113.1
+            netmask 255.255.255.0
+      user-data: |
+        #cloud-config
+        hostname: fw
+        ssh_pwauth: false
+        password: twinax
+        chpasswd: {expire: false}
+        write_files:
+          - path: /etc/sysctl.d/90-router.conf
+            content: |
+              net.ipv4.ip_forward=1
+          - path: /etc/firewall.rules
+            content: |
+              # OUTSIDE is ens3, the office is ens4, the DMZ is ens5
+              *filter
+              :INPUT ACCEPT [0:0]
+              :FORWARD DROP [0:0]
+              :OUTPUT ACCEPT [0:0]
+              -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+              -A FORWARD -i ens4 -j ACCEPT
+              -A FORWARD -i ens3 -o ens5 -d 203.0.113.10 -p tcp --dport 80 -j ACCEPT
+              -A FORWARD -i ens3 -o ens5 -p icmp --icmp-type echo-request -j ACCEPT
+              COMMIT
+              *nat
+              :POSTROUTING ACCEPT [0:0]
+              -A POSTROUTING -o ens3 -s 10.0.1.0/24 -j MASQUERADE
+              COMMIT
+          - path: /etc/systemd/system/firewall.service
+            content: |
+              [Unit]
+              Before=network-pre.target
+              Wants=network-pre.target
+              [Service]
+              Type=oneshot
+              RemainAfterExit=yes
+              ExecStart=/usr/sbin/iptables-restore /etc/firewall.rules
+              [Install]
+              WantedBy=multi-user.target
+        runcmd:
+          - sysctl --system
+          - systemctl enable --now firewall
+    "5":
+      meta-data: |
+        instance-id: web
+        local-hostname: web
+        network-interfaces: |
+          auto ens3
+          iface ens3 inet static
+            address 203.0.113.10
+            netmask 255.255.255.0
+            gateway 203.0.113.1
+      user-data: |
+        #cloud-config
+        hostname: web
+        ssh_pwauth: false
+        password: twinax
+        chpasswd: {expire: false}
+        write_files:
+          - path: /srv/www/index.html
+            content: |
+              <h1>The web server in the DMZ</h1>
+          - path: /etc/systemd/system/web.service
+            content: |
+              [Service]
+              ExecStart=/usr/bin/python3 -m http.server 80 --directory /srv/www
+              [Install]
+              WantedBy=multi-user.target
+        runcmd:
+          - systemctl enable --now web
+  workbook:
+    tasks:
+      - id: t1
+        title: Use the public service
+        text: "On OUTSIDE run `ping 203.0.113.10 -P 6 -p 80 -c 3`. That is a TCP connection to port 80, and the web server accepts it."
+        checks:
+          - name: The web server answers the internet
+            node: 1
+            command: ping 203.0.113.10 -P 6 -p 80 -c 2
+            expect: "Connect\\s+80@203\\.0\\.113\\.10 seq=\\d+ ttl"
+            wait_s: 5
+      - id: t2
+        title: Try to get in
+        text: "From OUTSIDE ping 10.0.1.10, then try port 25 on 203.0.113.20. The firewall drops both without an answer."
+        checks:
+          - name: The office is closed to the internet
+            node: 1
+            command: ping 10.0.1.10 -c 2
+            expect: timeout
+            wait_s: 5
+          - name: Only port 80 is open
+            node: 1
+            command: ping 203.0.113.10 -P 6 -p 22 -c 2
+            expect: timeout
+            wait_s: 5
+      - id: t3
+        title: Start from the DMZ
+        text: "Someone took over MAIL. From there ping 10.0.1.10. No rule lets the DMZ open a connection, so the damage stays where it is."
+        checks:
+          - name: The DMZ cannot reach the office
+            node: 6
+            command: ping 10.0.1.10 -c 2
+            expect: timeout
+            wait_s: 5
+      - id: t4
+        title: Watch the rules count
+        text: "Sign in to FW as `debian` with the password `twinax` and run `sudo iptables -vnL FORWARD`. The counters show how much passed by each rule and how much the policy dropped."
+        checks: []
+      - id: t5
+        title: Open one more port
+        text: "Let the internet reach port 25 of MAIL: add a rule to `/etc/firewall.rules` and load it with `sudo systemctl restart firewall`."
+        checks: []
+    checks:
+      - id: c153e39d7
+        kind: ping
+        node: 3
+        expect: pass
+        name: The office reaches the web server
+        target: "203.0.113.10"
+        count: 4
+        min_replies: 3
+      - id: ccd08be65
+        kind: ping
+        node: 3
+        expect: pass
+        name: The office reaches the internet
+        target: "198.51.100.10"
+        count: 4
+        min_replies: 3
+      - id: c2163bf11
+        kind: ping
+        node: 1
+        expect: pass
+        name: The internet reaches the web server
+        target: "203.0.113.10"
+        count: 4
+        min_replies: 3
+    experiments:
+      - id: ea87aa820
+        name: The cable to the DMZ is pulled
+        probes:
+          - id: p197847
+            kind: ping
+            node: 1
+            target: "203.0.113.10"
+            count: 10
+        fault:
+          kind: suspend_link
+          links:
+            - node: 2
+              iface: 2

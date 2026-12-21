@@ -1,0 +1,67 @@
+{
+ "title": "Spanning tree and the root bridge",
+ "level": "Intermediate",
+ "minutes": 35,
+ "what": "Three switches in a triangle. One is the root, one port blocks, and a cut cable opens it.",
+ "learn": [
+  "Find the root bridge and say why it won",
+  "Tell root, designated and alternate ports apart",
+  "Move the root and see which port blocks then"
+ ],
+ "images": "Cisco IOL, one layer-2 image, with your licence key.",
+ "slug": "spanning-tree",
+ "checks": 4,
+ "devices": [
+  {
+   "name": "SW1",
+   "kind": "Cisco IOL switch"
+  },
+  {
+   "name": "SW2",
+   "kind": "Cisco IOL switch"
+  },
+  {
+   "name": "SW3",
+   "kind": "Cisco IOL switch"
+  },
+  {
+   "name": "PC2",
+   "kind": "PC"
+  },
+  {
+   "name": "PC3",
+   "kind": "PC"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Find the root",
+   "text": "On SW1 run `show spanning-tree vlan 1`. It says that this bridge is the root. Its priority, 4096, is the lowest of the three.",
+   "checks": [
+    "SW1 is the root"
+   ]
+  },
+  {
+   "title": "Find the port that blocks",
+   "text": "Run the same command on SW3. Et0/0 is its root port, and Et0/1 is an alternate port that blocks: SW2 has the better priority on that cable.",
+   "checks": [
+    "SW3 blocks the cable to SW2"
+   ]
+  },
+  {
+   "title": "Move the root",
+   "text": "On SW3 enter `spanning-tree vlan 1 priority 0`. Before you look, say which port blocks now. Go back with `no spanning-tree vlan 1 priority`.",
+   "checks": []
+  },
+  {
+   "title": "Protect the PC port",
+   "text": "On SW2, port Et0/2, enter `spanning-tree bpduguard enable`, then cable that port to another switch and read what the switch says.",
+   "checks": []
+  }
+ ],
+ "alwaysChecked": [
+  "PC2 reaches PC3",
+  "PC3 reaches PC2"
+ ],
+ "experiment": "The cable from SW1 to SW3 is cut"
+}

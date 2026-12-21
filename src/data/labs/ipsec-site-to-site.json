@@ -1,0 +1,70 @@
+{
+ "title": "Site-to-site IPsec",
+ "level": "Advanced",
+ "minutes": 45,
+ "what": "Two offices joined over a provider that has no route to either. IKEv2 agrees the keys and a tunnel interface carries the traffic.",
+ "learn": [
+  "Read the IKEv2 and IPsec state",
+  "Prove that the traffic is encrypted",
+  "Find a wrong key by its symptoms"
+ ],
+ "images": "Cisco IOL, one router (L3) image, with your licence key.",
+ "slug": "ipsec-site-to-site",
+ "checks": 6,
+ "devices": [
+  {
+   "name": "PC1",
+   "kind": "PC"
+  },
+  {
+   "name": "HQ",
+   "kind": "Cisco IOL router"
+  },
+  {
+   "name": "ISP",
+   "kind": "FRR router"
+  },
+  {
+   "name": "BRANCH",
+   "kind": "Cisco IOL router"
+  },
+  {
+   "name": "PC2",
+   "kind": "PC"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Check the keys",
+   "text": "On HQ type `enable`, then `show crypto ikev2 sa`. The session with 203.0.113.2 is READY, so the line protocol of Tunnel0 is up.",
+   "checks": [
+    "The tunnel is up with IPsec"
+   ]
+  },
+  {
+   "title": "Check that packets are encrypted",
+   "text": "Ping 10.2.0.10 from PC1, then run `show crypto ipsec sa` on HQ. The counters encaps and decaps go up together.",
+   "checks": [
+    "PC1 reaches the other office",
+    "Packets pass the tunnel both ways"
+   ]
+  },
+  {
+   "title": "Look from the provider",
+   "text": "Capture on the cable HQ to ISP and ping again. You see ESP between two public addresses and nothing of 10.1.0.0/24. ISP has no route to it either.",
+   "checks": [
+    "ISP does not know the offices"
+   ]
+  },
+  {
+   "title": "Break the key",
+   "text": "On BRANCH enter `crypto ikev2 keyring KEYS`, `peer FAR`, `pre-shared-key wrong`, then run `clear crypto ikev2 sa`. Tunnel0 goes down on both sides. Read `show crypto ikev2 sa` and `show interface Tunnel0`, then put `twinax-lab` back.",
+   "checks": []
+  }
+ ],
+ "alwaysChecked": [
+  "PC1 reaches PC2",
+  "PC2 reaches PC1"
+ ],
+ "experiment": "The line of HQ is cut"
+}

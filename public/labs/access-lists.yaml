@@ -1,0 +1,218 @@
+# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+version: 1
+id: "6dc8c2e4-2f66-4d43-a427-9580233b4df7"
+name: access-lists
+meta:
+  scripttimeout: 600
+  lock: 0
+  version: 1
+topology:
+  nodes:
+    - id: 1
+      name: STAFF
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 80
+      top: 80
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 2
+      name: GUEST
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 80
+      top: 330
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 3
+      name: R1
+      type: iol
+      template: iol
+      image: L3-ADVENTERPRISEK9-M-15.4-2T.bin
+      ethernet: 1
+      nvram: 1024
+      ram: 384
+      serial: 0
+      console: ""
+      delay: 0
+      icon: Router-2D-Gen-White-S.svg
+      config: 1
+      left: 360
+      top: 200
+      interfaces:
+        - {id: 0, name: e0/0, type: ethernet}
+        - {id: 16, name: e0/1, type: ethernet}
+        - {id: 32, name: e0/2, type: ethernet}
+    - id: 4
+      name: SERVER
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 640
+      top: 220
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+  links:
+    - endpoints: ["STAFF:eth0", "R1:e0/0"]
+      id: 1
+      type: bridge
+      name: w0
+      left: 0
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["GUEST:eth0", "R1:e0/1"]
+      id: 2
+      type: bridge
+      name: w1
+      left: 50
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["R1:e0/2", "SERVER:eth0"]
+      id: 3
+      type: bridge
+      name: w2
+      left: 100
+      top: 400
+      visibility: 0
+      icon: lan.png
+objects:
+  textobjects:
+    - id: 1
+      name: text 1
+      type: text
+      html: "<div id=\"customText1\" class=\"customShape customText context-menu\" data-path=\"1\" style=\"position:absolute;top:90px;left:175px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">10.0.1.0/24</p></div>"
+    - id: 2
+      name: text 2
+      type: text
+      html: "<div id=\"customText2\" class=\"customShape customText context-menu\" data-path=\"2\" style=\"position:absolute;top:340px;left:175px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">10.0.2.0/24</p></div>"
+    - id: 3
+      name: text 3
+      type: text
+      html: "<div id=\"customText3\" class=\"customShape customText context-menu\" data-path=\"3\" style=\"position:absolute;top:290px;left:455px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">10.0.3.0/24</p></div>"
+  configs:
+    - id: 1
+      text: |
+        ip 10.0.1.10/24 10.0.1.1
+    - id: 2
+      text: |
+        ip 10.0.2.10/24 10.0.2.1
+    - id: 3
+      text: |
+        hostname R1
+        !
+        interface Ethernet0/0
+         ip address 10.0.1.1 255.255.255.0
+         no shutdown
+        !
+        interface Ethernet0/1
+         ip address 10.0.2.1 255.255.255.0
+         ip access-group GUESTS in
+         no shutdown
+        !
+        interface Ethernet0/2
+         ip address 10.0.3.1 255.255.255.0
+         no shutdown
+        !
+        ip access-list extended GUESTS
+         deny ip 10.0.2.0 0.0.0.255 10.0.3.0 0.0.0.255
+         deny ip 10.0.2.0 0.0.0.255 10.0.1.0 0.0.0.255
+         permit ip any any
+        !
+        no ip domain lookup
+        !
+        end
+    - id: 4
+      text: |
+        ip 10.0.3.10/24 10.0.3.1
+beside:
+  workbook:
+    tasks:
+      - id: t1
+        title: See it work
+        text: "Ping 10.0.3.10 from STAFF, then from GUEST. The router answers GUEST itself: administratively prohibited."
+        checks:
+          - name: STAFF reaches the server
+            node: 1
+            command: ping 10.0.3.10 -c 3
+            expect: "bytes from 10\\.0\\.3\\.10"
+            wait_s: 5
+          - name: GUEST is refused
+            node: 2
+            command: ping 10.0.3.10 -c 2
+            expect: "(?i)administratively prohibited"
+            wait_s: 5
+      - id: t2
+        title: Read the counters
+        text: "On R1 run `show ip access-lists`. The first line counts what GUEST just tried. A line that never counts is a line to question."
+        checks:
+          - name: The first line has hits
+            node: 3
+            command: show ip access-lists GUESTS
+            expect: "10 deny ip 10\\.0\\.2\\.0 0\\.0\\.0\\.255 10\\.0\\.3\\.0 0\\.0\\.0\\.255 \\(\\d+ match"
+            wait_s: 5
+      - id: t3
+        title: Put a line in the wrong place
+        text: "Under `ip access-list extended GUESTS` enter `5 permit ip any any`. GUEST reaches the server: the first line that fits decides. Take it out with `no 5`."
+        checks: []
+      - id: t4
+        title: Forget the last line
+        text: "Enter `no 30`, then ping 10.0.2.1 from GUEST. Every list ends with a deny that is not shown. Put `30 permit ip any any` back."
+        checks: []
+      - id: t5
+        title: Turn it round
+        text: "On Ethernet0/1 replace `ip access-group GUESTS in` with `ip access-group GUESTS out`. The counters stop, because packets from GUEST never leave by that port. Put it back."
+        checks: []
+    checks:
+      - id: cd4ed5bc4
+        kind: ping
+        node: 1
+        expect: pass
+        name: STAFF reaches the server
+        target: "10.0.3.10"
+        count: 4
+        min_replies: 3
+      - id: cc7a588d0
+        kind: ping
+        node: 2
+        expect: pass
+        name: GUEST reaches its gateway
+        target: "10.0.2.1"
+        count: 4
+        min_replies: 3
+      - id: cc704d36a
+        kind: command
+        node: 3
+        expect: pass
+        name: The list is on the guest port
+        command: show ip interface Ethernet0/1
+        match: "Inbound\\s+access list is GUESTS"
+    experiments:
+      - id: ec2b1455e
+        name: The cable to the server is cut
+        probes:
+          - id: p3a4966
+            kind: ping
+            node: 1
+            target: "10.0.3.10"
+            count: 10
+        fault:
+          kind: suspend_link
+          links:
+            - node: 3
+              iface: 32

@@ -1,0 +1,370 @@
+# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+version: 1
+id: e86408ae-2931-489e-9753-270be860e69f
+name: bgp-two-providers
+meta:
+  scripttimeout: 600
+  lock: 0
+  version: 1
+topology:
+  nodes:
+    - id: 1
+      name: PC1
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 60
+      top: 220
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 2
+      name: EDGE
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 250
+      top: 200
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+        - {id: 1, name: eth1, type: ethernet}
+        - {id: 2, name: eth2, type: ethernet}
+    - id: 3
+      name: ISP-A
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 480
+      top: 60
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+        - {id: 1, name: eth1, type: ethernet}
+    - id: 4
+      name: ISP-B
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 480
+      top: 340
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+        - {id: 1, name: eth1, type: ethernet}
+    - id: 5
+      name: CORE
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 710
+      top: 200
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+        - {id: 1, name: eth1, type: ethernet}
+        - {id: 2, name: eth2, type: ethernet}
+    - id: 6
+      name: WEB
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 910
+      top: 220
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+  links:
+    - endpoints: ["PC1:eth0", "EDGE:eth0"]
+      id: 1
+      type: bridge
+      name: w0
+      left: 0
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["EDGE:eth1", "ISP-A:eth0"]
+      id: 2
+      type: bridge
+      name: w1
+      left: 50
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["EDGE:eth2", "ISP-B:eth0"]
+      id: 3
+      type: bridge
+      name: w2
+      left: 100
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["ISP-A:eth1", "CORE:eth0"]
+      id: 4
+      type: bridge
+      name: w3
+      left: 150
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["ISP-B:eth1", "CORE:eth1"]
+      id: 5
+      type: bridge
+      name: w4
+      left: 200
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["CORE:eth2", "WEB:eth0"]
+      id: 6
+      type: bridge
+      name: w5
+      left: 250
+      top: 400
+      visibility: 0
+      icon: lan.png
+objects:
+  textobjects:
+    - id: 1
+      name: text 1
+      type: text
+      html: "<div id=\"customText1\" class=\"customShape customText context-menu\" data-path=\"1\" style=\"position:absolute;top:300px;left:160px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">AS 65010</p></div>"
+    - id: 2
+      name: text 2
+      type: text
+      html: "<div id=\"customText2\" class=\"customShape customText context-menu\" data-path=\"2\" style=\"position:absolute;top:60px;left:500px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">AS 65001</p></div>"
+    - id: 3
+      name: text 3
+      type: text
+      html: "<div id=\"customText3\" class=\"customShape customText context-menu\" data-path=\"3\" style=\"position:absolute;top:400px;left:500px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">AS 65002</p></div>"
+    - id: 4
+      name: text 4
+      type: text
+      html: "<div id=\"customText4\" class=\"customShape customText context-menu\" data-path=\"4\" style=\"position:absolute;top:300px;left:635px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">AS 65100</p></div>"
+  configs:
+    - id: 1
+      text: |
+        ip 203.0.113.10/24 203.0.113.1
+    - id: 6
+      text: |
+        ip 192.0.2.10/24 192.0.2.1
+beside:
+  day0:
+    "2":
+      frr.conf: |
+        frr defaults traditional
+        hostname EDGE
+        service integrated-vtysh-config
+        !
+        interface eth0
+         ip address 203.0.113.1/24
+        exit
+        !
+        interface eth1
+         ip address 198.51.100.2/30
+        exit
+        !
+        interface eth2
+         ip address 198.51.100.6/30
+        exit
+        !
+
+        ip prefix-list OURS seq 5 permit 203.0.113.0/24
+        !
+        route-map FROM-A permit 10
+         set local-preference 200
+        exit
+        !
+        route-map FROM-B permit 10
+         set local-preference 100
+        exit
+        !
+        route-map TO-A permit 10
+         match ip address prefix-list OURS
+        exit
+        !
+        route-map TO-B permit 10
+         match ip address prefix-list OURS
+         set as-path prepend 65010 65010
+        exit
+        !
+        router bgp 65010
+         bgp router-id 203.0.113.1
+         timers bgp 3 9
+         neighbor 198.51.100.1 remote-as 65001
+         neighbor 198.51.100.1 description ISP-A
+         neighbor 198.51.100.5 remote-as 65002
+         neighbor 198.51.100.5 description ISP-B
+         address-family ipv4 unicast
+          network 203.0.113.0/24
+          neighbor 198.51.100.1 route-map FROM-A in
+          neighbor 198.51.100.1 route-map TO-A out
+          neighbor 198.51.100.5 route-map TO-B out
+          neighbor 198.51.100.5 route-map FROM-B in
+         exit-address-family
+        exit
+        !
+        end
+    "3":
+      frr.conf: |
+        frr defaults traditional
+        hostname ISP-A
+        service integrated-vtysh-config
+        !
+        interface eth0
+         ip address 198.51.100.1/30
+        exit
+        !
+        interface eth1
+         ip address 198.51.100.9/30
+        exit
+        !
+
+        router bgp 65001
+         bgp router-id 198.51.100.1
+         no bgp ebgp-requires-policy
+         timers bgp 3 9
+         neighbor 198.51.100.2 remote-as 65010
+         neighbor 198.51.100.10 remote-as 65100
+        exit
+        !
+        end
+    "4":
+      frr.conf: |
+        frr defaults traditional
+        hostname ISP-B
+        service integrated-vtysh-config
+        !
+        interface eth0
+         ip address 198.51.100.5/30
+        exit
+        !
+        interface eth1
+         ip address 198.51.100.13/30
+        exit
+        !
+
+        router bgp 65002
+         bgp router-id 198.51.100.5
+         no bgp ebgp-requires-policy
+         timers bgp 3 9
+         neighbor 198.51.100.6 remote-as 65010
+         neighbor 198.51.100.14 remote-as 65100
+        exit
+        !
+        end
+    "5":
+      frr.conf: |
+        frr defaults traditional
+        hostname CORE
+        service integrated-vtysh-config
+        !
+        interface eth0
+         ip address 198.51.100.10/30
+        exit
+        !
+        interface eth1
+         ip address 198.51.100.14/30
+        exit
+        !
+        interface eth2
+         ip address 192.0.2.1/24
+        exit
+        !
+
+        router bgp 65100
+         bgp router-id 192.0.2.1
+         no bgp ebgp-requires-policy
+         timers bgp 3 9
+         neighbor 198.51.100.9 remote-as 65001
+         neighbor 198.51.100.13 remote-as 65002
+         address-family ipv4 unicast
+          network 192.0.2.0/24
+         exit-address-family
+        exit
+        !
+        end
+  workbook:
+    tasks:
+      - id: t1
+        title: Check both sessions
+        text: "On EDGE run `show bgp summary`. Both providers are up and each one sends a prefix."
+        checks:
+          - name: Both sessions carry routes
+            node: 2
+            command: show bgp ipv4 unicast summary
+            expect: "(?s)198\\.51\\.100\\.1\\s+4\\s+65001.*198\\.51\\.100\\.5\\s+4\\s+65002"
+            wait_s: 5
+      - id: t2
+        title: See which provider wins
+        text: "On EDGE run `show bgp ipv4 unicast 192.0.2.0/24`. The path through 65001 is best because of its local preference, 200."
+        checks:
+          - name: The way out is ISP-A
+            node: 2
+            command: show ip route 192.0.2.0/24
+            expect: "\\* 198\\.51\\.100\\.1, via eth1"
+            wait_s: 5
+      - id: t3
+        title: See the way in
+        text: "On CORE run `show bgp ipv4 unicast 203.0.113.0/24`. The path through 65002 is longer: EDGE repeats its own AS number there."
+        checks:
+          - name: The way in is ISP-A too
+            node: 5
+            command: show ip route 203.0.113.0/24
+            expect: "\\* 198\\.51\\.100\\.9, via eth0"
+            wait_s: 5
+      - id: t4
+        title: Change your mind
+        text: "Give ISP-B the local preference 300 on EDGE (`route-map FROM-B permit 10`), then run `clear bgp * soft in`. Trace from PC1 to WEB before and after."
+        checks: []
+    checks:
+      - id: cb1a4fe94
+        kind: ping
+        node: 1
+        expect: pass
+        name: PC1 reaches the web server
+        target: "192.0.2.10"
+        count: 4
+        min_replies: 3
+      - id: c2f209084
+        kind: ping
+        node: 6
+        expect: pass
+        name: The web server reaches PC1
+        target: "203.0.113.10"
+        count: 4
+        min_replies: 3
+    experiments:
+      - id: e30dd38bf
+        name: ISP-A stops
+        probes:
+          - id: pc0d1b9
+            kind: ping
+            node: 1
+            target: "192.0.2.10"
+            count: 10
+        fault:
+          kind: stop_device
+          node: 3

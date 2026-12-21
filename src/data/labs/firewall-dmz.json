@@ -1,0 +1,79 @@
+{
+ "title": "A firewall with a DMZ",
+ "level": "Intermediate",
+ "minutes": 45,
+ "what": "A Linux firewall between the internet, the office and a DMZ. The web server is public, the office is not, and a server that is taken over gets no further.",
+ "learn": [
+  "Read the rules between three zones and add one",
+  "Test a policy from every side, the refusals too",
+  "Read which rule dropped a packet"
+ ],
+ "slug": "firewall-dmz",
+ "checks": 7,
+ "devices": [
+  {
+   "name": "OUTSIDE",
+   "kind": "PC"
+  },
+  {
+   "name": "FW",
+   "kind": "Linux host"
+  },
+  {
+   "name": "OFFICE",
+   "kind": "PC"
+  },
+  {
+   "name": "SW1",
+   "kind": "Switch"
+  },
+  {
+   "name": "WEB",
+   "kind": "Linux host"
+  },
+  {
+   "name": "MAIL",
+   "kind": "PC"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Use the public service",
+   "text": "On OUTSIDE run `ping 203.0.113.10 -P 6 -p 80 -c 3`. That is a TCP connection to port 80, and the web server accepts it.",
+   "checks": [
+    "The web server answers the internet"
+   ]
+  },
+  {
+   "title": "Try to get in",
+   "text": "From OUTSIDE ping 10.0.1.10, then try port 25 on 203.0.113.20. The firewall drops both without an answer.",
+   "checks": [
+    "The office is closed to the internet",
+    "Only port 80 is open"
+   ]
+  },
+  {
+   "title": "Start from the DMZ",
+   "text": "Someone took over MAIL. From there ping 10.0.1.10. No rule lets the DMZ open a connection, so the damage stays where it is.",
+   "checks": [
+    "The DMZ cannot reach the office"
+   ]
+  },
+  {
+   "title": "Watch the rules count",
+   "text": "Sign in to FW as `debian` with the password `twinax` and run `sudo iptables -vnL FORWARD`. The counters show how much passed by each rule and how much the policy dropped.",
+   "checks": []
+  },
+  {
+   "title": "Open one more port",
+   "text": "Let the internet reach port 25 of MAIL: add a rule to `/etc/firewall.rules` and load it with `sudo systemctl restart firewall`.",
+   "checks": []
+  }
+ ],
+ "alwaysChecked": [
+  "The office reaches the web server",
+  "The office reaches the internet",
+  "The internet reaches the web server"
+ ],
+ "experiment": "The cable to the DMZ is pulled"
+}

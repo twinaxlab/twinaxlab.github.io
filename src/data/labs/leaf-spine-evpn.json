@@ -1,0 +1,73 @@
+{
+ "title": "Leaf and spine with EVPN-VXLAN",
+ "level": "Advanced",
+ "minutes": 60,
+ "what": "Two spines, two leaves and one network stretched across them. BGP EVPN tells each leaf where every MAC address lives.",
+ "learn": [
+  "Separate the underlay from the overlay",
+  "Read EVPN routes and match them to MAC addresses",
+  "Lose a spine and keep the overlay"
+ ],
+ "slug": "leaf-spine-evpn",
+ "checks": 6,
+ "devices": [
+  {
+   "name": "SPINE1",
+   "kind": "FRR router"
+  },
+  {
+   "name": "SPINE2",
+   "kind": "FRR router"
+  },
+  {
+   "name": "LEAF1",
+   "kind": "FRR router"
+  },
+  {
+   "name": "LEAF2",
+   "kind": "FRR router"
+  },
+  {
+   "name": "PC1",
+   "kind": "PC"
+  },
+  {
+   "name": "PC2",
+   "kind": "PC"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Check the underlay",
+   "text": "On LEAF1 run `show ip route 10.0.0.12`. The loopback of LEAF2 is reachable through both spines at the same cost.",
+   "checks": [
+    "Two ways to LEAF2"
+   ]
+  },
+  {
+   "title": "Check the overlay",
+   "text": "On LEAF1 run `show bgp l2vpn evpn summary`. Both spines are up and send EVPN routes.",
+   "checks": [
+    "Both spines send EVPN routes"
+   ]
+  },
+  {
+   "title": "Find PC2 from LEAF1",
+   "text": "Ping 172.16.10.12 from PC1, then run `show evpn mac vni 10` on LEAF1. The MAC address of PC2 is marked remote, behind 10.0.0.12.",
+   "checks": [
+    "PC1 reaches PC2 across the fabric",
+    "LEAF1 learned a MAC address from LEAF2"
+   ]
+  },
+  {
+   "title": "See both headers",
+   "text": "Capture on the cable LEAF1 to SPINE1 and on the cable LEAF1 to SPINE2 and ping again. One of them carries the ping inside a UDP packet to port 4789, between the two loopbacks.",
+   "checks": []
+  }
+ ],
+ "alwaysChecked": [
+  "PC1 reaches PC2",
+  "PC2 reaches PC1"
+ ],
+ "experiment": "SPINE1 stops"
+}

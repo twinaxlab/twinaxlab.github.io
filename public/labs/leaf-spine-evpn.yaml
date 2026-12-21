@@ -1,0 +1,519 @@
+# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+version: 1
+id: cbb24092-6d0d-49eb-9d69-2706b006eed7
+name: leaf-spine-evpn
+meta:
+  scripttimeout: 600
+  lock: 0
+  version: 1
+topology:
+  nodes:
+    - id: 1
+      name: SPINE1
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 300
+      top: 60
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+        - {id: 1, name: eth1, type: ethernet}
+    - id: 2
+      name: SPINE2
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 640
+      top: 60
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+        - {id: 1, name: eth1, type: ethernet}
+    - id: 3
+      name: LEAF1
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 300
+      top: 280
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+        - {id: 1, name: eth1, type: ethernet}
+        - {id: 2, name: eth2, type: ethernet}
+    - id: 4
+      name: LEAF2
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 640
+      top: 280
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+        - {id: 1, name: eth1, type: ethernet}
+        - {id: 2, name: eth2, type: ethernet}
+    - id: 5
+      name: PC1
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 300
+      top: 460
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 6
+      name: PC2
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 640
+      top: 460
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+  links:
+    - endpoints: ["SPINE1:eth0", "LEAF1:eth0"]
+      id: 1
+      type: bridge
+      name: w0
+      left: 0
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["SPINE1:eth1", "LEAF2:eth0"]
+      id: 2
+      type: bridge
+      name: w1
+      left: 50
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["SPINE2:eth0", "LEAF1:eth1"]
+      id: 3
+      type: bridge
+      name: w2
+      left: 100
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["SPINE2:eth1", "LEAF2:eth1"]
+      id: 4
+      type: bridge
+      name: w3
+      left: 150
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["LEAF1:eth2", "PC1:eth0"]
+      id: 5
+      type: bridge
+      name: w4
+      left: 200
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["LEAF2:eth2", "PC2:eth0"]
+      id: 6
+      type: bridge
+      name: w5
+      left: 250
+      top: 400
+      visibility: 0
+      icon: lan.png
+objects:
+  textobjects:
+    - id: 1
+      name: text 1
+      type: text
+      html: "<div id=\"customText1\" class=\"customShape customText context-menu\" data-path=\"1\" style=\"position:absolute;top:480px;left:405px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">VNI 10: 172.16.10.0/24</p></div>"
+  configs:
+    - id: 5
+      text: |
+        ip 172.16.10.11/24
+    - id: 6
+      text: |
+        ip 172.16.10.12/24
+beside:
+  day0:
+    "1":
+      frr.conf: |
+        frr defaults traditional
+        hostname SPINE1
+        service integrated-vtysh-config
+        !
+        interface lo
+         ip address 10.0.0.1/32
+         ip ospf area 0
+        exit
+        !
+        interface eth0
+         ip address 10.1.11.1/30
+         ip ospf area 0
+         ip ospf network point-to-point
+         ip ospf hello-interval 1
+         ip ospf dead-interval 4
+        exit
+        !
+        interface eth1
+         ip address 10.1.12.1/30
+         ip ospf area 0
+         ip ospf network point-to-point
+         ip ospf hello-interval 1
+         ip ospf dead-interval 4
+        exit
+        !
+        router ospf
+         ospf router-id 10.0.0.1
+        exit
+        !
+        router bgp 65000
+         bgp router-id 10.0.0.1
+         no bgp default ipv4-unicast
+         timers bgp 3 9
+         neighbor 10.0.0.11 remote-as 65000
+         neighbor 10.0.0.11 update-source lo
+         neighbor 10.0.0.12 remote-as 65000
+         neighbor 10.0.0.12 update-source lo
+         address-family l2vpn evpn
+          neighbor 10.0.0.11 activate
+          neighbor 10.0.0.11 route-reflector-client
+          neighbor 10.0.0.12 activate
+          neighbor 10.0.0.12 route-reflector-client
+         exit-address-family
+        exit
+        !
+        end
+      daemons: |
+        zebra=yes
+        bgpd=yes
+        ospfd=yes
+        ospf6d=no
+        ripd=no
+        ripngd=no
+        isisd=no
+        pimd=no
+        ldpd=no
+        nhrpd=no
+        eigrpd=no
+        babeld=no
+        sharpd=no
+        pbrd=no
+        bfdd=no
+        fabricd=no
+        vrrpd=no
+        staticd=yes
+        vtysh_enable=yes
+        zebra_options="  -A 127.0.0.1 -s 90000000"
+        bgpd_options="  -A 127.0.0.1"
+        ospfd_options="  -A 127.0.0.1"
+        staticd_options="-A 127.0.0.1"
+    "2":
+      frr.conf: |
+        frr defaults traditional
+        hostname SPINE2
+        service integrated-vtysh-config
+        !
+        interface lo
+         ip address 10.0.0.2/32
+         ip ospf area 0
+        exit
+        !
+        interface eth0
+         ip address 10.2.11.1/30
+         ip ospf area 0
+         ip ospf network point-to-point
+         ip ospf hello-interval 1
+         ip ospf dead-interval 4
+        exit
+        !
+        interface eth1
+         ip address 10.2.12.1/30
+         ip ospf area 0
+         ip ospf network point-to-point
+         ip ospf hello-interval 1
+         ip ospf dead-interval 4
+        exit
+        !
+        router ospf
+         ospf router-id 10.0.0.2
+        exit
+        !
+        router bgp 65000
+         bgp router-id 10.0.0.2
+         no bgp default ipv4-unicast
+         timers bgp 3 9
+         neighbor 10.0.0.11 remote-as 65000
+         neighbor 10.0.0.11 update-source lo
+         neighbor 10.0.0.12 remote-as 65000
+         neighbor 10.0.0.12 update-source lo
+         address-family l2vpn evpn
+          neighbor 10.0.0.11 activate
+          neighbor 10.0.0.11 route-reflector-client
+          neighbor 10.0.0.12 activate
+          neighbor 10.0.0.12 route-reflector-client
+         exit-address-family
+        exit
+        !
+        end
+      daemons: |
+        zebra=yes
+        bgpd=yes
+        ospfd=yes
+        ospf6d=no
+        ripd=no
+        ripngd=no
+        isisd=no
+        pimd=no
+        ldpd=no
+        nhrpd=no
+        eigrpd=no
+        babeld=no
+        sharpd=no
+        pbrd=no
+        bfdd=no
+        fabricd=no
+        vrrpd=no
+        staticd=yes
+        vtysh_enable=yes
+        zebra_options="  -A 127.0.0.1 -s 90000000"
+        bgpd_options="  -A 127.0.0.1"
+        ospfd_options="  -A 127.0.0.1"
+        staticd_options="-A 127.0.0.1"
+    "3":
+      frr.conf: |
+        frr defaults traditional
+        hostname LEAF1
+        service integrated-vtysh-config
+        !
+        interface lo
+         ip address 10.0.0.11/32
+         ip ospf area 0
+        exit
+        !
+        interface eth0
+         ip address 10.1.11.2/30
+         ip ospf area 0
+         ip ospf network point-to-point
+         ip ospf hello-interval 1
+         ip ospf dead-interval 4
+        exit
+        !
+        interface eth1
+         ip address 10.2.11.2/30
+         ip ospf area 0
+         ip ospf network point-to-point
+         ip ospf hello-interval 1
+         ip ospf dead-interval 4
+        exit
+        !
+        router ospf
+         ospf router-id 10.0.0.11
+        exit
+        !
+        router bgp 65000
+         bgp router-id 10.0.0.11
+         no bgp default ipv4-unicast
+         timers bgp 3 9
+         neighbor 10.0.0.1 remote-as 65000
+         neighbor 10.0.0.1 update-source lo
+         neighbor 10.0.0.2 remote-as 65000
+         neighbor 10.0.0.2 update-source lo
+         address-family l2vpn evpn
+          neighbor 10.0.0.1 activate
+          neighbor 10.0.0.2 activate
+          advertise-all-vni
+         exit-address-family
+        exit
+        !
+        end
+      daemons: |
+        zebra=yes
+        bgpd=yes
+        ospfd=yes
+        ospf6d=no
+        ripd=no
+        ripngd=no
+        isisd=no
+        pimd=no
+        ldpd=no
+        nhrpd=no
+        eigrpd=no
+        babeld=no
+        sharpd=no
+        pbrd=no
+        bfdd=no
+        fabricd=no
+        vrrpd=no
+        staticd=yes
+        vtysh_enable=yes
+        zebra_options="  -A 127.0.0.1 -s 90000000"
+        bgpd_options="  -A 127.0.0.1"
+        ospfd_options="  -A 127.0.0.1"
+        staticd_options="-A 127.0.0.1"
+        # VNI 10: a VXLAN port and the PC's port in one bridge
+        ip link show vni10 >/dev/null 2>&1 || { ip addr add 10.0.0.11/32 dev lo; ip link add br10 type bridge; ip link add vni10 type vxlan id 10 local 10.0.0.11 dstport 4789 nolearning; ip link set vni10 master br10; ip link set eth2 master br10; ip link set br10 up; ip link set vni10 up; ip link set eth2 up; }
+    "4":
+      frr.conf: |
+        frr defaults traditional
+        hostname LEAF2
+        service integrated-vtysh-config
+        !
+        interface lo
+         ip address 10.0.0.12/32
+         ip ospf area 0
+        exit
+        !
+        interface eth0
+         ip address 10.1.12.2/30
+         ip ospf area 0
+         ip ospf network point-to-point
+         ip ospf hello-interval 1
+         ip ospf dead-interval 4
+        exit
+        !
+        interface eth1
+         ip address 10.2.12.2/30
+         ip ospf area 0
+         ip ospf network point-to-point
+         ip ospf hello-interval 1
+         ip ospf dead-interval 4
+        exit
+        !
+        router ospf
+         ospf router-id 10.0.0.12
+        exit
+        !
+        router bgp 65000
+         bgp router-id 10.0.0.12
+         no bgp default ipv4-unicast
+         timers bgp 3 9
+         neighbor 10.0.0.1 remote-as 65000
+         neighbor 10.0.0.1 update-source lo
+         neighbor 10.0.0.2 remote-as 65000
+         neighbor 10.0.0.2 update-source lo
+         address-family l2vpn evpn
+          neighbor 10.0.0.1 activate
+          neighbor 10.0.0.2 activate
+          advertise-all-vni
+         exit-address-family
+        exit
+        !
+        end
+      daemons: |
+        zebra=yes
+        bgpd=yes
+        ospfd=yes
+        ospf6d=no
+        ripd=no
+        ripngd=no
+        isisd=no
+        pimd=no
+        ldpd=no
+        nhrpd=no
+        eigrpd=no
+        babeld=no
+        sharpd=no
+        pbrd=no
+        bfdd=no
+        fabricd=no
+        vrrpd=no
+        staticd=yes
+        vtysh_enable=yes
+        zebra_options="  -A 127.0.0.1 -s 90000000"
+        bgpd_options="  -A 127.0.0.1"
+        ospfd_options="  -A 127.0.0.1"
+        staticd_options="-A 127.0.0.1"
+        # VNI 10: a VXLAN port and the PC's port in one bridge
+        ip link show vni10 >/dev/null 2>&1 || { ip addr add 10.0.0.12/32 dev lo; ip link add br10 type bridge; ip link add vni10 type vxlan id 10 local 10.0.0.12 dstport 4789 nolearning; ip link set vni10 master br10; ip link set eth2 master br10; ip link set br10 up; ip link set vni10 up; ip link set eth2 up; }
+  workbook:
+    tasks:
+      - id: t1
+        title: Check the underlay
+        text: "On LEAF1 run `show ip route 10.0.0.12`. The loopback of LEAF2 is reachable through both spines at the same cost."
+        checks:
+          - name: Two ways to LEAF2
+            node: 3
+            command: show ip route 10.0.0.12
+            expect: "(?s)via eth0.*via eth1"
+            wait_s: 5
+      - id: t2
+        title: Check the overlay
+        text: "On LEAF1 run `show bgp l2vpn evpn summary`. Both spines are up and send EVPN routes."
+        checks:
+          - name: Both spines send EVPN routes
+            node: 3
+            command: show bgp l2vpn evpn summary
+            expect: "(?s)10\\.0\\.0\\.1\\s+4\\s+65000(\\s+\\d+){5}\\s+\\S+\\s+[1-9].*10\\.0\\.0\\.2\\s+4\\s+65000(\\s+\\d+){5}\\s+\\S+\\s+[1-9]"
+            wait_s: 5
+      - id: t3
+        title: Find PC2 from LEAF1
+        text: "Ping 172.16.10.12 from PC1, then run `show evpn mac vni 10` on LEAF1. The MAC address of PC2 is marked remote, behind 10.0.0.12."
+        checks:
+          - name: PC1 reaches PC2 across the fabric
+            node: 5
+            command: ping 172.16.10.12 -c 3
+            expect: "bytes from 172\\.16\\.10\\.12"
+            wait_s: 5
+          - name: LEAF1 learned a MAC address from LEAF2
+            node: 3
+            command: show evpn mac vni 10
+            expect: "remote\\s+10\\.0\\.0\\.12"
+            wait_s: 5
+      - id: t4
+        title: See both headers
+        text: "Capture on the cable LEAF1 to SPINE1 and on the cable LEAF1 to SPINE2 and ping again. One of them carries the ping inside a UDP packet to port 4789, between the two loopbacks."
+        checks: []
+    checks:
+      - id: c2a89d5cd
+        kind: ping
+        node: 5
+        expect: pass
+        name: PC1 reaches PC2
+        target: "172.16.10.12"
+        count: 4
+        min_replies: 3
+      - id: c81b80e80
+        kind: ping
+        node: 6
+        expect: pass
+        name: PC2 reaches PC1
+        target: "172.16.10.11"
+        count: 4
+        min_replies: 3
+    experiments:
+      - id: ebdabaa28
+        name: SPINE1 stops
+        probes:
+          - id: p9adc57
+            kind: ping
+            node: 5
+            target: "172.16.10.12"
+            count: 10
+        fault:
+          kind: stop_device
+          node: 1

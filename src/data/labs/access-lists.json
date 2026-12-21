@@ -1,0 +1,70 @@
+{
+ "title": "Access lists that go wrong",
+ "level": "Intermediate",
+ "minutes": 40,
+ "what": "Staff and guests share a router with a server behind it. The access list works. You break it in the four usual ways and learn to see each one.",
+ "learn": [
+  "Read the counters of an access list",
+  "Know what the order of the lines does",
+  "Recognise a list on the wrong port or in the wrong direction"
+ ],
+ "images": "Cisco IOL, one router (L3) image, with your licence key.",
+ "slug": "access-lists",
+ "checks": 6,
+ "devices": [
+  {
+   "name": "STAFF",
+   "kind": "PC"
+  },
+  {
+   "name": "GUEST",
+   "kind": "PC"
+  },
+  {
+   "name": "R1",
+   "kind": "Cisco IOL router"
+  },
+  {
+   "name": "SERVER",
+   "kind": "PC"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "See it work",
+   "text": "Ping 10.0.3.10 from STAFF, then from GUEST. The router answers GUEST itself: administratively prohibited.",
+   "checks": [
+    "STAFF reaches the server",
+    "GUEST is refused"
+   ]
+  },
+  {
+   "title": "Read the counters",
+   "text": "On R1 run `show ip access-lists`. The first line counts what GUEST just tried. A line that never counts is a line to question.",
+   "checks": [
+    "The first line has hits"
+   ]
+  },
+  {
+   "title": "Put a line in the wrong place",
+   "text": "Under `ip access-list extended GUESTS` enter `5 permit ip any any`. GUEST reaches the server: the first line that fits decides. Take it out with `no 5`.",
+   "checks": []
+  },
+  {
+   "title": "Forget the last line",
+   "text": "Enter `no 30`, then ping 10.0.2.1 from GUEST. Every list ends with a deny that is not shown. Put `30 permit ip any any` back.",
+   "checks": []
+  },
+  {
+   "title": "Turn it round",
+   "text": "On Ethernet0/1 replace `ip access-group GUESTS in` with `ip access-group GUESTS out`. The counters stop, because packets from GUEST never leave by that port. Put it back.",
+   "checks": []
+  }
+ ],
+ "alwaysChecked": [
+  "STAFF reaches the server",
+  "GUEST reaches its gateway",
+  "The list is on the guest port"
+ ],
+ "experiment": "The cable to the server is cut"
+}

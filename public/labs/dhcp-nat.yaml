@@ -1,0 +1,271 @@
+# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+version: 1
+id: "9a15e394-e61c-4554-b7e7-3d1bff32310a"
+name: dhcp-nat
+meta:
+  scripttimeout: 600
+  lock: 0
+  version: 1
+topology:
+  nodes:
+    - id: 1
+      name: PC1
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 80
+      top: 80
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 2
+      name: PC2
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 80
+      top: 330
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 3
+      name: SW1
+      type: ethswitch
+      template: ethswitch
+      image: ""
+      ethernet: 8
+      ram: 64
+      cpu: 0
+      console: telnet
+      delay: 0
+      icon: nest-affinity-square-blue-switch.svg
+      config: 0
+      left: 280
+      top: 205
+      interfaces:
+        - {id: 0, name: e0, type: ethernet}
+        - {id: 1, name: e1, type: ethernet}
+        - {id: 2, name: e2, type: ethernet}
+    - id: 4
+      name: GATEWAY
+      type: qemu
+      template: linux-host
+      image: linux-nest-debian-12-20261117-2665
+      console: telnet
+      cpu: 1
+      cpulimit: 1
+      ram: 512
+      ethernet: 2
+      uuid: d84c98c6-379f-42d6-a55c-2e2fb814a8ad
+      firstmac: ""
+      qemu_options: "-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host"
+      qemu_version: "2.12.0"
+      qemu_arch: x86_64
+      qemu_nic: virtio-net-pci
+      delay: 0
+      icon: Server.png
+      config: 0
+      left: 500
+      top: 200
+      interfaces:
+        - {id: 1, name: e1, type: ethernet}
+        - {id: 0, name: e0, type: ethernet}
+    - id: 5
+      name: ISP
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 730
+      top: 200
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+  links:
+    - endpoints: ["PC1:eth0", "SW1:e0"]
+      id: 1
+      type: bridge
+      name: w0
+      left: 0
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["PC2:eth0", "SW1:e1"]
+      id: 2
+      type: bridge
+      name: w1
+      left: 50
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["SW1:e2", "GATEWAY:e1"]
+      id: 3
+      type: bridge
+      name: w2
+      left: 100
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["GATEWAY:e0", "ISP:eth0"]
+      id: 4
+      type: bridge
+      name: w3
+      left: 150
+      top: 400
+      visibility: 0
+      icon: lan.png
+objects:
+  textobjects:
+    - id: 1
+      name: text 1
+      type: text
+      html: "<div id=\"customText1\" class=\"customShape customText context-menu\" data-path=\"1\" style=\"position:absolute;top:290px;left:295px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">192.168.10.0/24</p></div>"
+    - id: 2
+      name: text 2
+      type: text
+      html: "<div id=\"customText2\" class=\"customShape customText context-menu\" data-path=\"2\" style=\"position:absolute;top:290px;left:535px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">198.51.100.0/30</p></div>"
+  configs:
+    - id: 1
+      text: |
+        ip dhcp
+    - id: 2
+      text: |
+        ip dhcp
+beside:
+  day0:
+    "4":
+      meta-data: |
+        instance-id: gateway
+        local-hostname: gateway
+        network-interfaces: |
+          auto ens3
+          iface ens3 inet static
+            address 198.51.100.2
+            netmask 255.255.255.252
+            gateway 198.51.100.1
+          auto ens4
+          iface ens4 inet static
+            address 192.168.10.1
+            netmask 255.255.255.0
+      user-data: |
+        #cloud-config
+        hostname: gateway
+        ssh_pwauth: false
+        password: twinax
+        chpasswd: {expire: false}
+        write_files:
+          - path: /etc/systemd/network/05-wan.network
+            content: |
+              [Match]
+              Name=ens3
+              [Network]
+              Address=198.51.100.2/30
+              Gateway=198.51.100.1
+              LinkLocalAddressing=no
+          - path: /etc/systemd/network/05-lan.network
+            content: |
+              [Match]
+              Name=ens4
+              [Network]
+              Address=192.168.10.1/24
+              DHCPServer=yes
+              IPMasquerade=ipv4
+              LinkLocalAddressing=no
+              [DHCPServer]
+              PoolOffset=100
+              PoolSize=50
+              DNS=192.168.10.1
+        runcmd:
+          - systemctl restart systemd-networkd
+    "5":
+      frr.conf: |
+        frr defaults traditional
+        hostname ISP
+        service integrated-vtysh-config
+        !
+        interface eth0
+         ip address 198.51.100.1/30
+        exit
+        !
+        interface lo
+         ip address 192.0.2.1/32
+        exit
+        !
+        end
+  workbook:
+    tasks:
+      - id: t1
+        title: Ask for an address
+        text: "On PC1 run `ip dhcp`. The four letters DORA are the four packets: discover, offer, request, acknowledge. Do the same on PC2."
+        checks:
+          - name: PC1 has an address from the pool
+            node: 1
+            command: ip dhcp
+            expect: "IP 192\\.168\\.10\\.1\\d\\d/24"
+            wait_s: 10
+          - name: PC2 has an address from the pool
+            node: 2
+            command: ip dhcp
+            expect: "IP 192\\.168\\.10\\.1\\d\\d/24"
+            wait_s: 10
+      - id: t2
+        title: Leave the office
+        text: "Ping 192.0.2.1 from PC1. ISP has no route to 192.168.10.0/24, and the answer still comes back."
+        checks:
+          - name: ISP does not know the office
+            node: 5
+            command: show ip route 192.168.10.0/24
+            expect: not in table
+            wait_s: 5
+      - id: t3
+        title: Catch the change
+        text: "Capture on the cable PC1 to SW1 and on the cable GATEWAY to ISP at the same time, and ping again. The same packet has two source addresses."
+        checks: []
+    checks:
+      - id: ce734d821
+        kind: ping
+        node: 1
+        expect: pass
+        name: PC1 reaches the internet side
+        target: "192.0.2.1"
+        count: 4
+        min_replies: 3
+      - id: c80d9f706
+        kind: ping
+        node: 2
+        expect: pass
+        name: PC2 reaches the internet side
+        target: "192.0.2.1"
+        count: 4
+        min_replies: 3
+      - id: c6a8b071e
+        kind: ping
+        node: 1
+        expect: pass
+        name: PC1 reaches its gateway
+        target: "192.168.10.1"
+        count: 4
+        min_replies: 3
+    experiments:
+      - id: eafc17763
+        name: The line to the provider is cut
+        probes:
+          - id: p492ef6
+            kind: ping
+            node: 1
+            target: "192.0.2.1"
+            count: 10
+        fault:
+          kind: suspend_link
+          links:
+            - node: 4
+              iface: 0

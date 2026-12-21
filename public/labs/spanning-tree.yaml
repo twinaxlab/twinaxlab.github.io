@@ -1,0 +1,255 @@
+# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+version: 1
+id: "2e4e931e-df9d-42d0-8977-cece334f3cd9"
+name: spanning-tree
+meta:
+  scripttimeout: 600
+  lock: 0
+  version: 1
+topology:
+  nodes:
+    - id: 1
+      name: SW1
+      type: iol
+      template: iol
+      image: L2-ADVENTERPRISEK9-M-15.2-IRON-20151103.bin
+      ethernet: 1
+      nvram: 1024
+      ram: 384
+      serial: 0
+      console: ""
+      delay: 0
+      icon: Switch-2D-L2-Generic-S.svg
+      config: 1
+      left: 420
+      top: 60
+      interfaces:
+        - {id: 0, name: e0/0, type: ethernet}
+        - {id: 16, name: e0/1, type: ethernet}
+    - id: 2
+      name: SW2
+      type: iol
+      template: iol
+      image: L2-ADVENTERPRISEK9-M-15.2-IRON-20151103.bin
+      ethernet: 1
+      nvram: 1024
+      ram: 384
+      serial: 0
+      console: ""
+      delay: 0
+      icon: Switch-2D-L2-Generic-S.svg
+      config: 1
+      left: 220
+      top: 300
+      interfaces:
+        - {id: 0, name: e0/0, type: ethernet}
+        - {id: 16, name: e0/1, type: ethernet}
+        - {id: 32, name: e0/2, type: ethernet}
+    - id: 3
+      name: SW3
+      type: iol
+      template: iol
+      image: L2-ADVENTERPRISEK9-M-15.2-IRON-20151103.bin
+      ethernet: 1
+      nvram: 1024
+      ram: 384
+      serial: 0
+      console: ""
+      delay: 0
+      icon: Switch-2D-L2-Generic-S.svg
+      config: 1
+      left: 620
+      top: 300
+      interfaces:
+        - {id: 0, name: e0/0, type: ethernet}
+        - {id: 16, name: e0/1, type: ethernet}
+        - {id: 32, name: e0/2, type: ethernet}
+    - id: 4
+      name: PC2
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 40
+      top: 320
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 5
+      name: PC3
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 820
+      top: 320
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+  links:
+    - endpoints: ["SW1:e0/0", "SW2:e0/0"]
+      id: 1
+      type: bridge
+      name: w0
+      left: 0
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["SW1:e0/1", "SW3:e0/0"]
+      id: 2
+      type: bridge
+      name: w1
+      left: 50
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["SW2:e0/1", "SW3:e0/1"]
+      id: 3
+      type: bridge
+      name: w2
+      left: 100
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["SW2:e0/2", "PC2:eth0"]
+      id: 4
+      type: bridge
+      name: w3
+      left: 150
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["SW3:e0/2", "PC3:eth0"]
+      id: 5
+      type: bridge
+      name: w4
+      left: 200
+      top: 400
+      visibility: 0
+      icon: lan.png
+objects:
+  textobjects:
+    - id: 1
+      name: text 1
+      type: text
+      html: "<div id=\"customText1\" class=\"customShape customText context-menu\" data-path=\"1\" style=\"position:absolute;top:70px;left:485px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">Priority 4096</p></div>"
+    - id: 2
+      name: text 2
+      type: text
+      html: "<div id=\"customText2\" class=\"customShape customText context-menu\" data-path=\"2\" style=\"position:absolute;top:392px;left:177px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">Priority 8192</p></div>"
+    - id: 3
+      name: text 3
+      type: text
+      html: "<div id=\"customText3\" class=\"customShape customText context-menu\" data-path=\"3\" style=\"position:absolute;top:392px;left:579px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">Default priority</p></div>"
+  configs:
+    - id: 1
+      text: |
+        hostname SW1
+        !
+        spanning-tree mode rapid-pvst
+        spanning-tree vlan 1 priority 4096
+        interface Ethernet0/2
+         switchport mode access
+         spanning-tree portfast edge
+         no shutdown
+        !
+        no ip domain lookup
+        !
+        end
+    - id: 2
+      text: |
+        hostname SW2
+        !
+        spanning-tree mode rapid-pvst
+        spanning-tree vlan 1 priority 8192
+        interface Ethernet0/2
+         switchport mode access
+         spanning-tree portfast edge
+         no shutdown
+        !
+        no ip domain lookup
+        !
+        end
+    - id: 3
+      text: |
+        hostname SW3
+        !
+        spanning-tree mode rapid-pvst
+        interface Ethernet0/2
+         switchport mode access
+         spanning-tree portfast edge
+         no shutdown
+        !
+        no ip domain lookup
+        !
+        end
+    - id: 4
+      text: |
+        ip 10.0.0.12/24
+    - id: 5
+      text: |
+        ip 10.0.0.13/24
+beside:
+  workbook:
+    tasks:
+      - id: t1
+        title: Find the root
+        text: "On SW1 run `show spanning-tree vlan 1`. It says that this bridge is the root. Its priority, 4096, is the lowest of the three."
+        checks:
+          - name: SW1 is the root
+            node: 1
+            command: show spanning-tree vlan 1
+            expect: This bridge is the root
+            wait_s: 5
+      - id: t2
+        title: Find the port that blocks
+        text: "Run the same command on SW3. Et0/0 is its root port, and Et0/1 is an alternate port that blocks: SW2 has the better priority on that cable."
+        checks:
+          - name: SW3 blocks the cable to SW2
+            node: 3
+            command: show spanning-tree vlan 1
+            expect: "Et0/1\\s+Altn\\s+BLK"
+            wait_s: 5
+      - id: t3
+        title: Move the root
+        text: "On SW3 enter `spanning-tree vlan 1 priority 0`. Before you look, say which port blocks now. Go back with `no spanning-tree vlan 1 priority`."
+        checks: []
+      - id: t4
+        title: Protect the PC port
+        text: "On SW2, port Et0/2, enter `spanning-tree bpduguard enable`, then cable that port to another switch and read what the switch says."
+        checks: []
+    checks:
+      - id: c903de9cb
+        kind: ping
+        node: 4
+        expect: pass
+        name: PC2 reaches PC3
+        target: "10.0.0.13"
+        count: 4
+        min_replies: 3
+      - id: c9eeebfca
+        kind: ping
+        node: 5
+        expect: pass
+        name: PC3 reaches PC2
+        target: "10.0.0.12"
+        count: 4
+        min_replies: 3
+    experiments:
+      - id: e52e6b4fd
+        name: The cable from SW1 to SW3 is cut
+        probes:
+          - id: p63ab08
+            kind: ping
+            node: 4
+            target: "10.0.0.13"
+            count: 10
+        fault:
+          kind: suspend_link
+          links:
+            - node: 1
+              iface: 16

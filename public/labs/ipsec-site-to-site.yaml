@@ -1,0 +1,310 @@
+# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+version: 1
+id: b032ac22-7b20-448a-aa3f-9b45b676e0da
+name: ipsec-site-to-site
+meta:
+  scripttimeout: 600
+  lock: 0
+  version: 1
+topology:
+  nodes:
+    - id: 1
+      name: PC1
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 60
+      top: 220
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+    - id: 2
+      name: HQ
+      type: iol
+      template: iol
+      image: L3-ADVENTERPRISEK9-M-15.4-2T.bin
+      ethernet: 1
+      nvram: 1024
+      ram: 384
+      serial: 0
+      console: ""
+      delay: 0
+      icon: Router-2D-Gen-White-S.svg
+      config: 1
+      left: 250
+      top: 200
+      interfaces:
+        - {id: 0, name: e0/0, type: ethernet}
+        - {id: 16, name: e0/1, type: ethernet}
+    - id: 3
+      name: ISP
+      type: docker
+      template: frr
+      image: "quay.io/frrouting/frr:10.2.1"
+      ethernet: 4
+      ram: 256
+      delay: 0
+      icon: Router.png
+      config: 0
+      left: 480
+      top: 200
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+        - {id: 1, name: eth1, type: ethernet}
+    - id: 4
+      name: BRANCH
+      type: iol
+      template: iol
+      image: L3-ADVENTERPRISEK9-M-15.4-2T.bin
+      ethernet: 1
+      nvram: 1024
+      ram: 384
+      serial: 0
+      console: ""
+      delay: 0
+      icon: Router-2D-Gen-White-S.svg
+      config: 1
+      left: 710
+      top: 200
+      interfaces:
+        - {id: 16, name: e0/1, type: ethernet}
+        - {id: 0, name: e0/0, type: ethernet}
+    - id: 5
+      name: PC2
+      type: vpcs
+      template: vpcs
+      image: ""
+      ethernet: 1
+      delay: 0
+      icon: PC-2D-Desktop-Generic-S.svg
+      config: 1
+      left: 910
+      top: 220
+      interfaces:
+        - {id: 0, name: eth0, type: ethernet}
+  links:
+    - endpoints: ["PC1:eth0", "HQ:e0/0"]
+      id: 1
+      type: bridge
+      name: w0
+      left: 0
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["HQ:e0/1", "ISP:eth0"]
+      id: 2
+      type: bridge
+      name: w1
+      left: 50
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["ISP:eth1", "BRANCH:e0/1"]
+      id: 3
+      type: bridge
+      name: w2
+      left: 100
+      top: 400
+      visibility: 0
+      icon: lan.png
+    - endpoints: ["BRANCH:e0/0", "PC2:eth0"]
+      id: 4
+      type: bridge
+      name: w3
+      left: 150
+      top: 400
+      visibility: 0
+      icon: lan.png
+objects:
+  textobjects:
+    - id: 1
+      name: text 1
+      type: text
+      html: "<div id=\"customText1\" class=\"customShape customText context-menu\" data-path=\"1\" style=\"position:absolute;top:290px;left:95px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">10.1.0.0/24</p></div>"
+    - id: 2
+      name: text 2
+      type: text
+      html: "<div id=\"customText2\" class=\"customShape customText context-menu\" data-path=\"2\" style=\"position:absolute;top:290px;left:765px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">10.2.0.0/24</p></div>"
+  configs:
+    - id: 1
+      text: |
+        ip 10.1.0.10/24 10.1.0.1
+    - id: 2
+      text: |
+        hostname HQ
+        !
+        crypto ikev2 keyring KEYS
+         peer FAR
+          address 203.0.113.2
+          pre-shared-key twinax-lab
+        !
+        crypto ikev2 profile SITE
+         match identity remote address 203.0.113.2 255.255.255.255
+         authentication remote pre-share
+         authentication local pre-share
+         keyring local KEYS
+        !
+        crypto ipsec transform-set AES esp-aes 256 esp-sha256-hmac
+         mode tunnel
+        crypto ipsec profile VPN
+         set transform-set AES
+         set ikev2-profile SITE
+        !
+        interface Ethernet0/0
+         ip address 10.1.0.1 255.255.255.0
+         no shutdown
+        !
+        interface Ethernet0/1
+         ip address 198.51.100.2 255.255.255.252
+         no shutdown
+        !
+        interface Tunnel0
+         ip address 10.255.0.1 255.255.255.252
+         ip mtu 1400
+         tunnel source Ethernet0/1
+         tunnel mode ipsec ipv4
+         tunnel destination 203.0.113.2
+         tunnel protection ipsec profile VPN
+        !
+        ip route 0.0.0.0 0.0.0.0 198.51.100.1
+        ip route 10.2.0.0 255.255.255.0 Tunnel0
+        !
+        no ip domain lookup
+        !
+        end
+    - id: 4
+      text: |
+        hostname BRANCH
+        !
+        crypto ikev2 keyring KEYS
+         peer FAR
+          address 198.51.100.2
+          pre-shared-key twinax-lab
+        !
+        crypto ikev2 profile SITE
+         match identity remote address 198.51.100.2 255.255.255.255
+         authentication remote pre-share
+         authentication local pre-share
+         keyring local KEYS
+        !
+        crypto ipsec transform-set AES esp-aes 256 esp-sha256-hmac
+         mode tunnel
+        crypto ipsec profile VPN
+         set transform-set AES
+         set ikev2-profile SITE
+        !
+        interface Ethernet0/0
+         ip address 10.2.0.1 255.255.255.0
+         no shutdown
+        !
+        interface Ethernet0/1
+         ip address 203.0.113.2 255.255.255.252
+         no shutdown
+        !
+        interface Tunnel0
+         ip address 10.255.0.2 255.255.255.252
+         ip mtu 1400
+         tunnel source Ethernet0/1
+         tunnel mode ipsec ipv4
+         tunnel destination 198.51.100.2
+         tunnel protection ipsec profile VPN
+        !
+        ip route 0.0.0.0 0.0.0.0 203.0.113.1
+        ip route 10.1.0.0 255.255.255.0 Tunnel0
+        !
+        no ip domain lookup
+        !
+        end
+    - id: 5
+      text: |
+        ip 10.2.0.10/24 10.2.0.1
+beside:
+  day0:
+    "3":
+      frr.conf: |
+        frr defaults traditional
+        hostname ISP
+        service integrated-vtysh-config
+        !
+        interface eth0
+         ip address 198.51.100.1/30
+        exit
+        !
+        interface eth1
+         ip address 203.0.113.1/30
+        exit
+        !
+        !
+        end
+  workbook:
+    tasks:
+      - id: t1
+        title: Check the keys
+        text: "On HQ type `enable`, then `show crypto ikev2 sa`. The session with 203.0.113.2 is READY, so the line protocol of Tunnel0 is up."
+        checks:
+          - name: The tunnel is up with IPsec
+            node: 2
+            command: "show interfaces Tunnel0 | include protocol"
+            expect: "(?s)line protocol is up.*IPSEC/IP"
+            wait_s: 5
+      - id: t2
+        title: Check that packets are encrypted
+        text: "Ping 10.2.0.10 from PC1, then run `show crypto ipsec sa` on HQ. The counters encaps and decaps go up together."
+        checks:
+          - name: PC1 reaches the other office
+            node: 1
+            command: ping 10.2.0.10 -c 3
+            expect: "bytes from 10\\.2\\.0\\.10"
+            wait_s: 5
+          - name: Packets pass the tunnel both ways
+            node: 2
+            command: "show interfaces Tunnel0 | include packets"
+            expect: "(?s)\\s[1-9]\\d* packets input.*\\s[1-9]\\d* packets output"
+            wait_s: 5
+      - id: t3
+        title: Look from the provider
+        text: Capture on the cable HQ to ISP and ping again. You see ESP between two public addresses and nothing of 10.1.0.0/24. ISP has no route to it either.
+        checks:
+          - name: ISP does not know the offices
+            node: 3
+            command: show ip route 10.1.0.0/24
+            expect: not in table
+            wait_s: 5
+      - id: t4
+        title: Break the key
+        text: "On BRANCH enter `crypto ikev2 keyring KEYS`, `peer FAR`, `pre-shared-key wrong`, then run `clear crypto ikev2 sa`. Tunnel0 goes down on both sides. Read `show crypto ikev2 sa` and `show interface Tunnel0`, then put `twinax-lab` back."
+        checks: []
+    checks:
+      - id: c71019db1
+        kind: ping
+        node: 1
+        expect: pass
+        name: PC1 reaches PC2
+        target: "10.2.0.10"
+        count: 4
+        min_replies: 3
+      - id: c43bf76c6
+        kind: ping
+        node: 5
+        expect: pass
+        name: PC2 reaches PC1
+        target: "10.1.0.10"
+        count: 4
+        min_replies: 3
+    experiments:
+      - id: eea19ace3
+        name: The line of HQ is cut
+        probes:
+          - id: p74005b
+            kind: ping
+            node: 1
+            target: "10.2.0.10"
+            count: 10
+        fault:
+          kind: suspend_link
+          links:
+            - node: 2
+              iface: 16

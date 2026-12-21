@@ -1,0 +1,70 @@
+{
+ "title": "First-hop redundancy with VRRP",
+ "level": "Intermediate",
+ "minutes": 35,
+ "what": "Two gateways share one address. When the first one stops, the PCs keep the same gateway and keep their connection.",
+ "learn": [
+  "Read which router is master and why",
+  "See the shared address and its MAC address",
+  "Count the pings lost when the master stops"
+ ],
+ "slug": "vrrp-first-hop",
+ "checks": 5,
+ "devices": [
+  {
+   "name": "PC1",
+   "kind": "PC"
+  },
+  {
+   "name": "PC2",
+   "kind": "PC"
+  },
+  {
+   "name": "SW1",
+   "kind": "Switch"
+  },
+  {
+   "name": "GW1",
+   "kind": "FRR router"
+  },
+  {
+   "name": "GW2",
+   "kind": "FRR router"
+  },
+  {
+   "name": "CORE",
+   "kind": "FRR router"
+  },
+  {
+   "name": "SRV",
+   "kind": "PC"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Find the master",
+   "text": "On GW1 run `show vrrp`. GW1 is master because its priority is 200 and GW2 has 100.",
+   "checks": [
+    "GW1 is master",
+    "GW2 waits"
+   ]
+  },
+  {
+   "title": "Look at the shared MAC address",
+   "text": "Ping 10.0.10.1 from PC1, then run `arp`. The address starts with 00:00:5e:00:01, the range kept for VRRP, and ends with the group number.",
+   "checks": [
+    "PC1 learned the shared address"
+   ]
+  },
+  {
+   "title": "Stop the master",
+   "text": "Start `ping 10.0.99.10 -t` on PC1, then stop GW1 from its right-click menu. Count the lost answers. Start GW1 again and watch it take its place back.",
+   "checks": []
+  }
+ ],
+ "alwaysChecked": [
+  "PC1 reaches the server",
+  "PC2 reaches the server"
+ ],
+ "experiment": "The master gateway stops"
+}

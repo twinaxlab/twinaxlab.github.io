@@ -1,0 +1,66 @@
+{
+ "title": "OSPF in one area, then two",
+ "level": "Beginner",
+ "minutes": 40,
+ "what": "Three routers in a triangle run area 0. A fourth sits behind one of them in area 1.",
+ "learn": [
+  "Read OSPF neighbours and the link-state database",
+  "See how a second area turns into summary routes",
+  "Watch traffic take the other side of the triangle"
+ ],
+ "slug": "ospf-areas",
+ "checks": 5,
+ "devices": [
+  {
+   "name": "PC1",
+   "kind": "PC"
+  },
+  {
+   "name": "R1",
+   "kind": "FRR router"
+  },
+  {
+   "name": "R2",
+   "kind": "FRR router"
+  },
+  {
+   "name": "R3",
+   "kind": "FRR router"
+  },
+  {
+   "name": "R4",
+   "kind": "FRR router"
+  },
+  {
+   "name": "PC4",
+   "kind": "PC"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Check the neighbours",
+   "text": "On R1 run `show ip ospf neighbor`. Both neighbours are in the state Full.",
+   "checks": [
+    "R1 is full with R2 and R3"
+   ]
+  },
+  {
+   "title": "Find the route that crosses areas",
+   "text": "On R1 run `show ip route ospf`. On R4 run `show ip ospf route` and look for the routes marked IA: they come from the other area.",
+   "checks": [
+    "R4 has routes from area 0"
+   ]
+  },
+  {
+   "title": "Move a cost",
+   "text": "On R1, make the direct way to R3 expensive: `configure terminal`, `interface eth2`, `ip ospf cost 100`. Trace from PC1 to PC4 and see the packet go through R2.",
+   "checks": []
+  }
+ ],
+ "alwaysChecked": [
+  "PC1 reaches PC4 across the two areas",
+  "PC4 reaches PC1",
+  "R3 is the border of both areas"
+ ],
+ "experiment": "The direct cable from R1 to R3 is cut"
+}

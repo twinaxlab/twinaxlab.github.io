@@ -1,0 +1,72 @@
+{
+ "title": "BGP between two providers",
+ "level": "Intermediate",
+ "minutes": 45,
+ "what": "A company with its own AS buys internet from two providers, prefers one of them, and keeps working when it fails.",
+ "learn": [
+  "Read eBGP sessions and what each one sends",
+  "Choose the way out with local preference and the way in with a longer AS path",
+  "Lose a provider and keep the service"
+ ],
+ "slug": "bgp-two-providers",
+ "checks": 5,
+ "devices": [
+  {
+   "name": "PC1",
+   "kind": "PC"
+  },
+  {
+   "name": "EDGE",
+   "kind": "FRR router"
+  },
+  {
+   "name": "ISP-A",
+   "kind": "FRR router"
+  },
+  {
+   "name": "ISP-B",
+   "kind": "FRR router"
+  },
+  {
+   "name": "CORE",
+   "kind": "FRR router"
+  },
+  {
+   "name": "WEB",
+   "kind": "PC"
+  }
+ ],
+ "tasks": [
+  {
+   "title": "Check both sessions",
+   "text": "On EDGE run `show bgp summary`. Both providers are up and each one sends a prefix.",
+   "checks": [
+    "Both sessions carry routes"
+   ]
+  },
+  {
+   "title": "See which provider wins",
+   "text": "On EDGE run `show bgp ipv4 unicast 192.0.2.0/24`. The path through 65001 is best because of its local preference, 200.",
+   "checks": [
+    "The way out is ISP-A"
+   ]
+  },
+  {
+   "title": "See the way in",
+   "text": "On CORE run `show bgp ipv4 unicast 203.0.113.0/24`. The path through 65002 is longer: EDGE repeats its own AS number there.",
+   "checks": [
+    "The way in is ISP-A too"
+   ]
+  },
+  {
+   "title": "Change your mind",
+   "text": "Give ISP-B the local preference 300 on EDGE (`route-map FROM-B permit 10`), then run `clear bgp * soft in`. Trace from PC1 to WEB before and after.",
+   "checks": []
+  }
+ ],
+ "alwaysChecked": [
+  "PC1 reaches the web server",
+  "The web server reaches PC1"
+ ],
+ "experiment": "ISP-A stops"
+}
