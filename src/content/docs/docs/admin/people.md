@@ -24,12 +24,7 @@ Open **People** and choose **New account**. A name and a password of at least 8 
 
 Select several people to change their role, end date or password together.
 
-## A class
-
-1. Create one account per student with the role **User** or **Editor** and **Own folder only**.
-2. Put a copy of the lab in each student's folder. A lab in **Shared** is one running copy: everyone who opens it works in the same one, which suits a demonstration.
-3. Set a memory limit: the machine's memory for labs divided by the number of students.
-4. Set an end date after the course.
+For a course, see [Run a class](/docs/admin/class/).
 
 ## Reset a password
 

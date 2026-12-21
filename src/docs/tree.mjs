@@ -9,7 +9,7 @@ export const tree = [
   ["Cables and networks", "cables", ["draw", "quality", "capture", "outside", "serial"]],
   ["Practice", "practice", ["workbook", "checks", "experiments", "groups-and-timer", "example-labs"]],
   ["Cluster", "cluster", ["add-a-machine", "placement", "move-a-device", "when-a-machine-fails"]],
-  ["Administration", "admin", ["people", "backups", "update", "logs", "restarts", "network", "https"]],
+  ["Administration", "admin", ["people", "class", "backups", "update", "logs", "restarts", "network", "https"]],
   ["Automation", "automation", ["api", "command-line", "inventory", "api-reference"]],
   ["How it works", "how-it-works", ["architecture", "lab-file", "limits", "data"]],
   ["Help", "help", ["troubleshooting", "start-problems", "bug-report", "glossary"]],

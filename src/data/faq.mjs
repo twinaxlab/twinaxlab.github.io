@@ -25,6 +25,7 @@ export const faq = [
     ["How many devices can a lab have?", "Up to 127. Memory and processors usually set the limit before that; add machines to get more.", "docs/how-it-works/limits/"],
     ["Can I run two labs at once?", "Yes, when their running devices have different numbers. If two devices share a number, run the second lab from another account.", "docs/how-it-works/limits/"],
     ["Can several people work in one lab?", "Yes. Open the same lab and you see each other's changes as they happen.", "docs/labs/share/"],
+    ["Can I use it for a class?", "Yes. Give each student an account with a folder, a copy of the lab and a memory limit. The workbook checks their work, and a timer can end an exam.", "docs/admin/class/"],
     ["Can a lab reach the internet or my network?", "Yes. Connect a device to the NAT cloud for the internet, or to one of the server's own network cards for your network.", "docs/cables/outside/"],
     ["Do my devices keep their configuration?", "Yes. Stop and start a device and it is as you saved it. Wipe a device to start it from scratch.", "docs/devices/settings/"],
   ]],

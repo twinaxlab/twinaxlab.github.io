@@ -131,7 +131,7 @@ export const features = [
       { h: "In the same lab", p: "Open a lab that someone else is running and you join it. Moves and changes appear for both of you as they happen." },
     ],
     list: ["Shared folder", "Shared consoles", "Who changed what, kept for 90 days", "Backups of labs, accounts and settings"],
-    docs: [["Accounts and roles", "admin/people"], ["Work together", "labs/share"], ["Backups", "admin/backups"]],
+    docs: [["Accounts and roles", "admin/people"], ["Run a class", "admin/class"], ["Work together", "labs/share"], ["Backups", "admin/backups"]],
   },
   {
     slug: "api-and-command-line", name: "API and command line", shot: "automation", alt: "The Automation window with the command line tool and its setup",
