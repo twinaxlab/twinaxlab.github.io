@@ -22,7 +22,7 @@ sudo dnf install ./twinax-agent-*.noarch.rpm ./twinax-master-*.noarch.rpm
 
 ## Other distributions
 
-Install Python 3.10 or newer, `iproute2`, `openssl`, `git` and `ping`, and for virtual machines and containers `qemu-system-x86`, `crun`, `rsync` and `zstd`. Then unpack both archives and install the machine software first:
+Install Python 3.10 to 3.14 (3.15 is not supported yet), `iproute2`, `openssl`, `git` and `ping`, and for virtual machines and containers `qemu-system-x86`, `crun`, `rsync` and `zstd`. Then unpack both archives and install the machine software first:
 
 ```sh
 tar xf twinax-agent-*.tar.gz && tar xf twinax-master-*.tar.gz
@@ -32,14 +32,14 @@ sudo sh twinax-master-*/install.sh
 
 ## What the installer does
 
-It creates three services, `twinax`, `nest-agent` and `nest-console`, and starts them. The last two belong to the `twinax-agent` package. If a firewall (ufw or firewalld) is running, it opens TCP 80 and 443 for the app, and the ports a [cluster](/docs/cluster/add-a-machine/) uses.
+It creates three services, `twinax`, `twinax-agent` and `twinax-console`, and starts them. The last two belong to the `twinax-agent` package. If a firewall (ufw or firewalld) is running, it opens TCP 80 and 443 for the app, and the ports a [cluster](/docs/cluster/add-a-machine/) uses.
 
 On a machine whose network has not been set up yet, it asks for the host name, address, DNS and time servers. A machine with a working network keeps it.
 
 Check that the services run:
 
 ```sh
-systemctl is-active twinax nest-agent nest-console
+systemctl is-active twinax twinax-agent twinax-console
 ```
 
 Then [sign in for the first time](/docs/start/first-sign-in/).

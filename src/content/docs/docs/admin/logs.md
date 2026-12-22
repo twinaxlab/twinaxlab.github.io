@@ -11,8 +11,8 @@ In a terminal:
 
 ```sh
 journalctl -u twinax -f          # the server
-journalctl -u nest-agent -f      # the devices on this machine
-journalctl -u nest-console -f    # the consoles
+journalctl -u twinax-agent -f    # the devices on this machine
+journalctl -u twinax-console -f  # the consoles
 ```
 
 ## Server status

@@ -1,4 +1,4 @@
-/* The app's dark theme (eveplus/app/src/ds/tokens.css), so the site and the product are one thing. */
+/* The app's dark theme (twinax/app/src/ds/tokens.css), so the site and the product are one thing. */
 @font-face { font-family: "Red Hat Display"; src: url("../assets/fonts/RedHatDisplay-var-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: "Red Hat Text"; src: url("../assets/fonts/RedHatText-var-latin.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/JetBrainsMono-400-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }

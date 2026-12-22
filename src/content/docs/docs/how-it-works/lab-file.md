@@ -58,4 +58,4 @@ topology:
 - Quote text that looks like a number with leading zeros: `"007"`.
 - Indent with spaces. Anchors, aliases and folded blocks (`>`) are not supported; the error names the line.
 
-The complete description of the format is in the source, `eveplus/labyaml/SCHEMA.md`.
+The complete description of the format is in the source, `twinax/labyaml/SCHEMA.md`.

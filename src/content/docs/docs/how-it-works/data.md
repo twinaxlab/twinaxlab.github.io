@@ -11,7 +11,7 @@ Everything is on your own machines. twinax lab has no online service and sends n
 | `/var/lib/twinax/images` | Device images |
 | `/var/lib/twinax/data` | Accounts, settings, checks, save points, history |
 | `/var/lib/twinax/backups` | Backups |
-| `/var/lib/nest-agent` | Disks of the devices, on each machine |
+| `/var/lib/twinax-agent` | Disks of the devices, on each machine |
 
 ## How long it is kept
 

@@ -8,8 +8,8 @@ description: "The services on the server, how a device starts and what a cable i
 | Service | What it does |
 |---|---|
 | `twinax` | The web app, the API, labs, images and accounts, and the decision where devices run |
-| `nest-agent` | Runs the devices of its machine and makes their cables. On every machine |
-| `nest-console` | Holds the consoles and records them. On every machine |
+| `twinax-agent` | Runs the devices of its machine and makes their cables. On every machine |
+| `twinax-console` | Holds the consoles and records them. On every machine |
 
 They are separate so that restarting or updating the server leaves the devices and their consoles alone.
 
