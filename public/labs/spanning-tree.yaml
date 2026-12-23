@@ -1,6 +1,6 @@
-# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+# twinax lab file, schema version 1 (twinax/labyaml/SCHEMA.md)
 version: 1
-id: "2e4e931e-df9d-42d0-8977-cece334f3cd9"
+id: "1e6cee34-f2e1-4834-a436-ecc4f2b626db"
 name: spanning-tree
 meta:
   scripttimeout: 600
@@ -223,7 +223,7 @@ beside:
         text: "On SW2, port Et0/2, enter `spanning-tree bpduguard enable`, then cable that port to another switch and read what the switch says."
         checks: []
     checks:
-      - id: c903de9cb
+      - id: c54005f04
         kind: ping
         node: 4
         expect: pass
@@ -231,7 +231,7 @@ beside:
         target: "10.0.0.13"
         count: 4
         min_replies: 3
-      - id: c9eeebfca
+      - id: c587345da
         kind: ping
         node: 5
         expect: pass
@@ -240,10 +240,10 @@ beside:
         count: 4
         min_replies: 3
     experiments:
-      - id: e52e6b4fd
+      - id: e5074c353
         name: The cable from SW1 to SW3 is cut
         probes:
-          - id: p63ab08
+          - id: p3af50f
             kind: ping
             node: 4
             target: "10.0.0.13"
@@ -253,3 +253,59 @@ beside:
           links:
             - node: 1
               iface: 16
+  config_sets:
+    start:
+      created: 1798018749
+      nodes:
+        "1":
+          name: SW1
+          data: |
+            hostname SW1
+            !
+            spanning-tree mode rapid-pvst
+            spanning-tree vlan 1 priority 4096
+            interface Ethernet0/2
+             switchport mode access
+             spanning-tree portfast edge
+             no shutdown
+            !
+            no ip domain lookup
+            !
+            end
+        "2":
+          name: SW2
+          data: |
+            hostname SW2
+            !
+            spanning-tree mode rapid-pvst
+            spanning-tree vlan 1 priority 8192
+            interface Ethernet0/2
+             switchport mode access
+             spanning-tree portfast edge
+             no shutdown
+            !
+            no ip domain lookup
+            !
+            end
+        "3":
+          name: SW3
+          data: |
+            hostname SW3
+            !
+            spanning-tree mode rapid-pvst
+            interface Ethernet0/2
+             switchport mode access
+             spanning-tree portfast edge
+             no shutdown
+            !
+            no ip domain lookup
+            !
+            end
+        "4":
+          name: PC2
+          data: |
+            ip 10.0.0.12/24
+        "5":
+          name: PC3
+          data: |
+            ip 10.0.0.13/24

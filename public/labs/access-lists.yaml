@@ -1,6 +1,6 @@
-# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+# twinax lab file, schema version 1 (twinax/labyaml/SCHEMA.md)
 version: 1
-id: "6dc8c2e4-2f66-4d43-a427-9580233b4df7"
+id: "0c27ba6f-f0a6-4b4c-9445-3704fca0a06a"
 name: access-lists
 meta:
   scripttimeout: 600
@@ -179,7 +179,7 @@ beside:
         text: "On Ethernet0/1 replace `ip access-group GUESTS in` with `ip access-group GUESTS out`. The counters stop, because packets from GUEST never leave by that port. Put it back."
         checks: []
     checks:
-      - id: cd4ed5bc4
+      - id: ca5ebcfc5
         kind: ping
         node: 1
         expect: pass
@@ -187,7 +187,7 @@ beside:
         target: "10.0.3.10"
         count: 4
         min_replies: 3
-      - id: cc7a588d0
+      - id: c1b381b7e
         kind: ping
         node: 2
         expect: pass
@@ -195,7 +195,7 @@ beside:
         target: "10.0.2.1"
         count: 4
         min_replies: 3
-      - id: cc704d36a
+      - id: c2c964c96
         kind: command
         node: 3
         expect: pass
@@ -203,10 +203,10 @@ beside:
         command: show ip interface Ethernet0/1
         match: "Inbound\\s+access list is GUESTS"
     experiments:
-      - id: ec2b1455e
+      - id: ecc499040
         name: The cable to the server is cut
         probes:
-          - id: p3a4966
+          - id: p13a178
             kind: ping
             node: 1
             target: "10.0.3.10"
@@ -216,3 +216,45 @@ beside:
           links:
             - node: 3
               iface: 32
+  config_sets:
+    start:
+      created: 1798018985
+      nodes:
+        "1":
+          name: STAFF
+          data: |
+            ip 10.0.1.10/24 10.0.1.1
+        "2":
+          name: GUEST
+          data: |
+            ip 10.0.2.10/24 10.0.2.1
+        "3":
+          name: R1
+          data: |
+            hostname R1
+            !
+            interface Ethernet0/0
+             ip address 10.0.1.1 255.255.255.0
+             no shutdown
+            !
+            interface Ethernet0/1
+             ip address 10.0.2.1 255.255.255.0
+             ip access-group GUESTS in
+             no shutdown
+            !
+            interface Ethernet0/2
+             ip address 10.0.3.1 255.255.255.0
+             no shutdown
+            !
+            ip access-list extended GUESTS
+             deny ip 10.0.2.0 0.0.0.255 10.0.3.0 0.0.0.255
+             deny ip 10.0.2.0 0.0.0.255 10.0.1.0 0.0.0.255
+             permit ip any any
+            !
+            no ip domain lookup
+            !
+            end
+        "4":
+          name: SERVER
+          data: |
+            ip 10.0.3.10/24 10.0.3.1

@@ -1,6 +1,6 @@
-# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+# twinax lab file, schema version 1 (twinax/labyaml/SCHEMA.md)
 version: 1
-id: "81591048-f0bc-4869-970f-e51f9d22f17d"
+id: "53d23308-29b7-43c3-88ba-ae76d493e402"
 name: static-routes
 meta:
   scripttimeout: 600
@@ -171,7 +171,7 @@ beside:
         text: "On R2 run `configure terminal`, then `no ip route 10.0.1.0/24 10.0.12.1`. Ping PC2 from PC1 again: the request arrives and the answer has no way back. Capture on the cable between R1 and R2 to see it. Put the route back when you are done."
         checks: []
     checks:
-      - id: cda5b3cf9
+      - id: c384fe205
         kind: ping
         node: 1
         expect: pass
@@ -179,7 +179,7 @@ beside:
         target: "10.0.2.10"
         count: 4
         min_replies: 3
-      - id: c4a0aff68
+      - id: cfe008260
         kind: ping
         node: 4
         expect: pass
@@ -187,7 +187,7 @@ beside:
         target: "10.0.1.10"
         count: 4
         min_replies: 3
-      - id: c1a1d8a31
+      - id: c195a5cab
         kind: command
         node: 3
         expect: pass
@@ -195,10 +195,10 @@ beside:
         command: show ip route static
         match: "10\\.0\\.1\\.0/24"
     experiments:
-      - id: e9328a885
+      - id: e37bc4d2c
         name: The link between the routers goes down
         probes:
-          - id: pcc7128
+          - id: pe83ceb
             kind: ping
             node: 1
             target: "10.0.2.10"
@@ -208,3 +208,15 @@ beside:
           links:
             - node: 2
               iface: 1
+  config_sets:
+    start:
+      created: 1798016460
+      nodes:
+        "1":
+          name: PC1
+          data: |
+            ip 10.0.1.10/24 10.0.1.1
+        "4":
+          name: PC2
+          data: |
+            ip 10.0.2.10/24 10.0.2.1

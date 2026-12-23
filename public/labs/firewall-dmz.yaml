@@ -1,6 +1,6 @@
-# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+# twinax lab file, schema version 1 (twinax/labyaml/SCHEMA.md)
 version: 1
-id: d8cdda53-50ac-46c4-92b4-7c26b38a6bc2
+id: b5cce228-f013-46e3-abc1-b9cf69580d94
 name: firewall-dmz
 meta:
   scripttimeout: 600
@@ -25,13 +25,13 @@ topology:
       name: FW
       type: qemu
       template: linux-host
-      image: linux-nest-debian-12-20261117-2665
+      image: linux-twinax-debian-12-20261117-2665
       console: telnet
       cpu: 1
       cpulimit: 1
       ram: 512
       ethernet: 3
-      uuid: "0d71fd5a-e3e5-4b28-8345-e7df53b85c44"
+      uuid: aa193a40-7eb9-49ba-add5-39e948d5d992
       firstmac: ""
       qemu_options: "-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host"
       qemu_version: "2.12.0"
@@ -69,7 +69,7 @@ topology:
       cpu: 0
       console: telnet
       delay: 0
-      icon: nest-affinity-square-blue-switch.svg
+      icon: twinax-affinity-square-blue-switch.svg
       config: 0
       left: 580
       top: 205
@@ -81,13 +81,13 @@ topology:
       name: WEB
       type: qemu
       template: linux-host
-      image: linux-nest-debian-12-20261117-2665
+      image: linux-twinax-debian-12-20261117-2665
       console: telnet
       cpu: 1
       cpulimit: 1
       ram: 512
       ethernet: 1
-      uuid: "1a9840ac-26c4-417b-94b6-a42ae5f1d09a"
+      uuid: "9bbdd21d-af45-4026-bee5-e715d2f13be7"
       firstmac: ""
       qemu_options: "-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host"
       qemu_version: "2.12.0"
@@ -308,7 +308,7 @@ beside:
         text: "Let the internet reach port 25 of MAIL: add a rule to `/etc/firewall.rules` and load it with `sudo systemctl restart firewall`."
         checks: []
     checks:
-      - id: c153e39d7
+      - id: cf1d4f7a2
         kind: ping
         node: 3
         expect: pass
@@ -316,7 +316,7 @@ beside:
         target: "203.0.113.10"
         count: 4
         min_replies: 3
-      - id: ccd08be65
+      - id: cdc802366
         kind: ping
         node: 3
         expect: pass
@@ -324,7 +324,7 @@ beside:
         target: "198.51.100.10"
         count: 4
         min_replies: 3
-      - id: c2163bf11
+      - id: cd6a5725e
         kind: ping
         node: 1
         expect: pass
@@ -333,10 +333,10 @@ beside:
         count: 4
         min_replies: 3
     experiments:
-      - id: ea87aa820
+      - id: e88dfe2c3
         name: The cable to the DMZ is pulled
         probes:
-          - id: p197847
+          - id: p56e429
             kind: ping
             node: 1
             target: "203.0.113.10"
@@ -346,3 +346,19 @@ beside:
           links:
             - node: 2
               iface: 2
+  config_sets:
+    start:
+      created: 1798019592
+      nodes:
+        "1":
+          name: OUTSIDE
+          data: |
+            ip 198.51.100.10/24 198.51.100.1
+        "3":
+          name: OFFICE
+          data: |
+            ip 10.0.1.10/24 10.0.1.1
+        "6":
+          name: MAIL
+          data: |
+            ip 203.0.113.20/24 203.0.113.1

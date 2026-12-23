@@ -36,4 +36,4 @@ Students choose **Check my work** in the workbook as often as they like. Each ta
 
 ## Start again for the next group
 
-Save the starting configuration as a [config set](/docs/devices/config-sets/) once. After the lesson, **Lab, Reset lab** wipes the devices, applies that set and starts them again. Config sets stay with the lab they were made in, so save the set in each copy.
+Save the starting configuration as a [config set](/docs/devices/config-sets/) once. After the lesson, **Lab, Reset lab** wipes the devices, applies that set and starts them again. The set travels with the lab: a copy, an exported lab file and the lab imported from it all keep it.

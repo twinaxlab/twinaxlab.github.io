@@ -1,6 +1,6 @@
-# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+# twinax lab file, schema version 1 (twinax/labyaml/SCHEMA.md)
 version: 1
-id: cbb24092-6d0d-49eb-9d69-2706b006eed7
+id: dc9840cf-37ab-4d72-b8fb-80f1d059a97b
 name: leaf-spine-evpn
 meta:
   scripttimeout: 600
@@ -489,7 +489,7 @@ beside:
         text: "Capture on the cable LEAF1 to SPINE1 and on the cable LEAF1 to SPINE2 and ping again. One of them carries the ping inside a UDP packet to port 4789, between the two loopbacks."
         checks: []
     checks:
-      - id: c2a89d5cd
+      - id: c3e8b48f9
         kind: ping
         node: 5
         expect: pass
@@ -497,7 +497,7 @@ beside:
         target: "172.16.10.12"
         count: 4
         min_replies: 3
-      - id: c81b80e80
+      - id: ce1cc679b
         kind: ping
         node: 6
         expect: pass
@@ -506,10 +506,10 @@ beside:
         count: 4
         min_replies: 3
     experiments:
-      - id: ebdabaa28
+      - id: ebc760707
         name: SPINE1 stops
         probes:
-          - id: p9adc57
+          - id: p4035d9
             kind: ping
             node: 5
             target: "172.16.10.12"
@@ -517,3 +517,15 @@ beside:
         fault:
           kind: stop_device
           node: 1
+  config_sets:
+    start:
+      created: 1798018203
+      nodes:
+        "5":
+          name: PC1
+          data: |
+            ip 172.16.10.11/24
+        "6":
+          name: PC2
+          data: |
+            ip 172.16.10.12/24

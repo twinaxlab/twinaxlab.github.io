@@ -17,6 +17,8 @@ Open **Configs, Config sets**, type a name and choose **Save set**. With **Read 
 
 **Push config** types a set of commands into a running device. It can also run after each boot.
 
+A lab's config sets go with it: **Clone** copies them, and **Export lab file** writes them into the file, so the lab imported from it has them too.
+
 ## Compare
 
 **Compare two sets** shows the lines that differ, device by device.

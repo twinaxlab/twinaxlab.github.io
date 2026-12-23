@@ -1,6 +1,6 @@
-# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+# twinax lab file, schema version 1 (twinax/labyaml/SCHEMA.md)
 version: 1
-id: e86408ae-2931-489e-9753-270be860e69f
+id: "1effb2af-b4b5-4eb1-a2e1-e7ed4464bd28"
 name: bgp-two-providers
 meta:
   scripttimeout: 600
@@ -340,7 +340,7 @@ beside:
         text: "Give ISP-B the local preference 300 on EDGE (`route-map FROM-B permit 10`), then run `clear bgp * soft in`. Trace from PC1 to WEB before and after."
         checks: []
     checks:
-      - id: cb1a4fe94
+      - id: c02ad4091
         kind: ping
         node: 1
         expect: pass
@@ -348,7 +348,7 @@ beside:
         target: "192.0.2.10"
         count: 4
         min_replies: 3
-      - id: c2f209084
+      - id: c1e21b9f5
         kind: ping
         node: 6
         expect: pass
@@ -357,10 +357,10 @@ beside:
         count: 4
         min_replies: 3
     experiments:
-      - id: e30dd38bf
+      - id: ef9c91462
         name: ISP-A stops
         probes:
-          - id: pc0d1b9
+          - id: pe9d131
             kind: ping
             node: 1
             target: "192.0.2.10"
@@ -368,3 +368,15 @@ beside:
         fault:
           kind: stop_device
           node: 3
+  config_sets:
+    start:
+      created: 1798016950
+      nodes:
+        "1":
+          name: PC1
+          data: |
+            ip 203.0.113.10/24 203.0.113.1
+        "6":
+          name: WEB
+          data: |
+            ip 192.0.2.10/24 192.0.2.1

@@ -1,6 +1,6 @@
-# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+# twinax lab file, schema version 1 (twinax/labyaml/SCHEMA.md)
 version: 1
-id: "70848116-4c7b-40cf-a983-d12cdb445a26"
+id: ef4b0d7b-3dec-4976-94de-c0cd505f2508
 name: vrrp-first-hop
 meta:
   scripttimeout: 600
@@ -44,7 +44,7 @@ topology:
       cpu: 0
       console: telnet
       delay: 0
-      icon: nest-affinity-square-blue-switch.svg
+      icon: twinax-affinity-square-blue-switch.svg
       config: 0
       left: 250
       top: 205
@@ -364,7 +364,7 @@ beside:
         text: "Start `ping 10.0.99.10 -t` on PC1, then stop GW1 from its right-click menu. Count the lost answers. Start GW1 again and watch it take its place back."
         checks: []
     checks:
-      - id: c3bc5d4ea
+      - id: c505dbcbb
         kind: ping
         node: 1
         expect: pass
@@ -372,7 +372,7 @@ beside:
         target: "10.0.99.10"
         count: 4
         min_replies: 3
-      - id: c745535d8
+      - id: c46605e04
         kind: ping
         node: 2
         expect: pass
@@ -381,10 +381,10 @@ beside:
         count: 4
         min_replies: 3
     experiments:
-      - id: e544b9d81
+      - id: efe338911
         name: The master gateway stops
         probes:
-          - id: p41d985
+          - id: p8f8024
             kind: ping
             node: 1
             target: "10.0.99.10"
@@ -392,3 +392,19 @@ beside:
         fault:
           kind: stop_device
           node: 4
+  config_sets:
+    start:
+      created: 1798017639
+      nodes:
+        "1":
+          name: PC1
+          data: |
+            ip 10.0.10.11/24 10.0.10.1
+        "2":
+          name: PC2
+          data: |
+            ip 10.0.10.12/24 10.0.10.1
+        "7":
+          name: SRV
+          data: |
+            ip 10.0.99.10/24 10.0.99.1

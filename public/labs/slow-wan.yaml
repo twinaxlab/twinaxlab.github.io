@@ -1,6 +1,6 @@
-# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+# twinax lab file, schema version 1 (twinax/labyaml/SCHEMA.md)
 version: 1
-id: "55508806-4dac-42c3-b5b3-5d2902ea82ad"
+id: "85531e25-a307-4de0-8c18-e61dd0a0c4ce"
 name: slow-wan
 meta:
   scripttimeout: 600
@@ -90,6 +90,11 @@ topology:
       visibility: 0
       icon: lan.png
 objects:
+  textobjects:
+    - id: 1
+      name: text 1
+      type: text
+      html: "<div id=\"customText1\" class=\"customShape customText context-menu\" data-path=\"1\" style=\"position:absolute;top:290px;left:375px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">WAN 10.10.0.0/30</p></div>"
   configs:
     - id: 1
       text: |
@@ -97,13 +102,6 @@ objects:
     - id: 4
       text: |
         ip 10.10.2.10/24 10.10.2.1
-  textobjects:
-    - id: 1
-      name: text 1
-      type: text
-      html: "<div id=\"customText1\" class=\"customShape customText context-menu\" data-path=\"1\" style=\"position:absolute;top:290px;left:375px;width:180px;height:auto;z-index:1001\"><p align=\"center\" style=\"font-size:14px;text-align:center;margin:0\">WAN 10.10.0.0/30</p></div>"
-  extra:
-    order: [configs, textobjects]
 beside:
   day0:
     "2":
@@ -181,7 +179,7 @@ beside:
             expect: "2\\.2\\.2\\.2.*Full"
             wait_s: 5
     checks:
-      - id: caf5d8f41
+      - id: cd2f0e9b6
         kind: ping
         node: 1
         expect: pass
@@ -189,7 +187,7 @@ beside:
         target: "10.10.2.10"
         count: 4
         min_replies: 3
-      - id: c302d79bb
+      - id: cf7cf541c
         kind: ping
         node: 4
         expect: pass
@@ -198,10 +196,10 @@ beside:
         count: 4
         min_replies: 3
     experiments:
-      - id: e9dd3ec16
+      - id: e90f5e0b7
         name: Satellite on the WAN
         probes:
-          - id: pada505
+          - id: p8b0f5e
             kind: ping
             node: 1
             target: "10.10.2.10"
@@ -212,3 +210,15 @@ beside:
           links:
             - node: 2
               iface: 1
+  config_sets:
+    start:
+      created: 1798017873
+      nodes:
+        "1":
+          name: PC1
+          data: |
+            ip 10.10.1.10/24 10.10.1.1
+        "4":
+          name: PC2
+          data: |
+            ip 10.10.2.10/24 10.10.2.1

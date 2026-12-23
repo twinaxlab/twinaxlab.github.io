@@ -1,6 +1,6 @@
-# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+# twinax lab file, schema version 1 (twinax/labyaml/SCHEMA.md)
 version: 1
-id: "9a15e394-e61c-4554-b7e7-3d1bff32310a"
+id: "41c7cb6e-fd8b-46e0-9d60-04cc501d0cba"
 name: dhcp-nat
 meta:
   scripttimeout: 600
@@ -44,7 +44,7 @@ topology:
       cpu: 0
       console: telnet
       delay: 0
-      icon: nest-affinity-square-blue-switch.svg
+      icon: twinax-affinity-square-blue-switch.svg
       config: 0
       left: 280
       top: 205
@@ -56,13 +56,13 @@ topology:
       name: GATEWAY
       type: qemu
       template: linux-host
-      image: linux-nest-debian-12-20261117-2665
+      image: linux-twinax-debian-12-20261117-2665
       console: telnet
       cpu: 1
       cpulimit: 1
       ram: 512
       ethernet: 2
-      uuid: d84c98c6-379f-42d6-a55c-2e2fb814a8ad
+      uuid: "03f8bdf5-84ff-4773-8ad5-5760830e7838"
       firstmac: ""
       qemu_options: "-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host"
       qemu_version: "2.12.0"
@@ -231,7 +231,7 @@ beside:
         text: "Capture on the cable PC1 to SW1 and on the cable GATEWAY to ISP at the same time, and ping again. The same packet has two source addresses."
         checks: []
     checks:
-      - id: ce734d821
+      - id: caa107bb1
         kind: ping
         node: 1
         expect: pass
@@ -239,7 +239,7 @@ beside:
         target: "192.0.2.1"
         count: 4
         min_replies: 3
-      - id: c80d9f706
+      - id: c71383136
         kind: ping
         node: 2
         expect: pass
@@ -247,7 +247,7 @@ beside:
         target: "192.0.2.1"
         count: 4
         min_replies: 3
-      - id: c6a8b071e
+      - id: cf55e1a77
         kind: ping
         node: 1
         expect: pass
@@ -256,10 +256,10 @@ beside:
         count: 4
         min_replies: 3
     experiments:
-      - id: eafc17763
+      - id: e435cbd57
         name: The line to the provider is cut
         probes:
-          - id: p492ef6
+          - id: pf7a056
             kind: ping
             node: 1
             target: "192.0.2.1"
@@ -269,3 +269,15 @@ beside:
           links:
             - node: 4
               iface: 0
+  config_sets:
+    start:
+      created: 1798017245
+      nodes:
+        "1":
+          name: PC1
+          data: |
+            ip dhcp
+        "2":
+          name: PC2
+          data: |
+            ip dhcp

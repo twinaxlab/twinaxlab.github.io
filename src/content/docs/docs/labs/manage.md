@@ -22,7 +22,7 @@ Right-click a lab or open its menu:
 | Command | What it does |
 |---|---|
 | **Rename**, **Move to folder** | Work while the lab's devices are stopped |
-| **Clone** | Makes a copy with the same topology, startup configs, cable quality and workbook. The disks start empty |
+| **Clone** | Makes a copy with the same topology, startup configs, cable quality, workbook and config sets. The disks start empty |
 | **Export lab file** | Downloads it. [Import and export](/docs/labs/import-export/) |
 | **Put in the trash** | Takes it off the list |
 

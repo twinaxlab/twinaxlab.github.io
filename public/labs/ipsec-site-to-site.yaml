@@ -1,6 +1,6 @@
-# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+# twinax lab file, schema version 1 (twinax/labyaml/SCHEMA.md)
 version: 1
-id: b032ac22-7b20-448a-aa3f-9b45b676e0da
+id: b8245690-eb0e-48d8-b736-70af943bd73d
 name: ipsec-site-to-site
 meta:
   scripttimeout: 600
@@ -278,7 +278,7 @@ beside:
         text: "On BRANCH enter `crypto ikev2 keyring KEYS`, `peer FAR`, `pre-shared-key wrong`, then run `clear crypto ikev2 sa`. Tunnel0 goes down on both sides. Read `show crypto ikev2 sa` and `show interface Tunnel0`, then put `twinax-lab` back."
         checks: []
     checks:
-      - id: c71019db1
+      - id: ce4fa8469
         kind: ping
         node: 1
         expect: pass
@@ -286,7 +286,7 @@ beside:
         target: "10.2.0.10"
         count: 4
         min_replies: 3
-      - id: c43bf76c6
+      - id: c477ff0eb
         kind: ping
         node: 5
         expect: pass
@@ -295,10 +295,10 @@ beside:
         count: 4
         min_replies: 3
     experiments:
-      - id: eea19ace3
+      - id: e81d71fe4
         name: The line of HQ is cut
         probes:
-          - id: p74005b
+          - id: p8530f2
             kind: ping
             node: 1
             target: "10.2.0.10"
@@ -308,3 +308,103 @@ beside:
           links:
             - node: 2
               iface: 16
+  config_sets:
+    start:
+      created: 1798019220
+      nodes:
+        "1":
+          name: PC1
+          data: |
+            ip 10.1.0.10/24 10.1.0.1
+        "2":
+          name: HQ
+          data: |
+            hostname HQ
+            !
+            crypto ikev2 keyring KEYS
+             peer FAR
+              address 203.0.113.2
+              pre-shared-key twinax-lab
+            !
+            crypto ikev2 profile SITE
+             match identity remote address 203.0.113.2 255.255.255.255
+             authentication remote pre-share
+             authentication local pre-share
+             keyring local KEYS
+            !
+            crypto ipsec transform-set AES esp-aes 256 esp-sha256-hmac
+             mode tunnel
+            crypto ipsec profile VPN
+             set transform-set AES
+             set ikev2-profile SITE
+            !
+            interface Ethernet0/0
+             ip address 10.1.0.1 255.255.255.0
+             no shutdown
+            !
+            interface Ethernet0/1
+             ip address 198.51.100.2 255.255.255.252
+             no shutdown
+            !
+            interface Tunnel0
+             ip address 10.255.0.1 255.255.255.252
+             ip mtu 1400
+             tunnel source Ethernet0/1
+             tunnel mode ipsec ipv4
+             tunnel destination 203.0.113.2
+             tunnel protection ipsec profile VPN
+            !
+            ip route 0.0.0.0 0.0.0.0 198.51.100.1
+            ip route 10.2.0.0 255.255.255.0 Tunnel0
+            !
+            no ip domain lookup
+            !
+            end
+        "4":
+          name: BRANCH
+          data: |
+            hostname BRANCH
+            !
+            crypto ikev2 keyring KEYS
+             peer FAR
+              address 198.51.100.2
+              pre-shared-key twinax-lab
+            !
+            crypto ikev2 profile SITE
+             match identity remote address 198.51.100.2 255.255.255.255
+             authentication remote pre-share
+             authentication local pre-share
+             keyring local KEYS
+            !
+            crypto ipsec transform-set AES esp-aes 256 esp-sha256-hmac
+             mode tunnel
+            crypto ipsec profile VPN
+             set transform-set AES
+             set ikev2-profile SITE
+            !
+            interface Ethernet0/0
+             ip address 10.2.0.1 255.255.255.0
+             no shutdown
+            !
+            interface Ethernet0/1
+             ip address 203.0.113.2 255.255.255.252
+             no shutdown
+            !
+            interface Tunnel0
+             ip address 10.255.0.2 255.255.255.252
+             ip mtu 1400
+             tunnel source Ethernet0/1
+             tunnel mode ipsec ipv4
+             tunnel destination 198.51.100.2
+             tunnel protection ipsec profile VPN
+            !
+            ip route 0.0.0.0 0.0.0.0 203.0.113.1
+            ip route 10.1.0.0 255.255.255.0 Tunnel0
+            !
+            no ip domain lookup
+            !
+            end
+        "5":
+          name: PC2
+          data: |
+            ip 10.2.0.10/24 10.2.0.1

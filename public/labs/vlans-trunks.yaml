@@ -1,6 +1,6 @@
-# twinax lab file, schema version 1 (eveplus/labyaml/SCHEMA.md)
+# twinax lab file, schema version 1 (twinax/labyaml/SCHEMA.md)
 version: 1
-id: "71bf605f-d185-4477-9fb9-c773203a28f7"
+id: "06fc6fd6-9bb6-45a0-ad75-596e1052da85"
 name: vlans-trunks
 meta:
   scripttimeout: 600
@@ -44,7 +44,7 @@ topology:
       cpu: 0
       console: telnet
       delay: 0
-      icon: nest-affinity-square-blue-switch.svg
+      icon: twinax-affinity-square-blue-switch.svg
       config: 0
       left: 260
       top: 240
@@ -78,7 +78,7 @@ topology:
       cpu: 0
       console: telnet
       delay: 0
-      icon: nest-affinity-square-blue-switch.svg
+      icon: twinax-affinity-square-blue-switch.svg
       config: 0
       left: 600
       top: 240
@@ -269,7 +269,7 @@ beside:
         text: "Pick SW2, open Ports and take VLAN 20 off the trunk. PC4 loses everything, PC3 nothing. Put it back when you are done."
         checks: []
     checks:
-      - id: c3c4f560b
+      - id: cdc5d2baa
         kind: ping
         node: 1
         expect: pass
@@ -277,7 +277,7 @@ beside:
         target: "10.0.20.14"
         count: 4
         min_replies: 3
-      - id: cefc5c2bb
+      - id: cf9974363
         kind: ping
         node: 2
         expect: pass
@@ -285,7 +285,7 @@ beside:
         target: "10.0.20.14"
         count: 4
         min_replies: 3
-      - id: cf8adb473
+      - id: c632b178e
         kind: command
         node: 4
         expect: pass
@@ -293,10 +293,10 @@ beside:
         command: show ip route connected
         match: "(?s)10\\.0\\.10\\.0/24.*eth0\\.10.*10\\.0\\.20\\.0/24.*eth0\\.20"
     experiments:
-      - id: e0831058c
+      - id: ef6681df6
         name: The trunk is cut
         probes:
-          - id: p780363
+          - id: pb69374
             kind: ping
             node: 1
             target: "10.0.10.13"
@@ -306,3 +306,23 @@ beside:
           links:
             - node: 3
               iface: 2
+  config_sets:
+    start:
+      created: 1798018518
+      nodes:
+        "1":
+          name: PC1
+          data: |
+            ip 10.0.10.11/24 10.0.10.1
+        "2":
+          name: PC2
+          data: |
+            ip 10.0.20.12/24 10.0.20.1
+        "6":
+          name: PC3
+          data: |
+            ip 10.0.10.13/24 10.0.10.1
+        "7":
+          name: PC4
+          data: |
+            ip 10.0.20.14/24 10.0.20.1

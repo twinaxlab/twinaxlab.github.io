@@ -5,7 +5,7 @@ description: "Export a lab as a file, import one, and write labs for GNS3, conta
 
 ## Export
 
-**Lab, Export lab file** downloads the lab as one YAML file. It holds the topology, the notes and pictures, the startup configs, the cable conditions, and the workbook with its checks and experiments. Images, device disks and passwords for console logins stay on the server.
+**Lab, Export lab file** downloads the lab as one YAML file. It holds the topology, the notes and pictures, the startup configs, the cable conditions, the workbook with its checks and experiments, and the config sets. Images, device disks and passwords for console logins stay on the server.
 
 **Tools, Automation, Download it for another tool** writes a GNS3 project, a containerlab topology or a netlab topology, and lists what the other format cannot hold. **Download as .unl** writes a lab for EVE-NG or PNETLab.
 
