@@ -15,15 +15,30 @@ export TWINAX_TOKEN=evp_...
 | Command | What it does |
 |---|---|
 | `deploy lab.yaml` | Creates a lab from a file. `--start` starts it, `--wait 300` waits until every device answers, `--replace` overwrites one of the same name |
+| `apply lab.yaml` | Makes a lab match a file: creates it, or changes only what differs. `--dry-run` says what would change, `--lab /folder/name` names the lab |
 | `export mylab -o lab.yaml` | Writes a lab to a file |
 | `ready mylab --wait 120` | Waits until every device answers |
 | `check mylab checks.json` | Runs commands on devices and compares the answers |
 | `reset mylab --config-set start --start` | Wipes the lab, applies a config set and starts it |
 | `configs save mylab before` | Saves, restores or commits configurations |
+| `testbed mylab -o testbed.yaml` | Writes a [pyATS testbed](/docs/automation/inventory/#a-pyats-testbed) |
 | `destroy mylab` | Stops and deletes a lab |
 | `status` | The server and what runs on it |
 
 It exits with 0 on success, 1 on a failure and 2 on a mistake in the command.
+
+## Keep a lab in a file
+
+Export the lab, keep the file in Git, and change it there. `apply` brings the lab in line with the file, also while it runs. Devices the file does not change keep running; a device whose change needs a stop is stopped, changed and started again.
+
+```sh
+./twinax export site -o site.yaml
+# change site.yaml
+./twinax apply site.yaml --dry-run
+./twinax apply site.yaml
+```
+
+A device that is no longer in the file is stopped and removed from the lab, so read the dry run first.
 
 ## A test in a pipeline
 

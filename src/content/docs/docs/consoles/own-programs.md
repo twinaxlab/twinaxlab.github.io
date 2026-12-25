@@ -22,6 +22,23 @@ Browsers open `telnet://` and `vnc://` links only when a program has registered 
 
 The pack has an uninstaller.
 
+## Over SSH
+
+Every running console is also reachable over SSH, with your twinax lab name and password:
+
+```sh
+ssh -p 2222 ana@192.168.1.10
+```
+
+| Type | To |
+|---|---|
+| `list` | See the running labs you may use, and their devices |
+| `open first-lab/R1` | Open a console. It starts with what the device printed since boot |
+| **Ctrl+]** | Leave the console and come back |
+| `exit` | Sign out |
+
+It works from any SSH program, without the helper. The server needs the package `python3-asyncssh`, which the packages for Debian, Ubuntu and Fedora recommend, so it is normally there. If a firewall runs on the server, open [TCP 2222](/docs/admin/network/#ports).
+
 ## Connect by hand
 
 Pick a device and open **Connection details** at the side. It shows the address and port of the console:

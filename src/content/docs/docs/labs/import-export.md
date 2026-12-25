@@ -19,6 +19,7 @@ The **Labs** page has two buttons, **Import** and **Move labs here**. Which one 
 | `.unl` | Import | A lab from EVE-NG or PNETLab |
 | `.zip`, `.tar.gz` | Import | An archive of `.unl` or twinax labs, with their folders |
 | `.yml` | Import | A netlab topology. Devices, addresses and OSPF are planned from it |
+| `lab.conf` | Import | A Kathará lab, with its machines and links |
 | `.json` | Import | A lab written for the API |
 | `.gns3project` | Move labs here | A portable GNS3 project, with the disks inside it |
 | `.clab.yml` | Move labs here | A containerlab topology |

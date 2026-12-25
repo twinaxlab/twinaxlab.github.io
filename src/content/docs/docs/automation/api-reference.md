@@ -3,11 +3,11 @@ title: "API reference"
 description: "Every call of version 1 of the API."
 ---
 
-All addresses start with `/api/plus`. Send the token in the header `Authorization: Bearer evp_...`, and a body as JSON. `{lab}` is the lab's id, `{id}` a device's number and `{link}` a cable's id, such as `l3-0`.
+All addresses start with `/api/twinax`. Send the token in the header `Authorization: Bearer evp_...`, and a body as JSON. `{lab}` is the lab's id, `{id}` a device's number and `{link}` a cable's id, such as `l3-0`.
 
 Calls marked 202 answer at once and do their work in the background. Errors come with a sentence in `error`.
 
-Your server gives the same list with every field as OpenAPI: `GET /api/plus/v1/openapi.json`.
+Your server gives the same list with every field as OpenAPI: `GET /api/twinax/v1/openapi.json`.
 
 ## Labs
 

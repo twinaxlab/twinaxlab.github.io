@@ -7,6 +7,8 @@ description: "Give a device its configuration before its first boot, or generate
 
 Right-click a device and choose **Startup config**. Paste or type the configuration in the syntax of the device and save. The device reads it at its first boot. If it has booted before, [wipe](/docs/devices/settings/#wipe) it to make it read the text.
 
+A FortiGate and an ASAv read theirs from a small disk that twinax lab attaches at the first boot. Nothing is typed on their console.
+
 Some types have several files, one tab each: an FRRouting router has `frr.conf` and `daemons`, a Linux host has `user-data` and `meta-data`. Each tab says how the file reaches the device. **Back to its type's** undoes your changes.
 
 :::note

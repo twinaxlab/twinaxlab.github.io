@@ -7,7 +7,7 @@ Containers start in a second or two and use little memory. twinax lab pulls and 
 
 ## Get an image
 
-Open **Images**, type a name under **Search Docker Hub** and choose **Install**. For another registry, write the full name, such as `quay.io/frrouting/frr:10.2.1`. A private registry needs a sign-in: **Images, Add an image, Registry**.
+Open **Images**, type a name under **Search Docker Hub** and choose **Install**. For another registry, write the full name, such as `quay.io/frrouting/frr:10.2.1`. A private registry needs a sign-in: **Images, More, Private registries**.
 
 An image saved to a file with `docker save` can be uploaded like any other.
 

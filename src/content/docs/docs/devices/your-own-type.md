@@ -23,4 +23,4 @@ Choose **Create**, and the type is in the device list for everyone.
 
 ## Share it
 
-**Export** writes the type to one file. Another server imports it on the same page. If it works well, [send it to us](/community/#devices) and it becomes part of the next version.
+**Export** writes the type to one file. Another server imports it on the same page. If it works well, [add it to twinax lab](/docs/devices/contribute/) for everyone.

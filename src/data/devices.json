@@ -9,7 +9,10 @@
 "ports": 3,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "alienvault",
@@ -21,7 +24,10 @@
 "ports": 2,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "osx",
@@ -33,7 +39,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "macos_simple_kvm",
@@ -45,7 +54,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "netropy",
@@ -57,7 +69,25 @@
 "ports": 3,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
+},
+{
+"id": "ceos",
+"name": "Arista cEOS",
+"vendor": "Arista",
+"type": "Switch",
+"ram": 2048,
+"cpu": 1,
+"ports": null,
+"console": "Text",
+"startup": true,
+"state": "tested",
+"version": "4.34.1F",
+"reported": [],
+"note": ""
 },
 {
 "id": "cvp",
@@ -69,7 +99,10 @@
 "ports": 1,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "untangle",
@@ -81,7 +114,10 @@
 "ports": 5,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "veosr",
@@ -93,7 +129,10 @@
 "ports": 6,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "veos",
@@ -105,7 +144,10 @@
 "ports": 9,
 "console": "Text",
 "startup": true,
-"tested": true
+"state": "tested",
+"version": "4.29.2F",
+"reported": [],
+"note": ""
 },
 {
 "id": "barracuda",
@@ -117,7 +159,10 @@
 "ports": 6,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "brocadevadx",
@@ -129,7 +174,10 @@
 "ports": 4,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "cpsg",
@@ -141,7 +189,10 @@
 "ports": 4,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "c1710",
@@ -153,7 +204,10 @@
 "ports": null,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "c3725",
@@ -165,7 +219,10 @@
 "ports": null,
 "console": "Text",
 "startup": true,
-"tested": true
+"state": "tested",
+"version": "12.4(15)T14",
+"reported": [],
+"note": ""
 },
 {
 "id": "c7200",
@@ -177,7 +234,10 @@
 "ports": null,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "tested",
+"version": "15.2(4)S2",
+"reported": [],
+"note": ""
 },
 {
 "id": "xrv8102",
@@ -189,7 +249,10 @@
 "ports": 8,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "asav",
@@ -201,7 +264,10 @@
 "ports": 8,
 "console": "Text",
 "startup": true,
-"tested": true
+"state": "tested",
+"version": "9.18.1",
+"reported": [],
+"note": ""
 },
 {
 "id": "apicem",
@@ -213,7 +279,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "asa",
@@ -225,7 +294,10 @@
 "ports": 4,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "c8000v",
@@ -237,7 +309,10 @@
 "ports": 4,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "cat9kv",
@@ -249,7 +324,10 @@
 "ports": 9,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "cat9kvq200",
@@ -261,7 +339,10 @@
 "ports": 25,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "cat9kvuadp",
@@ -273,7 +354,10 @@
 "ports": 25,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "c9800cl",
@@ -285,7 +369,10 @@
 "ports": 3,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "catcontrol",
@@ -297,7 +384,10 @@
 "ports": 2,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "catc1k",
@@ -309,7 +399,10 @@
 "ports": 8,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "catc8k",
@@ -321,7 +414,10 @@
 "ports": 8,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "catmanager",
@@ -333,7 +429,10 @@
 "ports": 2,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "catvalid",
@@ -345,7 +444,10 @@
 "ports": 2,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "catvedge",
@@ -357,7 +459,10 @@
 "ports": 5,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "csr1000vng",
@@ -369,7 +474,10 @@
 "ports": 4,
 "console": "Text",
 "startup": true,
-"tested": true
+"state": "tested",
+"version": "17.03.05",
+"reported": [],
+"note": ""
 },
 {
 "id": "csr1000v",
@@ -381,7 +489,10 @@
 "ports": 4,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "cda",
@@ -393,7 +504,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "dcnm",
@@ -405,7 +519,10 @@
 "ports": 3,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "cexpresw",
@@ -417,7 +534,10 @@
 "ports": 3,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "firepower",
@@ -429,7 +549,10 @@
 "ports": 4,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "fips7",
@@ -441,7 +564,10 @@
 "ports": 3,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "firepower6",
@@ -453,7 +579,10 @@
 "ports": 5,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "ise",
@@ -465,7 +594,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "isrv",
@@ -477,7 +609,10 @@
 "ports": 4,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "cips",
@@ -489,7 +624,10 @@
 "ports": 5,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vios",
@@ -501,7 +639,10 @@
 "ports": 4,
 "console": "Text",
 "startup": true,
-"tested": true
+"state": "tested",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "viosl2",
@@ -513,7 +654,10 @@
 "ports": 8,
 "console": "Text",
 "startup": true,
-"tested": true
+"state": "tested",
+"version": "15.2",
+"reported": [],
+"note": ""
 },
 {
 "id": "iol",
@@ -525,7 +669,10 @@
 "ports": 4,
 "console": "Text",
 "startup": true,
-"tested": true
+"state": "tested",
+"version": "L3 15.4(2)T, L2 15.2",
+"reported": [],
+"note": ""
 },
 {
 "id": "xrv",
@@ -537,7 +684,10 @@
 "ports": 4,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "xrv9k",
@@ -549,7 +699,10 @@
 "ports": 7,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "tested",
+"version": "24.3.1",
+"reported": [],
+"note": ""
 },
 {
 "id": "cms",
@@ -561,7 +714,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "nxosv9k",
@@ -573,7 +729,10 @@
 "ports": 8,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "tested",
+"version": "9300v 10.5.2.F",
+"reported": [],
+"note": ""
 },
 {
 "id": "nd",
@@ -585,7 +744,10 @@
 "ports": 2,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "titanium",
@@ -597,7 +759,10 @@
 "ports": 4,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "prime",
@@ -609,7 +774,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vnam",
@@ -621,7 +789,10 @@
 "ports": 2,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "acs",
@@ -633,7 +804,10 @@
 "ports": 1,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "zeus",
@@ -645,7 +819,10 @@
 "ports": 3,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "phoebe",
@@ -657,7 +834,10 @@
 "ports": 3,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "ampcloud",
@@ -669,7 +849,10 @@
 "ports": 2,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "fmc7",
@@ -681,7 +864,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "ftd7",
@@ -693,7 +879,10 @@
 "ports": 6,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "stealth",
@@ -705,7 +894,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "coeus",
@@ -717,7 +909,10 @@
 "ports": 3,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "ucspe",
@@ -729,7 +924,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "cup",
@@ -741,7 +939,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "cucm",
@@ -753,7 +954,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "uccx",
@@ -765,7 +969,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "cuc",
@@ -777,7 +984,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "cue",
@@ -789,7 +999,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vwaas",
@@ -801,7 +1014,10 @@
 "ports": 2,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vwlc",
@@ -813,7 +1029,10 @@
 "ports": 2,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vtbond",
@@ -825,7 +1044,10 @@
 "ports": 2,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vtedge",
@@ -837,7 +1059,10 @@
 "ports": 5,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vtmgmt",
@@ -849,7 +1074,10 @@
 "ports": 2,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vtsmart",
@@ -861,7 +1089,10 @@
 "ports": 2,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "ctxsdw",
@@ -873,7 +1104,10 @@
 "ports": 4,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "nsvpx",
@@ -885,7 +1119,10 @@
 "ports": 4,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "clavisterc",
@@ -897,7 +1134,10 @@
 "ports": 3,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "dellos10",
@@ -909,7 +1149,10 @@
 "ports": 16,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "extremexos",
@@ -921,7 +1164,10 @@
 "ports": 3,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "extremevoss",
@@ -933,7 +1179,10 @@
 "ports": 9,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "bigip",
@@ -945,7 +1194,10 @@
 "ports": 4,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "fpfw",
@@ -957,7 +1209,10 @@
 "ports": 4,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "fpsmc",
@@ -969,7 +1224,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "forescout",
@@ -981,7 +1239,10 @@
 "ports": 4,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "fortinet",
@@ -992,8 +1253,11 @@
 "cpu": 1,
 "ports": 4,
 "console": "Text",
-"startup": false,
-"tested": true
+"startup": true,
+"state": "tested",
+"version": "7.2.4",
+"reported": [],
+"note": ""
 },
 {
 "id": "hillstone",
@@ -1005,7 +1269,10 @@
 "ports": 4,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "arubaamp",
@@ -1017,7 +1284,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "arubacx",
@@ -1029,7 +1299,10 @@
 "ports": 7,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "clearpass",
@@ -1041,7 +1314,10 @@
 "ports": 2,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "arubanet",
@@ -1053,7 +1329,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "aruba",
@@ -1065,7 +1344,10 @@
 "ports": 7,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "hpvsr",
@@ -1077,7 +1359,10 @@
 "ports": 2,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "silveredge",
@@ -1089,7 +1374,10 @@
 "ports": 4,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "silverorch",
@@ -1101,7 +1389,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "huaweiar1k",
@@ -1113,7 +1404,10 @@
 "ports": 6,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "huaweine40",
@@ -1125,7 +1419,10 @@
 "ports": 12,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "huaweiusg6kv",
@@ -1137,7 +1434,10 @@
 "ports": 6,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "infoblox",
@@ -1149,7 +1449,10 @@
 "ports": 2,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "pulse",
@@ -1161,7 +1464,10 @@
 "ports": 3,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "apstra-aos",
@@ -1173,7 +1479,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "apstra-ztp",
@@ -1185,7 +1494,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "aos",
@@ -1197,7 +1509,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "jspacelogcollector",
@@ -1209,7 +1524,10 @@
 "ports": 2,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "jspace",
@@ -1221,7 +1539,10 @@
 "ports": 2,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "jspacepolicy",
@@ -1233,7 +1554,10 @@
 "ports": 2,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "128T",
@@ -1245,7 +1569,10 @@
 "ports": 8,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vjunossr",
@@ -1257,7 +1584,10 @@
 "ports": 8,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "junipervrr",
@@ -1269,7 +1599,10 @@
 "ports": 4,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vjunosrouter",
@@ -1281,19 +1614,25 @@
 "ports": 11,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "tested",
+"version": "24.2R1-S2.5",
+"reported": [],
+"note": ""
 },
 {
 "id": "vjunosswitch",
 "name": "Juniper vJunos-switch (EX9214 based, single VM)",
 "vendor": "Juniper",
 "type": "Switch",
-"ram": 16384,
+"ram": 5120,
 "cpu": 4,
 "ports": 11,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "tested",
+"version": "24.4R1.9",
+"reported": [],
+"note": ""
 },
 {
 "id": "vjunosswitch25",
@@ -1305,7 +1644,10 @@
 "ports": 25,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vjunosevo",
@@ -1317,7 +1659,10 @@
 "ports": 17,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vjunosevo23",
@@ -1329,31 +1674,25 @@
 "ports": 13,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
-"id": "vmxvcp",
-"name": "Juniper vMX control plane (VCP), paired with a VFP node",
+"id": "vmxpair",
+"name": "Juniper vMX",
 "vendor": "Juniper",
 "type": "Router",
-"ram": 2048,
-"cpu": 1,
-"ports": 2,
+"ram": 6144,
+"cpu": 4,
+"ports": null,
 "console": "Text",
 "startup": true,
-"tested": false
-},
-{
-"id": "vmxvfp",
-"name": "Juniper vMX forwarding plane (VFP), paired with a VCP node",
-"vendor": "Juniper",
-"type": "Router",
-"ram": 4096,
-"cpu": 3,
-"ports": 12,
-"console": "Text",
-"startup": false,
-"tested": false
+"state": "tested",
+"version": "18.2R1",
+"reported": [],
+"note": ""
 },
 {
 "id": "vmx",
@@ -1365,31 +1704,25 @@
 "ports": 6,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
-"id": "vqfxpfe",
-"name": "Juniper vQFX packet forwarding engine, paired with an RE node",
+"id": "vqfxpair",
+"name": "Juniper vQFX",
 "vendor": "Juniper",
 "type": "Switch",
-"ram": 2048,
-"cpu": 1,
-"ports": 2,
-"console": "Screen",
-"startup": false,
-"tested": false
-},
-{
-"id": "vqfxre",
-"name": "Juniper vQFX routing engine, paired with a PFE node",
-"vendor": "Juniper",
-"type": "Switch",
-"ram": 3072,
-"cpu": 2,
-"ports": 15,
+"ram": 5120,
+"cpu": 3,
+"ports": null,
 "console": "Text",
-"startup": true,
-"tested": false
+"startup": false,
+"state": "not yet",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vsrx30",
@@ -1401,7 +1734,10 @@
 "ports": 8,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vsrxng",
@@ -1413,7 +1749,10 @@
 "ports": 4,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "tested",
+"version": "24.4R1.9",
+"reported": [],
+"note": ""
 },
 {
 "id": "vsrx",
@@ -1425,7 +1764,10 @@
 "ports": 4,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "olive",
@@ -1437,7 +1779,10 @@
 "ports": 4,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "kemp",
@@ -1449,7 +1794,10 @@
 "ports": 5,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "kerio",
@@ -1461,7 +1809,10 @@
 "ports": 4,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "logzilla",
@@ -1473,7 +1824,10 @@
 "ports": 1,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "win",
@@ -1485,7 +1839,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "winserver",
@@ -1497,7 +1854,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "mikrotik",
@@ -1509,55 +1869,25 @@
 "ports": 4,
 "console": "Text",
 "startup": true,
-"tested": true
+"state": "tested",
+"version": "7.25.3",
+"reported": [],
+"note": ""
 },
 {
-"id": "timoscpm",
-"name": "Nokia SR OS control card (CPM) of a distributed vSIM",
+"id": "srlinux",
+"name": "Nokia SR Linux",
 "vendor": "Nokia",
-"type": "Router",
-"ram": 2048,
-"cpu": 1,
-"ports": 2,
-"console": "Text",
-"startup": true,
-"tested": false
-},
-{
-"id": "timoscpm-ng",
-"name": "Nokia SR OS control card (CPM), newer image",
-"vendor": "Nokia",
-"type": "Router",
-"ram": 4096,
-"cpu": 2,
-"ports": 2,
-"console": "Text",
-"startup": true,
-"tested": false
-},
-{
-"id": "timosiom",
-"name": "Nokia SR OS line card (IOM) of a distributed vSIM",
-"vendor": "Nokia",
-"type": "Router",
-"ram": 2048,
-"cpu": 1,
-"ports": 10,
+"type": "Router and switch",
+"ram": null,
+"cpu": null,
+"ports": null,
 "console": "Text",
 "startup": false,
-"tested": false
-},
-{
-"id": "timosiom-ng",
-"name": "Nokia SR OS line card (IOM), newer image",
-"vendor": "Nokia",
-"type": "Router",
-"ram": 4096,
-"cpu": 2,
-"ports": 10,
-"console": "Text",
-"startup": false,
-"tested": false
+"state": "not yet",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "timos",
@@ -1569,7 +1899,10 @@
 "ports": 6,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": "Needs a licence from Nokia"
 },
 {
 "id": "timos-ng",
@@ -1581,7 +1914,25 @@
 "ports": 10,
 "console": "Text",
 "startup": true,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": "Needs a licence from Nokia"
+},
+{
+"id": "timosdist",
+"name": "Nokia SR OS, control and line cards",
+"vendor": "Nokia",
+"type": "Router",
+"ram": 8192,
+"cpu": 4,
+"ports": null,
+"console": "Text",
+"startup": false,
+"state": "supported",
+"version": "",
+"reported": [],
+"note": "Needs a licence from Nokia"
 },
 {
 "id": "cumulus",
@@ -1593,7 +1944,10 @@
 "ports": 8,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "opnsense",
@@ -1605,7 +1959,10 @@
 "ports": 4,
 "console": "Screen",
 "startup": false,
-"tested": true
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "ostinato",
@@ -1617,7 +1974,10 @@
 "ports": 2,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "panorama",
@@ -1629,7 +1989,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "paloion",
@@ -1641,19 +2004,25 @@
 "ports": 6,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "paloalto",
 "name": "Palo Alto Networks VM-Series firewall",
 "vendor": "Palo Alto Networks",
 "type": "Firewall",
-"ram": 4096,
+"ram": 6656,
 "cpu": 2,
 "ports": 4,
 "console": "Screen",
 "startup": true,
-"tested": false
+"state": "tested",
+"version": "11.2.5",
+"reported": [],
+"note": ""
 },
 {
 "id": "pfsense",
@@ -1665,7 +2034,10 @@
 "ports": 2,
 "console": "Text",
 "startup": true,
-"tested": true
+"state": "tested",
+"version": "",
+"reported": [],
+"note": "Installed with a screen: set the console to VNC and the network card to e1000"
 },
 {
 "id": "scrutinizer",
@@ -1677,7 +2049,10 @@
 "ports": 1,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "alteon",
@@ -1689,7 +2064,10 @@
 "ports": 4,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "riverbed",
@@ -1701,7 +2079,10 @@
 "ports": 4,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "rsaam",
@@ -1713,7 +2094,10 @@
 "ports": 2,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "sterra",
@@ -1725,7 +2109,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "sonicsw",
@@ -1737,7 +2124,10 @@
 "ports": 10,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "sonicwall",
@@ -1749,7 +2139,10 @@
 "ports": 8,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "cyberoam",
@@ -1761,7 +2154,10 @@
 "ports": 3,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "sophosxg",
@@ -1773,7 +2169,10 @@
 "ports": 4,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "sophosutm",
@@ -1785,7 +2184,10 @@
 "ports": 6,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "utm",
@@ -1797,7 +2199,10 @@
 "ports": 4,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "trendmivtps",
@@ -1809,7 +2214,10 @@
 "ports": 3,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "versaana",
@@ -1821,7 +2229,10 @@
 "ports": 3,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "versadir",
@@ -1833,7 +2244,10 @@
 "ports": 2,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "versafvnf",
@@ -1845,7 +2259,10 @@
 "ports": 6,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "esxi",
@@ -1857,7 +2274,10 @@
 "ports": 4,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "nsx",
@@ -1869,7 +2289,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vcenter",
@@ -1881,7 +2304,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "veloedge",
@@ -1893,7 +2319,10 @@
 "ports": 6,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "velogw",
@@ -1905,7 +2334,10 @@
 "ports": 2,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "veloorch",
@@ -1917,7 +2349,10 @@
 "ports": 1,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "vyos",
@@ -1929,7 +2364,10 @@
 "ports": 4,
 "console": "Text",
 "startup": true,
-"tested": true
+"state": "tested",
+"version": "1.5 rolling",
+"reported": [],
+"note": ""
 },
 {
 "id": "watchguard",
@@ -1941,7 +2379,10 @@
 "ports": 2,
 "console": "Text",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "zscaler",
@@ -1953,7 +2394,10 @@
 "ports": 3,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "generic",
@@ -1965,7 +2409,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": true
+"state": "tested",
+"version": "CirrOS",
+"reported": [],
+"note": ""
 },
 {
 "id": "newimage",
@@ -1977,7 +2424,10 @@
 "ports": 6,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "docker",
@@ -1989,7 +2439,10 @@
 "ports": 1,
 "console": "Remote desktop",
 "startup": true,
-"tested": true
+"state": "tested",
+"version": "any Linux image",
+"reported": [],
+"note": ""
 },
 {
 "id": "android",
@@ -2001,7 +2454,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "freebsd",
@@ -2013,7 +2469,10 @@
 "ports": 2,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "freenas",
@@ -2025,7 +2484,10 @@
 "ports": 2,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 },
 {
 "id": "linux",
@@ -2037,7 +2499,10 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": true
+"state": "tested",
+"version": "Debian 12, Ubuntu Server, RHEL",
+"reported": [],
+"note": ""
 },
 {
 "id": "vpcs",
@@ -2049,7 +2514,10 @@
 "ports": 1,
 "console": "Text",
 "startup": true,
-"tested": true
+"state": "tested",
+"version": "built in",
+"reported": [],
+"note": ""
 },
 {
 "id": "zabbix",
@@ -2061,6 +2529,9 @@
 "ports": 1,
 "console": "Screen",
 "startup": false,
-"tested": false
+"state": "supported",
+"version": "",
+"reported": [],
+"note": ""
 }
 ]

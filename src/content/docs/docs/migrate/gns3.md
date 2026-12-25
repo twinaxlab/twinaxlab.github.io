@@ -43,3 +43,8 @@ Your configurations come with the devices, because they are saved on those disks
 - The running memory of a device: it starts from its disk
 
 The list names each one before you copy.
+
+## Appliances
+
+Your appliance files and the GNS3 appliance registry work as an [image source](/docs/images/sources/): add `https://github.com/GNS3/gns3-registry` under **Settings, Image sources**, or import one `.gns3a` file under **Images, More, Import a device type**.
+

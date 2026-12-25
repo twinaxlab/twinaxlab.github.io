@@ -10,7 +10,7 @@ You can bring one lab or a whole server. The old one is only read, so it stays a
 | EVE-NG or PNETLab server | Labs, images, device disks, accounts, your own templates | [From its disk](/docs/migrate/eve-ng-and-pnetlab/) |
 | `.unl` labs from either one | Topology, notes, pictures, startup configs | [Import the files](/docs/migrate/eve-ng-and-pnetlab/#only-some-labs) |
 | GNS3 2.2 or 3 | Projects with device disks, configs and images | [From the server or a file](/docs/migrate/gns3/) |
-| containerlab topology | Linux and cEOS nodes, links, startup configs | [Import the file](/docs/migrate/containerlab-and-netlab/) |
+| containerlab topology | Containers, cEOS and virtual machines, links, startup configs | [Import the file](/docs/migrate/containerlab-and-netlab/) |
 | netlab topology | Devices, links and address pools | [Import the file](/docs/migrate/containerlab-and-netlab/#netlab) |
 
 ## A good order

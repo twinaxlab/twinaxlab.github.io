@@ -21,21 +21,21 @@
   "sha256": "f2b18d3f167b04902c85988e19e27f6c5660f80e103026eee45422bb8e8b58dd"
  },
  {
-  "name": "twinax-master-0.4.0-1.noarch.rpm",
+  "name": "twinax-master-1.0-1.noarch.rpm",
   "part": "server",
   "kind": "rpm",
   "size": 4733091,
   "sha256": "5e2a9d41121d393fc839dee01574e2fe55ff212c71fd0ae7c55d4d4267fe32c3"
  },
  {
-  "name": "twinax-master-0.4.0.tar.gz",
+  "name": "twinax-master-1.0.tar.gz",
   "part": "server",
   "kind": "tar",
   "size": 6513248,
   "sha256": "ad46c34d0d3450a2d365aa1da16aecce77cd3d7e6067a4ffab58f16666ce73b3"
  },
  {
-  "name": "twinax-master_0.4.0_all.deb",
+  "name": "twinax-master_1.0_all.deb",
   "part": "server",
   "kind": "deb",
   "size": 4341552,

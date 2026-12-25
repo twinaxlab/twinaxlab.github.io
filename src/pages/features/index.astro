@@ -25,7 +25,7 @@ import { to } from "../../site.mjs";
 <style>
   .list { display: grid; grid-template-columns: 1fr 1fr; gap: 72px 40px; padding-bottom: 120px; }
   a { display: block; text-decoration: none; }
-  a :global(.shot) { aspect-ratio: 16 / 10; object-fit: contain; }
+  a :global(.shot) { aspect-ratio: 16 / 10; object-fit: cover; object-position: left top !important; }   /* over the phone crop Shot sets inline */
   h2 { margin-top: 24px; font-size: 1.875rem; transition: color .15s ease-out; } a:hover h2 { color: var(--accent); }
   p { margin-top: 8px; color: var(--text-2); }
   @media (max-width: 767px) { .list { grid-template-columns: 1fr; gap: 56px; } }

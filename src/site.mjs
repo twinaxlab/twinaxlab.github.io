@@ -3,7 +3,7 @@ export const site = {
   name: "twinax lab",
   address: "https://twinaxlab.github.io",
   base: "/",
-  version: "0.4.0",
+  version: "1.0",
   released: "",          // the release date, written on the day it goes out; until then search engines are told not to list the site
   source: "https://github.com/twinaxlab/twinax-lab",               // the platform's code
   siteSource: "https://github.com/twinaxlab/twinaxlab.github.io",  // this site, for "Suggest a change" in the docs

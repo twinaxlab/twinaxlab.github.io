@@ -18,6 +18,7 @@ const systems = [
   <header class="page-head wrap">
     <h1>Download</h1>
     <p>Version {site.version}{out && `, ${site.released}`}, for 64-bit Linux on Intel and AMD. Free, and no account to create.</p>
+    {!out && <p>Version {site.version} is not out yet. The files appear here on release day.</p>}
   </header>
 
   <section class="wrap step">
@@ -68,7 +69,7 @@ const systems = [
       <pre tabindex="0"><code>{`openssl pkeyutl -verify -pubin -inkey twinax-release.pem -rawin \\
   -in SHA256SUMS -sigfile SHA256SUMS.sig
 sha256sum -c --ignore-missing SHA256SUMS`}</code></pre>
-      <details><summary>SHA-256 of each package</summary><dl>{packages.map((p) => <><dt>{p.name}</dt><dd><code>{p.sha256}</code></dd></>)}</dl></details>
+      {out && <details><summary>SHA-256 of each package</summary><dl>{packages.map((p) => <><dt>{p.name}</dt><dd><code>{p.sha256}</code></dd></>)}</dl></details>}
     </div>
   </section>
 

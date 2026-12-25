@@ -11,10 +11,14 @@ import { site, to } from "../site.mjs";
   <p>Report a security problem in private, as the <a href={to("security/")}>security page</a> describes.</p>
 
   <h2>Contribute code</h2>
-  <p>The server is written in Python, the app in Svelte, and the parts that handle consoles and packets in Rust and C. Fork the repository, make one change per pull request, add a test for it and sign your commits with <code>git commit -s</code>. <a href={`${site.source}/blob/main/CONTRIBUTING.md`}>Contribution guide</a></p>
+  <p>The server is written in Python, the app in Svelte, and the parts that handle consoles and packets in Rust and C. Small tasks for a first contribution carry the label <a href={`${site.source}/labels/good%20first%20issue`}>good first issue</a>. Fork the repository, make one change per pull request, add a test for it and sign your commits with <code>git commit -s</code>. <a href={`${site.source}/blob/main/CONTRIBUTING.md`}>Contribution guide</a></p>
 
-  <h2 id="devices">Contribute a device definition</h2>
-  <p>A definition is one short file that says how an image starts: memory, processors, ports, console and startup config. <a href={to("docs/devices/your-own-type/")}>Make the type in the app</a>, export it, and send the file with the image version you tested. Never send the image.</p>
+  <h2 id="devices">Tell us which devices work</h2>
+  <p>Fill in a <a href={`${site.source}/issues/new?template=device_report.yml`}>device report</a>: the device, its exact version, and whether it boots and answers a ping. It goes on the <a href={to("devices/")}>Devices page</a> as reported by users.</p>
+  <p>Is your device missing? <a href={to("docs/devices/contribute/")}>Add it in 15 minutes</a>, without writing code. Never send the image or a licence.</p>
+
+  <h2 id="class">Use it in a class</h2>
+  <p>One server, and a browser and an account for each student. <a href={to("docs/admin/class/")}>Run a class</a> goes from sizing the server to the exam.</p>
 
   <h2 id="labs">Contribute a lab</h2>
   <p>Export the lab file and open a pull request on the <a href={site.siteSource}>repository of this site</a>. We publish a lab when:</p>

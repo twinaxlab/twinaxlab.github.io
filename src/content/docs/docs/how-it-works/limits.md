@@ -5,7 +5,7 @@ description: "The numbers to know when you plan a large lab."
 
 | What | Limit |
 |---|---|
-| Devices in one lab | 127 |
+| Devices in one lab | 255 |
 | Accounts with running labs | 256 |
 | Size of an imported lab file | 200 MB |
 | Checks in one lab | 200 |
@@ -20,7 +20,7 @@ There is no limit on the number of labs, images or machines.
 
 ## Two labs at once
 
-One account can run several labs at the same time as long as their running devices have different numbers. The number of a device is in its details. If two devices share one, the second does not start and the message names the first. Run the other lab from a second account.
+One account can run several labs at the same time. Every device has a console port of its own, so two labs may use the same device numbers.
 
 ## What does not travel
 

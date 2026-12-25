@@ -14,7 +14,7 @@ const move = features.find((f) => f.slug === "migration")!;
 const FROM = [
   ["EVE-NG and PNETLab", "A whole server: labs, images, device disks, accounts and your own templates. Single .unl labs too."],
   ["GNS3 2.2 and 3", "Projects from the server or a file, with the disks, configs and images of their devices."],
-  ["containerlab", "Linux and cEOS nodes, with their links and startup configs."],
+  ["containerlab", "Containers, cEOS and virtual machines, with their links and startup configs."],
   ["netlab", "Devices, links and address pools. twinax lab plans the addresses and OSPF."],
 ];
 const ENDS = [{ from: "BR-A e0/1", to: "WAN-1 e0/0" }, { from: "WAN-1 e0/2", to: "CORE-1 Eth1" }, { from: "WAN-2 e0/2", to: "CORE-1 Eth2" }];   // three cables of the lab in the pictures
@@ -91,7 +91,7 @@ const ENDS = [{ from: "BR-A e0/1", to: "WAN-1 e0/0" }, { from: "WAN-1 e0/2", to:
   <section class="section wrap devices">
     <div class="head">
       <h2>Devices</h2>
-      <p class="text">{devices.length} device definitions set memory, ports and console for the images you own. FRRouting routers, Debian hosts, switches and PCs are ready without one.</p>
+      <p class="text">{devices.filter((d) => d.state !== "not yet").length} device types set memory, ports and console for the images you own. FRRouting routers, Debian hosts, switches and PCs are ready without one.</p>
     </div>
     <p class="vendors">{vendors.map((v) => <><a href={to(`devices/?vendor=${encodeURIComponent(v)}`)}>{v}</a>{" "}</>)}</p>
     <a class="link" href={to("devices/")}>See every device</a>

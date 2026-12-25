@@ -16,8 +16,11 @@ Students need a browser and an account. The devices run on your server, so it do
 | Configure devices in a lab you drew | **User** |
 | Add devices and cables themselves | **Editor** |
 
-4. **Put a copy of the lab in each folder.** Choose **Clone** on the lab, then **Move to folder** on the copy.
-5. **Set limits**: a memory limit for each account, so that one student cannot take everything, and an end date after the course. Select all the students to set the end date once.
+4. **Choose who can use the original.** In **Lab, Lab details**, give everyone else **No access** or **Look**, so that nobody works in it by mistake. [Who can use a lab](/docs/labs/share/#choose-who-can-use-a-lab)
+5. **Put a copy of the lab in each folder.** Choose **Clone** on the lab, then **Move to folder** on the copy.
+6. **Set limits**: a memory limit for each account, so that one student cannot take everything, and an end date after the course. Select all the students to set the end date once.
+
+All the copies can run at the same time.
 
 ## During a lesson
 

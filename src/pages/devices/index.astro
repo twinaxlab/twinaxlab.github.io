@@ -1,17 +1,21 @@
 ---
 import Page from "../../layouts/Page.astro";
 import devices from "../../data/devices.json";
-import { to } from "../../site.mjs";
+import { site, to } from "../../site.mjs";
 const vendors = [...new Set(devices.map((d) => d.vendor))], types = [...new Set(devices.map((d) => d.type))].sort();
 const gb = (mb) => (mb == null ? "" : mb >= 1024 ? `${+(mb / 1024).toFixed(1)} GB` : `${mb} MB`);
 const ready = [["FRRouting router", "OSPF, BGP, IS-IS, VRRP and more in a container"], ["Linux host", "Debian 12 with cloud-init"], ["PC", "Simulated PC with ping, trace and DHCP"],
   ["Ethernet switch", "Access, trunk and dot1q tunnel ports"], ["Ethernet hub", "Every port sees every frame"], ["Frame Relay and ATM switches", "For serial WAN labs"],
   ["DNS server", "dnsmasq"], ["RADIUS server", "FreeRADIUS"], ["Syslog server", "rsyslog"]];
+const tested = devices.filter((d) => d.state === "tested"), reported = devices.filter((d) => d.reported.length);
+const supported = devices.filter((d) => d.state === "supported").length, notYet = devices.filter((d) => d.state === "not yet").map((d) => d.name);
+const word = { tested: "Tested", supported: "Supported", "not yet": "Not yet" };
+const report = `${site.source}/issues/new?template=device_report.yml`;
 ---
-<Page title="Devices: twinax lab" description="Every device definition in twinax lab, with memory, processors, ports, console and startup config support.">
+<Page title="Devices: twinax lab" description="Every device twinax lab runs: which images we tested, which are supported, and what each one needs.">
   <header class="page-head wrap">
     <h1>Devices</h1>
-    <p>{devices.length} device definitions for the images you own, and a set of devices that need no vendor image.</p>
+    <p>{tested.length} devices we have run ourselves, {supported} more that are supported, and a set that needs no vendor image.</p>
   </header>
 
   <section class="wrap">
@@ -21,7 +25,12 @@ const ready = [["FRRouting router", "OSPF, BGP, IS-IS, VRRP and more in a contai
 
   <section class="section wrap">
     <h2>With your image</h2>
-    <p class="text under">The columns show the starting values. You can change them on each device. Tested means we have started that image on twinax lab ourselves. <a class="link" href={to("docs/images/names/")}>How to name an image</a></p>
+    <dl class="states text">
+      <div><dt>Tested</dt><dd>We ran this image on twinax lab ourselves. Its version is in the table.</dd></div>
+      <div><dt>Supported</dt><dd>twinax lab knows how to start it. We have not run this one ourselves.</dd></div>
+      {reported.length > 0 && <div><dt>Reported working by users</dt><dd>Someone ran it and told us the version.</dd></div>}
+    </dl>
+    <p class="text under">Memory and CPU are what a new device gets. You can change them on each device. <a class="link" href={to("docs/images/names/")}>How to name an image</a></p>
     <form class="filter" data-filter hidden>
       <label><span>Name</span><input type="search" name="q" autocomplete="off" spellcheck="false" /></label>
       <label><span>Vendor</span><select name="vendor"><option value="">All vendors</option>{vendors.map((v) => <option>{v}</option>)}</select></label>
@@ -29,26 +38,32 @@ const ready = [["FRRouting router", "OSPF, BGP, IS-IS, VRRP and more in a contai
       <label class="check"><input type="checkbox" name="tested" value="1" />Tested only</label>
       <p role="status" data-count></p>
     </form>
-    <div class="scroll" tabindex="0" role="region" aria-label="Device definitions">
+    <div class="scroll" tabindex="0" role="region" aria-label="Devices">
       <table data-table>
-        <thead><tr><th scope="col">Device</th><th scope="col">Type</th><th scope="col">Memory</th><th scope="col">CPU</th><th scope="col">Ports</th><th scope="col">Console</th><th scope="col">Startup config</th><th scope="col">Tested</th></tr></thead>
+        <thead><tr><th scope="col">Device</th><th scope="col">Type</th><th scope="col">Memory</th><th scope="col">CPU</th><th scope="col">Ports</th><th scope="col">Console</th><th scope="col">Startup config</th><th scope="col">State</th></tr></thead>
         <tbody>
           {devices.map((d) => (
-            <tr data-vendor={d.vendor} data-type={d.type} data-tested={d.tested ? "1" : undefined}>
-              <th scope="row">{d.name}<code>{d.id}</code><span class="phone">{[d.type, gb(d.ram), d.tested && "Tested"].filter(Boolean).join(", ")}</span></th><td>{d.type}</td><td>{gb(d.ram)}</td><td>{d.cpu}</td><td>{d.ports}</td><td>{d.console}</td><td>{d.startup && "Yes"}</td><td>{d.tested && "Yes"}</td>
+            <tr data-vendor={d.vendor} data-type={d.type} data-tested={d.state === "tested" ? "1" : undefined}>
+              <th scope="row">{d.name}<code>{d.id}</code><span class="phone">{[d.type, gb(d.ram), word[d.state], d.version, d.reported.length && `Users: ${d.reported.join(", ")}`, d.note].filter(Boolean).join(", ")}</span></th><td>{d.type}</td><td>{gb(d.ram)}</td><td>{d.cpu}</td><td>{d.ports}</td><td>{d.console}</td><td>{d.startup && "Yes"}</td><td>{word[d.state]}{d.version && <span class="sub">{d.version}</span>}{d.reported.length > 0 && <span class="sub">Users: {d.reported.join(", ")}</span>}{d.note && <span class="sub">{d.note}</span>}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p class="none" data-none hidden>No definition matches. Any other image that runs on QEMU can use the generic definition.</p>
-    <p class="text foot">Is one missing? <a class="link" href={to("docs/devices/your-own-type/")}>Make your own device type</a> from an existing one and share it with the project.</p>
+    <p class="none" data-none hidden>No device matches. Any other image that runs on QEMU can use the generic QEMU type.</p>
+    <p class="text foot">{notYet.join(" and ")} do not run on twinax lab yet.</p>
+
+    <h2 id="report" class="tell">Tell us what works for you</h2>
+    <p class="text under">Ran an image we have not tested? <a class="link" href={report}>Fill in a short report</a> with the device, its exact version, and whether it boots and answers a ping. We add it to this page as reported by users. Send only the result, never an image or a licence.</p>
+    <p class="text under">Is your device missing? <a class="link" href={to("docs/devices/contribute/")}>Add it in 15 minutes</a>, without writing code.</p>
   </section>
 </Page>
 
 <style>
   .ready { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin: 28px 0 0; }
   .ready div { padding: 18px 0; border-bottom: 1px solid var(--line); } dt { font-weight: 600; } dd { margin: 4px 0 0; color: var(--text-2); font-size: 1.125rem; }
+  .states { margin: 20px 0 0; } .states div { margin-top: 12px; } .states dd { margin: 2px 0 0; font-size: 1.125rem; }
+  .sub { display: block; margin-top: 2px; font-size: .9375rem; color: var(--text-2); } .tell { margin-top: 64px; }
   .under { margin-top: 16px; } .foot { margin-top: 32px; }
   .filter { display: grid; grid-template-columns: 2fr 1.2fr 1.2fr auto; gap: 16px 20px; align-items: end; margin: 36px 0 20px; }
   .filter[hidden] { display: none; }
@@ -78,7 +93,7 @@ const ready = [["FRRouting router", "OSPF, BGP, IS-IS, VRRP and more in a contai
       const on = words.every((w) => text[i].includes(w)) && (!f.get("vendor") || r.dataset.vendor === f.get("vendor")) && (!f.get("type") || r.dataset.type === f.get("type")) && (!f.get("tested") || r.dataset.tested);
       r.hidden = !on; n += +!!on;
     });
-    count.textContent = `${n} of ${rows.length} definitions`;
+    count.textContent = `${n} of ${rows.length} devices`;
     none.hidden = !!n; table.hidden = !n;
     const p = new URLSearchParams([...f].filter(([, v]) => v) as [string, string][]);
     history.replaceState(null, "", location.pathname + (p.size ? "?" + p : ""));

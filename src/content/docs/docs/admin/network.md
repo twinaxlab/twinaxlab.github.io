@@ -8,6 +8,7 @@ description: "The ports twinax lab uses, the proxy, and the time and name settin
 | Port | For | Open it to |
 |---|---|---|
 | TCP 80, 443 | The app | The people who use it |
+| TCP 2222 | [Consoles over SSH](/docs/consoles/own-programs/#over-ssh) | The same people, if they use it |
 | TCP 32768 and up | Consoles in your own programs | The same people, if they use them |
 | TCP 8491 | Machines of the cluster | The machines |
 | UDP 4789, 4790 | Cables between machines | The machines |
@@ -15,7 +16,7 @@ description: "The ports twinax lab uses, the proxy, and the time and name settin
 
 Working in the browser needs only 80 or 443.
 
-The packages open the app's and the cluster's ports in ufw or firewalld when one of them is running.
+The packages open the app's and the cluster's ports in ufw or firewalld when one of them is running. TCP 2222 and the console ports you open yourself.
 
 ## Proxy
 

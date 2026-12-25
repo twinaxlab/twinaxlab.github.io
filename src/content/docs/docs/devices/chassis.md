@@ -19,7 +19,7 @@ Each part has its own image, under its own type name. Both parts of a vMX have t
 | vMX | `vmxvcp-<version>` with the VCP's disks, `vmxvfp-<version>` with the VFP's disk |
 | SR OS | `timoscpm-ng-<version>`, or `timoscpm-<version>` for older releases. The line cards use it too |
 
-SR OS also needs your licence, in the device's **Properties**.
+SR OS also needs a licence from Nokia, in the device's **Properties**. Nokia ties it to the UUID of the machine: enter the one your licence names under **Machine UUID**.
 
 ## Use it
 

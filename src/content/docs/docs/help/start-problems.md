@@ -9,10 +9,11 @@ A device that did not start has the reason under its name. Point at it to read t
 |---|---|
 | Image missing | [Upload the image](/docs/images/upload/), or choose one you have in the device's properties |
 | Not enough memory | Stop devices, lower the memory of some, or [add a machine](/docs/cluster/add-a-machine/) |
+| Disk full | Delete images or labs you no longer need on that machine, then start the device again |
 | Over your memory limit, over your processor limit | Your account has a limit. Stop another device or ask an administrator to raise it |
 | No virtualisation here | Turn on virtualisation in the BIOS, or [nested virtualisation](/docs/start/virtual-machine/) in your hypervisor |
 | Licence refused | For IOL, [enter the key](/docs/images/iol/#enter-the-key) of that machine |
-| Console in use | A device of another lab holds the console. The sentence names it: stop it first. [Two labs at once](/docs/how-it-works/limits/#two-labs-at-once) |
+| Console in use | Another program on that machine holds the console's port. Stop that program, then start the device again |
 | Machine not answering | [When a machine fails](/docs/cluster/when-a-machine-fails/) |
 | Stopped on its own | Read its console, as below |
 
