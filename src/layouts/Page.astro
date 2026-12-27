@@ -21,7 +21,7 @@ const { title, description } = Astro.props;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={address} />
-    <meta property="og:image" content={new URL(to("share.png"), site.address).href} />
+    <meta property="og:image" content={new URL(to("share.png?v=2"), site.address).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={address} />
     <link rel="alternate" type="application/rss+xml" title="twinax lab releases" href={to("releases/feed.xml")} />
