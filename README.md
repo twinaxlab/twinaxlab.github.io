@@ -1,6 +1,6 @@
 # twinaxlab.github.io
 
-The website and documentation of twinax lab, network emulation software for network and security engineers.
+The website and documentation of twinax lab, a network emulation platform for network and security engineers.
 
 Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). Every push to `main` builds and publishes the site.
 
