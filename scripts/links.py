@@ -7,7 +7,7 @@ ids = {p: re.findall(r'\sid="([^"]+)"', re.sub(r"(?s)<(script|svg|template)\b.*?
 bad = {f"{p}: id {i} twice" for p, l in ids.items() for i in l if l.count(i) > 1}
 n = 0
 for p, t in pages.items():
-    for u in re.findall(r'(?:href|src|poster|data-copy)="([^"]+)"', t):
+    for u in re.findall(r'(?:href|src|poster|data-copy|data-webm|data-mp4)="([^"]+)"', t):
         u = html.unescape(u)
         if re.match(r"[a-z]+:|//", u): continue
         n += 1
