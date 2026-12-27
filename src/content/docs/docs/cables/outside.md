@@ -7,6 +7,8 @@ Add a **Cloud** from the tool row and choose where it leads. Then cable a device
 
 ## Internet, through the NAT cloud
 
+An administrator turns it on once: **Tools, NAT cloud, On**. Until then its devices get no address.
+
 Choose the **NAT cloud**. Devices get an address by DHCP in `172.29.129.0/24` and reach the internet through the server. Nothing outside can start a connection to them.
 
 On a Cisco router:
@@ -17,7 +19,7 @@ interface GigabitEthernet0/0
  no shutdown
 ```
 
-**Tools, NAT cloud** shows which device has which address. Turn on **Keep lab devices off my network** to allow the internet and block your own private networks.
+**Tools, NAT cloud** shows which device has which address. **Keep lab devices off my network** is on from the start: devices reach the internet and not your own private networks. Turn it off to let them reach both.
 
 ## Your own network
 
@@ -28,6 +30,10 @@ A DHCP server, a spanning-tree root or a routing protocol in the lab reaches you
 :::
 
 A cloud on a Wi-Fi card works too. The server translates addresses there, because an access point accepts only the card's own.
+
+## A private network
+
+Choose a **Private network** to join devices of different labs to each other. It leads neither to the internet nor to your own network, and it gives no addresses: set them on the devices, or run a DHCP server on one of them.
 
 ## On a cluster
 

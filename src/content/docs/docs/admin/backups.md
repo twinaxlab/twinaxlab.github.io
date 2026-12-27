@@ -18,11 +18,11 @@ Files are in `/var/lib/twinax/backups`.
 
 ## Copies on another machine
 
-A backup on the same disk does not survive that disk.
+A backup on the same disk does not survive that disk. The other machine needs an SSH server and `rsync`.
 
 1. Under **Copies on another machine (SSH)** enter an address such as `backup@192.168.1.5:/backups/twinax`.
 2. Add the key shown there to `~/.ssh/authorized_keys` of that account.
-3. **Test connection**, then choose a time for every day.
+3. **Test connection**, choose a time for every day, and **Save**.
 
 Each copy is complete, and only what changed takes new space.
 
@@ -32,4 +32,4 @@ Stop all devices, then choose **Restore** beside a backup. Labs and accounts go 
 
 On a new server, install twinax lab, copy the backup file into `/var/lib/twinax/backups`, and restore it from the same page.
 
-To restore from the other machine, open **Restore an off-server copy by hand**. It gives the commands with your addresses filled in.
+To restore from the other machine, open **Restore an off-server copy by hand**. It gives the commands with the saved address filled in; put the date of the copy in place of `<snapshot>`.

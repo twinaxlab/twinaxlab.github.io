@@ -7,7 +7,7 @@ IOL runs Cisco IOS as a program, so a router needs little memory and starts in s
 
 ## Add the image
 
-Upload the `.bin` file on the **Images** page as **Cisco IOL**. Keep `L2` or `L3` in the name: it decides whether the device is drawn as a switch or a router.
+Upload the `.bin` file on the **Images** page as **IOL**. Keep `L2` or `L3` in the name: it decides whether the device is drawn as a switch or a router.
 
 ## Enter the key
 
@@ -21,8 +21,8 @@ Every machine that should run IOL needs its own key. A machine without one is le
 
 ## Ports
 
-Ports come in groups of four. A router with one Ethernet group and one serial group has `e0/0` to `e0/3` and `s1/0` to `s1/3`. Set the number of groups in the device's properties.
+Ports come in groups of four. A router with one Ethernet group and one serial group has `e0/0` to `e0/3` and `s1/0` to `s1/3`. Set the number of groups in the device's details.
 
 ## If it does not start
 
-Open the console of the device; the reason is printed there. `IOL has no licence key` means the key is missing for that machine or was made for another host name.
+Pick the device: the side panel says why, with the whole reason under **Details**. **Its licence was not accepted** means the key is missing for that machine or was made for another host name.

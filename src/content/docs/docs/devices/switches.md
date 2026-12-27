@@ -14,7 +14,7 @@ description: "Ethernet, Frame Relay and ATM switches and a hub, with no image an
 
 ## Ethernet switch ports
 
-Pick the switch and open **Ports** at the side. For each port choose:
+Pick the switch and open **Details** at the side. Under **Switch ports**, set how many ports it has. For each port choose:
 
 - **Access**, with its VLAN.
 - **Trunk**, with the VLANs it carries and its native VLAN.
@@ -24,4 +24,4 @@ Changes apply at once. The switch learns addresses and forwards; it does not run
 
 ## Open vSwitch
 
-Add it from the arrow beside **Switch**. At the side, enter the controller, such as `tcp:192.0.2.10:6653`, choose the OpenFlow version, and choose what happens when no controller answers: **standalone** keeps switching, **secure** drops the traffic.
+Add it from the arrow beside **Switch**. At the side, enter the controller, such as `tcp:192.0.2.10:6653`, choose the OpenFlow version, and choose what happens when no controller answers: **Switch by itself**, or **Drop frames**.

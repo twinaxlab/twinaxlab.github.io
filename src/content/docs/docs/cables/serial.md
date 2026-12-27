@@ -3,7 +3,9 @@ title: "Serial cables"
 description: "Connect serial ports of IOL and Dynamips routers for HDLC, PPP and Frame Relay."
 ---
 
-IOL routers have serial ports when they have a serial group, and Dynamips routers when a slot holds a serial module. Set this in the device's properties, then draw the cable between two serial ports. The app offers only ports that fit together.
+IOL routers have serial ports when they have a serial group, and Dynamips routers when a slot holds a serial module. Set this in the device's details, then draw the cable between two serial ports. The app offers only ports that fit together.
+
+Routers join their serial cables when they start. A serial cable drawn or deleted while they run counts from their next start: stop both routers, then start them. The cable list says **From the next start** until then.
 
 The first end is not special: neither side has to provide the clock, and `clock rate` is accepted without effect.
 

@@ -7,7 +7,7 @@ The server runs in a virtual machine as long as that machine can start virtual m
 
 ## Create the machine
 
-- Debian, Ubuntu Server or Fedora Server, 64-bit.
+- Any Debian-based, Ubuntu-based or Red Hat-based server system, 64-bit.
 - Half of your computer's processors and memory. 8 GB is a comfortable start.
 - A disk of 60 GB or more, on an SSD.
 - A bridged network card, so other computers can reach the server. NAT is enough if only your own computer does.

@@ -7,7 +7,7 @@ Choose **Cable**, click a device, click the other one, and pick a port on each. 
 
 ## While the lab runs
 
-Cables can be added, moved and deleted while the devices run. The ports come up on both sides, as when you plug in a real cable.
+Ethernet cables can be added, moved and deleted while the devices run. [Serial cables](/docs/cables/serial/) count from the next start. The ports come up on both sides, as when you plug in a real cable.
 
 Right-click a cable for the rest:
 
@@ -27,5 +27,5 @@ Right-click a cable for the rest:
 A moving streak marks a cable with traffic. Pulled cables, cables with a quality setting and cables being captured have their own marks. Choose which of these you see under **Settings, Appearance, Shown on the drawing**.
 
 :::note
-A few devices do not notice a pulled cable, because their virtual network card does not report it. The PC simulator is one.
+IOL, Dynamips routers and the PC simulator cannot notice a pulled cable, and **Pull cable** says so. Use **Stop traffic**, or shut the interface down.
 :::

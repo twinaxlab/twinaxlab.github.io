@@ -3,13 +3,15 @@ title: "Device settings"
 description: "Memory, processors, ports, console, image and the machine a device runs on."
 ---
 
-Pick a device and open **Properties** at the side. The fields come from its type: name, image, memory, processors, number of ports, console and symbol. **Advanced** has the rest, such as the network card model and the QEMU options.
+Pick a device and open **Details** at the side. The fields come from its type: name, image, memory, processors, number of ports, console and symbol. **Advanced** has the rest, such as the network card model and the QEMU options.
+
+A Mac needs one more thing in its QEMU options: the check text of your own Mac's hardware, added to `-device isa-applesmc` as `,osk="..."`. twinax lab does not ship it, and Apple's licence allows macOS on Apple computers only. A Mac device of a lab made before version 1.0 needs it added too: without it, macOS stops while it starts.
 
 A running device has to be stopped for most changes. The panel says so and offers **Stop**.
 
 ## Things to know
 
-- **Image**: a device writes its changes on top of its image. After choosing another image, [wipe](#wipe) the device so it starts from the new one.
+- **Image**: a device writes its changes on top of its image. After choosing another image, [wipe](#wipe) the device: it does not start over a disk made from the old one.
 - **Ports**: add them while the device is stopped. Names follow the type, for example `Gi0/0` on vIOS and `eth0` on FRRouting.
 - **MAC address**: right-click, **Custom MAC** sets the address of the first port. The others count up from it.
 - **Runs on**: **Automatic** lets the server choose. Pick a machine to keep the device there. [Placement](/docs/cluster/placement/)

@@ -34,7 +34,7 @@ You can also import an appliance file directly: **Images, More, Import a device 
 
 ## Containers from any registry
 
-In the container search, type a full name with its registry, such as `ghcr.io/owner/image:tag` or `quay.io/owner/image`, and choose **Install**. For a private registry, add its sign-in under **Images, More, Private registries** first.
+On the **Images** page choose **Containers**. In the search, type a full name with its registry, such as `ghcr.io/owner/image:tag` or `quay.io/owner/image`, and choose **Install**. For a private registry, add its sign-in under **Images, More, Private registries** first.
 
 ## The twinax list format
 

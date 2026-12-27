@@ -8,10 +8,21 @@ twinax lab reads the old server's disk and copies what it finds into place. You 
 ## What comes
 
 - **Labs**, in the same folders, with their notes, pictures and startup configs
-- **Images**: QEMU, IOL with its licence file, Dynamips and containers
+- **Images**: QEMU, IOL with its licence file and Dynamips
 - **The disks of your devices**, so a router starts with the configuration you saved on it
 - **Accounts**, with their passwords and roles
 - **Your own templates**, as device types
+
+## Before you start: container images
+
+Container images do not come with the disk. Those from Docker Hub are downloaded again when you need them. Save the ones you built yourself on the old server while it still runs:
+
+```sh
+sudo docker images                                  # the names
+sudo docker save my-image:1.0 -o my-image.tar
+```
+
+Copy the `.tar` files away and [upload them](/docs/images/upload/) to the new server.
 
 ## 1. Attach the old disk
 
@@ -30,7 +41,7 @@ If `lsblk` shows `LVM2_member`, run `sudo vgchange -ay` and mount the volume it 
 Copy its `.qcow2` or `.vmdk` file to the new server and mount the file:
 
 ```sh
-sudo apt install libguestfs-tools         # Fedora: sudo dnf install libguestfs
+sudo apt install libguestfs-tools         # Red Hat-based: sudo dnf install libguestfs
 sudo mkdir -p /mnt/old-disk
 sudo guestmount --ro -a old-server.vmdk -i /mnt/old-disk
 ```

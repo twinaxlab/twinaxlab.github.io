@@ -2,9 +2,9 @@
 export const faq = [
   ["Before you install", [
     ["Is it free?", "Yes. twinax lab is open source under Apache-2.0, and there is one edition with every feature.", "licence/"],
-    ["Which system do I need?", "A 64-bit Linux server or PC with an Intel or AMD processor. Packages are made for Debian, Ubuntu and Fedora, and there is a tar archive for other distributions.", "docs/start/requirements/"],
+    ["Which system do I need?", "For yourself, a Windows or Linux PC: use the desktop app or a browser. The labs run on a twinax lab server, which needs 64-bit Linux on an Intel or AMD processor. That can be the same Linux PC, another computer, or a virtual machine on your Windows PC. The packages install on Debian-based, Ubuntu-based and Red Hat-based distributions.", "docs/start/requirements/"],
     ["Can I run it in a virtual machine?", "Yes, in VMware, VirtualBox, KVM or Hyper-V. Turn on nested virtualisation for the machine, or virtual devices will not start.", "docs/start/virtual-machine/"],
-    ["Does it run on Windows or a Mac?", "Install it in a Linux virtual machine and use it from the browser of your Windows PC or Intel Mac. ARM processors, Apple silicon included, are not supported.", "docs/start/virtual-machine/"],
+    ["Does it run on Windows or a Mac?", "The app does: on Windows it has its own window, on an Intel Mac it opens in the browser. The server runs on Linux, on another computer or in a virtual machine on yours. ARM processors, Apple silicon included, are not supported.", "docs/start/virtual-machine/"],
     ["Which browsers work?", "Any browser based on Chromium, such as Chrome, Edge, Brave, Opera or Vivaldi. Firefox is on the roadmap.", "roadmap/"],
     ["Does it need the internet?", "No. Installing pulls packages from your distribution, and some ready-made devices are fetched the first time you use them. After that a lab runs offline.", "docs/start/install/"],
   ]],

@@ -9,7 +9,7 @@ Containers, IOL and Dynamips devices can go to a machine without KVM. Virtual ma
 
 ## Choose yourself
 
-In a device's **Properties**, **Runs on** takes a machine or **Automatic**. Pin a device when it needs a network card of one machine, or when you compare processors.
+In a device's **Details**, **Runs on** takes a machine or **Automatic**. Pin a device when it needs a network card of one machine, or when you compare processors.
 
 ## See where they are
 
@@ -17,8 +17,8 @@ The **Devices** view of a lab has a column for the machine. **Machines** shows p
 
 ## The reserve
 
-Every machine keeps some memory and one processor core for itself, so its own system stays responsive when labs are full. When a device finds no machine with room, it stays off, the others start, and the status line gives the reason.
+Every machine keeps some memory and one processor core for itself, so its own system stays responsive when labs are full. When a device finds no machine with room, it stays off, the others start, and the reason stands under its name.
 
 ## Take a machine out
 
-**Stop placing devices here** keeps the machine in the cluster and gives it no new devices. Move or stop the ones it has, and it is free for maintenance. **Place devices here again** ends this. **Remove machine** takes it out of the list; you can add it back by its address.
+**Stop placing devices here** keeps the machine in the cluster and gives it no new devices. Move or stop the ones it has, and it is free for maintenance. **Place devices here again** ends this. **Remove machine** takes it out of the list and deletes the device disks and images on it; the server keeps the copies it has. To add it back, run `sudo twinax-agent pair` on it, then type its address again.

@@ -24,4 +24,4 @@ Everything is on your own machines. twinax lab has no online service and sends n
 
 ## When the disk fills up
 
-Look at captures and save points first, then at images no lab uses. **Tools, Server status** shows the free space of each machine.
+Look at captures and save points first, then at images no lab uses. **Tools, Server status** shows how full the disk of each machine is.

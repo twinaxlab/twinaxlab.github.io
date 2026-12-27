@@ -3,7 +3,7 @@ title: "Images the server fetches"
 description: "FRRouting, Debian and the service containers, and where they come from."
 ---
 
-The tiles marked **Get** in the device list are fetched by your server the first time you ask.
+Your server fetches these images itself. The first time, the type's tile in the device list says **Needs its image**: click it, then **Pull it**.
 
 | Type | Source |
 |---|---|

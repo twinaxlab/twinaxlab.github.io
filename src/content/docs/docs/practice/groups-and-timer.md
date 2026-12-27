@@ -15,4 +15,6 @@ Start or stop a group every day at a set time, or once after a number of minutes
 
 ## Timer
 
-Set a number of minutes and choose **Start timer**. The remaining time is on screen for everyone in the lab. At zero every device stops.
+Set a number of minutes and choose **Start timer**. Each lab has its own timer. Everyone in the lab sees the remaining time here and at the top of the **Workbook**. At zero every device of the lab stops.
+
+Only the person who set the timer, or an administrator, can change or cancel it.

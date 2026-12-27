@@ -4,44 +4,77 @@ import Needs from "../components/Needs.astro";
 import packages from "../data/packages.json";
 import { site, to } from "../site.mjs";
 const out = !!site.released;
+if (out && !packages.some((p) => p.part === "server" && p.name.includes(`_${site.version}_`))) throw new Error("packages.json is of another version: run site/scripts/packages.py on the release's folder");
 const file = (n: string) => `${site.source}/releases/download/v${site.version}/${n}`;
 const size = (b: number) => `${(b / 1048576).toFixed(1)} MB`;
+const one = (part: string) => packages.find((p) => p.part === part)!;
+// what the reader has, what the file gives, how it is started
+const apps = [
+  { part: "windows", have: "A Windows PC", gives: "The app. Your labs run on a server or in a virtual machine." },
+  { part: "all", have: "One Linux PC for everything", gives: "The app, the server and the machine software. Labs run on this PC." },
+  { part: "app", have: "A Linux PC, and a server elsewhere", gives: "The app only." },
+  { part: "member", have: "A Linux PC that lends its power to a server", gives: "The app and the machine software." },
+];
+const servers = packages.filter((p) => ["server", "machine"].includes(p.part));
 const master = packages.filter((p) => p.part === "server"), agent = packages.filter((p) => p.part === "machine");
 const names = (kind: string) => [agent, master].map((l) => l.find((p) => p.kind === kind)!.name);
-const fetch = `R=${file("").replace(/\/$/, "")}\n${names("deb").map((n) => `curl -LO $R/${n}`).join("\n")}`;
+const fetch = (files: string[]) => `R=${file("").replace(/\/$/, "")}\n${files.map((n) => `curl -LO $R/${n}`).join("\n")}`;
 const systems = [
-  ["Debian and Ubuntu", `sudo apt install ./${agent.find((p) => p.kind === "deb")!.name} \\\n  ./${master.find((p) => p.kind === "deb")!.name}`],
-  ["Fedora", `sudo rpm --import twinax-rpm-key.asc\nsudo dnf install ./${agent.find((p) => p.kind === "rpm")!.name} \\\n  ./${master.find((p) => p.kind === "rpm")!.name}`],
+  ["Debian-based and Ubuntu-based", `sudo apt install ./${agent.find((p) => p.kind === "deb")!.name} \\\n  ./${master.find((p) => p.kind === "deb")!.name}`],
+  ["Red Hat-based", `sudo rpm --import twinax-rpm-key.asc\nsudo dnf install ./${agent.find((p) => p.kind === "rpm")!.name} \\\n  ./${master.find((p) => p.kind === "rpm")!.name}`],
 ];
 ---
-<Page title="Download: twinax lab" description="Download twinax lab for Debian, Ubuntu and Fedora, install it with one command and sign in from your browser.">
+<Page title="Download: twinax lab" description="Download twinax lab for Windows and Linux: the desktop app, or the server packages for Debian-based, Ubuntu-based and Red Hat-based Linux.">
   <header class="page-head wrap">
     <h1>Download</h1>
-    <p>Version {site.version}{out && `, ${site.released}`}, for 64-bit Linux on Intel and AMD. Free, and no account to create.</p>
+    <p>Version {site.version}{out && `, ${site.released}`}, for 64-bit Windows and Linux on Intel and AMD. Free, and no account to create.</p>
     {!out && <p>Version {site.version} is not out yet. The files appear here on release day.</p>}
   </header>
 
   <section class="wrap step">
-    <h2>1. Get the packages</h2>
+    <h2>For your computer</h2>
+    <div>
+      <p class="text">Labs run on Linux. The app connects to a server on this computer, in a virtual machine or anywhere on your network, and offers its updates when there are any. <a class="link" href={to("docs/start/desktop-app/")}>About the app</a></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Desktop app">
+        <table>
+          <thead><tr><th scope="col">You have</th><th scope="col">You get</th><th scope="col">File</th></tr></thead>
+          <tbody>{apps.map((a) => { const p = one(a.part); return (
+            <tr><td>{a.have}</td><td>{a.gives}</td>
+              <th scope="row">{out ? <a class="link" href={file(p.name)}>{p.name}</a> : p.name} <span class="size">{size(p.size)}</span></th></tr>
+          ); })}</tbody>
+        </table>
+      </div>
+      <h3>Windows</h3>
+      <p class="text">Open the file. It installs for your account and needs no administrator. Windows may say that the publisher is unknown: choose <b>More info</b>, then <b>Run anyway</b>. No server yet? <a class="link" href={to("docs/start/virtual-machine/")}>Install one in a virtual machine</a></p>
+      <h3>Linux</h3>
+      <p class="text">The same file works on Debian-based, Ubuntu-based and Red Hat-based systems, and on openSUSE. In the folder of the download, with the name of your file:</p>
+      <pre tabindex="0"><code>{`sh ${one("all").name}`}</code></pre>
+    </div>
+  </section>
+
+  <section class="wrap step">
+    <h2>For a server</h2>
     <div>
       <p class="text">A server needs both packages: <code>twinax-master</code> is the server and its web app, <code>twinax-agent</code> runs the devices. A second machine needs only <code>twinax-agent</code>. Each has its own version number.</p>
       <div class="scroll" tabindex="0" role="region" aria-label="Packages">
         <table>
           <thead><tr><th scope="col">System</th><th scope="col">Package</th><th scope="col">Size</th></tr></thead>
-          <tbody>{[...packages].sort((a, b) => a.kind.localeCompare(b.kind)).map((p) => (
-            <tr><td>{{ deb: "Debian, Ubuntu", rpm: "Fedora", tar: "Other distributions" }[p.kind]}</td>
+          <tbody>{[...servers].sort((a, b) => a.kind.localeCompare(b.kind)).map((p) => (
+            <tr><td>{{ deb: "Debian-based, Ubuntu-based", rpm: "Red Hat-based", tar: "Other distributions" }[p.kind]}</td>
               <th scope="row">{out ? <a class="link" href={file(p.name)}>{p.name}</a> : p.name}</th><td>{size(p.size)}</td></tr>
           ))}</tbody>
         </table>
       </div>
       {out && <p class="text after">Also in this release: <a class="link" href={file("SHA256SUMS")}>SHA256SUMS</a>, <a class="link" href={file("SHA256SUMS.sig")}>its signature</a>, <a class="link" href={file("twinax-release.pem")}>the release key</a> and <a class="link" href={file("twinax-rpm-key.asc")}>the rpm key</a>.</p>}
-      <p class="text after">On a server without a browser, fetch them from the terminal. For Debian and Ubuntu:</p>
-      <pre tabindex="0"><code>{fetch}</code></pre>
+      <p class="text after">On a server without a browser, fetch them from the terminal. For Debian-based and Ubuntu-based systems:</p>
+      <pre tabindex="0"><code>{fetch(names("deb"))}</code></pre>
+      <p class="text after">For Red Hat-based systems, with the key that signs them:</p>
+      <pre tabindex="0"><code>{fetch([...names("rpm"), "twinax-rpm-key.asc"])}</code></pre>
     </div>
   </section>
 
   <section class="wrap step">
-    <h2>2. Install</h2>
+    <h2>Install the server</h2>
     <div>
       {systems.map(([name, cmd]) => <><h3>{name}</h3><pre tabindex="0"><code>{cmd}</code></pre></>)}
       <p class="text after">The installer pulls in QEMU and the other programs it needs and opens ports 80 and 443 if a firewall is running. <a class="link" href={to("docs/start/install/")}>Full installation guide</a></p>
@@ -49,9 +82,9 @@ const systems = [
   </section>
 
   <section class="wrap step">
-    <h2>3. Sign in</h2>
+    <h2>Sign in</h2>
     <div>
-      <p class="text">Open <code>http://</code> and the server's address in any Chromium-based browser, such as Chrome or Edge. The first account is <code>admin</code> with the password <code>twinax</code>; you choose a new password right away. Then <a class="link" href={to("docs/start/first-lab/")}>build your first lab</a>, or <a class="link" href={to("docs/migrate/overview/")}>bring the labs you have</a> from another platform.</p>
+      <p class="text">Open <code>http://</code> and the server's address in the app or in any Chromium-based browser, such as Chrome or Edge. The first account is <code>admin</code> with the password <code>twinax</code>; you choose a new password right away. Then <a class="link" href={to("docs/start/first-lab/")}>build your first lab</a>, or <a class="link" href={to("docs/migrate/overview/")}>bring the labs you have</a> from another platform.</p>
     </div>
   </section>
 
@@ -69,7 +102,7 @@ const systems = [
       <pre tabindex="0"><code>{`openssl pkeyutl -verify -pubin -inkey twinax-release.pem -rawin \\
   -in SHA256SUMS -sigfile SHA256SUMS.sig
 sha256sum -c --ignore-missing SHA256SUMS`}</code></pre>
-      {out && <details><summary>SHA-256 of each package</summary><dl>{packages.map((p) => <><dt>{p.name}</dt><dd><code>{p.sha256}</code></dd></>)}</dl></details>}
+      {out && <details><summary>SHA-256 of each file</summary><dl>{packages.map((p) => <><dt>{p.name}</dt><dd><code>{p.sha256}</code></dd></>)}</dl></details>}
     </div>
   </section>
 
@@ -89,7 +122,7 @@ sha256sum -c --ignore-missing SHA256SUMS`}</code></pre>
   .step h2 { font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.25rem); }
   h3 { margin: 32px 0 12px; font-size: 1.25rem; } h3:first-child { margin-top: 0; }
   .scroll table { margin-top: 20px; min-width: 560px; font-size: 1.125rem; }
-  .scroll th[scope=row] { font-weight: 500; } .after { margin-top: 20px; } .text + pre { margin-top: 20px; }
+  .scroll th[scope=row] { font-weight: 500; } .after { margin-top: 20px; } .size { display: block; color: var(--text-2); font-weight: 400; } .text + pre { margin-top: 20px; }
   details { margin-top: 28px; } summary { min-height: 44px; font-weight: 500; } dt { margin-top: 14px; font-size: 1.0625rem; } dd { margin: 4px 0 0; } dd code { white-space: normal; overflow-wrap: anywhere; font-size: .9375rem; padding: 0; background: none; border: 0; color: var(--text-2); }
   @media (max-width: 1023px) { .step { grid-template-columns: 1fr; } }
   @media (max-width: 599px) { .scroll table { min-width: 0; } .scroll thead { display: none; } .scroll tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }

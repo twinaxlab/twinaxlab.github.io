@@ -7,6 +7,8 @@ Under **Settings, Consoles**, choose **In my own terminal app**. Double-clicking
 
 ## The helper
 
+The [desktop app](/docs/start/desktop-app/) opens your programs by itself and needs no helper.
+
 Browsers open `telnet://` and `vnc://` links only when a program has registered for them. The helper does that:
 
 1. In **Settings, Consoles, Helper for this computer** download the pack for Windows or Linux.
@@ -37,7 +39,7 @@ ssh -p 2222 ana@192.168.1.10
 | **Ctrl+]** | Leave the console and come back |
 | `exit` | Sign out |
 
-It works from any SSH program, without the helper. The server needs the package `python3-asyncssh`, which the packages for Debian, Ubuntu and Fedora recommend, so it is normally there. If a firewall runs on the server, open [TCP 2222](/docs/admin/network/#ports).
+It works from any SSH program, without the helper. The server needs the package `python3-asyncssh`, which the packages recommend, so it is normally there. If a firewall runs on the server, open [TCP 2222](/docs/admin/network/#ports).
 
 ## Connect by hand
 

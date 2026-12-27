@@ -13,7 +13,7 @@ Double-click a running device, or right-click it and choose **Console**. The con
 
 ## The record
 
-A console keeps everything the device has printed since it started, even while nobody was watching. Scroll up to read the boot messages, or open **Console record** for earlier boots. The server keeps the newest 4 MB of each boot and 16 MB for each device. You can turn recording off for a lab, or delete a record.
+A console keeps everything the device has printed since it started, even while nobody was watching. Scroll up to read the boot messages; a tab holds 5,000 lines. The server keeps the newest 4 MB of each boot and 16 MB for each device; a program reads earlier boots through the [API](/docs/automation/api-reference/). **Recording**, above the console, turns the record off for the whole lab or deletes the one of this device.
 
 A small mark on a device means its console printed something you have not seen.
 

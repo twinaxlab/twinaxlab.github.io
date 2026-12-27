@@ -5,7 +5,7 @@ description: "Read the logs of every machine, and see what uses the processor an
 
 ## Logs
 
-**Settings, Logs** shows the logs of the server and of each machine. Choose the machine and the log, or search. The view follows new lines as they come.
+**Settings, Logs** shows the logs of the server and of each machine. Choose the machine and the log, or search. **Follow** shows new lines as they come.
 
 In a terminal:
 

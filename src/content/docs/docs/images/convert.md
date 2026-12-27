@@ -25,8 +25,12 @@ Remove what must be unique before saving: SSH keys, machine IDs, licences and th
 
 ## Open a disk
 
-**Disk files**, on a stopped device or an image, lets you browse the disk, read and edit text files, and upload or download files. It is the quickest way to repair a guest that no longer boots.
+**Disk files**, on a stopped device or an image, lets you browse the disk, read and edit text files, and upload or download files of up to 512 KB. It is the quickest way to repair a guest that no longer boots.
 
 ## Shrink
 
 **Images**, an image, **Shrink** compresses it and keeps every byte the device sees. **Also drop the free space inside its filesystems** saves more; the server offers it when no lab uses the image.
+
+## Remove
+
+**Images**, an image, **Remove** deletes an image that no device needs. Every machine of the cluster deletes its copy within ten minutes, and the space is free again.

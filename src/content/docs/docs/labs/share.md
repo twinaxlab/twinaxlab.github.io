@@ -27,7 +27,7 @@ The lab's owner and the administrators can always use it. **Remove the list** go
 
 ## Folders
 
-Every account can have its own folder. The folder **Shared** is there for everyone, including people limited to their own folder. **People, Works with** gives one account access to another's labs, for a teacher and an assistant or for two colleagues.
+Every account can have its own folder. The folder **Shared** is there for everyone, including people limited to their own folder. **People, Works with** joins two accounts, such as a teacher and an assistant: a lab one of them runs is the same running copy for the other. It opens no folder, so keep the labs of people limited to their own folder in **Shared**.
 
 ## What each role can do
 

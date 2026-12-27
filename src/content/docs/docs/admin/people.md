@@ -9,7 +9,7 @@ Open **People** and choose **New account**. A name and a password of at least 8 
 
 | Role | Labs | Images and server |
 |---|---|---|
-| **Administrator** | Everything | Everything |
+| **Admin** | Everything | Everything |
 | **Editor** | Creates, changes and runs labs | No server settings |
 | **User** | Opens and runs labs, uses consoles, runs checks | No |
 

@@ -12,7 +12,7 @@ On the **Labs** page choose **New lab**, call it `first-lab` and choose **Create
 ## Add the devices
 
 1. Choose **Device** in the row above the drawing. The list of devices opens.
-2. Find **FRR router**. The first time, its tile says **Get**: choose it, and the server downloads the image.
+2. Find **FRR router**. The first time, its tile says **Needs its image**: click it, choose **Pull it**, and the server downloads the image.
 3. Place two routers next to each other and rename them `R1` and `R2`: right-click a device, then **Rename**.
 4. Add two PCs, **PC simulator**, and place one under each router. Call them `PC1` and `PC2`.
 

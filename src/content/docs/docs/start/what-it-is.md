@@ -9,7 +9,7 @@ twinax lab runs the operating systems of routers, switches, firewalls and server
 
 - **The server** (`twinax-master`) serves the web app, keeps your labs, images and accounts, and decides where each device runs.
 - **The machine software** (`twinax-agent`) runs the devices. The server has it too, so one machine is enough to begin. Install it on more machines when you want more room.
-- **The app** opens in the browser. There is nothing to install on your computer.
+- **The app** opens in the browser, with nothing to install, or in its own window with the [desktop app](/docs/start/desktop-app/) for Windows and Linux.
 
 ## What runs in a lab
 

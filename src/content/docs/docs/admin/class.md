@@ -34,8 +34,8 @@ Students choose **Check my work** in the workbook as often as they like. Each ta
 ## An exam
 
 1. Give each student a copy with the tasks and checks of the exam, and [lock the lab](/docs/labs/editor/#lock-a-lab) if the drawing must stay as it is.
-2. Set a [timer](/docs/practice/groups-and-timer/#timer) in the lab. The remaining time is on screen, and at zero the devices stop.
-3. Read the result in each lab: the workbook keeps the last runs of its checks, and **Activity** lists who did what and when, for 90 days.
+2. Set a [timer](/docs/practice/groups-and-timer/#timer) in each student's lab. The student sees the remaining time in the workbook and cannot change it. At zero the devices stop.
+3. Read the result in each lab, also after its devices have stopped: **Activity** keeps the score of each **Check my work**. It also lists who did what and when, for 90 days.
 
 ## Start again for the next group
 

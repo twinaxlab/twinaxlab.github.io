@@ -12,7 +12,7 @@ Report problems on [GitHub](/community/). A good report has:
 
 ## The bug report file
 
-**Settings, System, Bug report** downloads a ZIP with versions, service states and the recent logs of every machine. Names of accounts and machines, addresses, passwords and keys are taken out. Open it before you attach it, to see what you send.
+**Settings, System, Bug report** downloads a `.tar.gz` file with versions, service states and the recent logs of every machine. Names of accounts, machines and labs, addresses, passwords and keys are taken out. Open it before you attach it, to see what you send.
 
 ## Labs and images
 

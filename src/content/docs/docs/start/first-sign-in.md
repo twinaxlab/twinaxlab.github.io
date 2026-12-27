@@ -7,6 +7,14 @@ description: "Open the app, change the default password and create accounts."
 2. Sign in as `admin` with the password `twinax`. The sign-in page shows both until you change the password.
 3. Choose your own password. The app asks for it before anything else opens.
 
+If you forget the administrator password, run this as root on the server. It asks for a new one:
+
+```sh
+python3 /opt/twinax/accounts.py admin admin
+```
+
+The last word is the account's name.
+
 You are on the **Labs** page. The column on the left leads to the other places:
 
 | Place | What you do there |

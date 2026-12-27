@@ -26,20 +26,21 @@ For a project that is already on the server's disk, choose **A path on this serv
 | In GNS3 | In twinax lab |
 |---|---|
 | QEMU VM | The same machine, with its own disk, memory, processors, network cards and MAC addresses |
-| Dynamips c1700, c3725, c7200 | Dynamips, with its NVRAM and flash files |
+| Dynamips c1700 (chassis 1710), c3725, c7200 | Dynamips, with its NVRAM and flash files |
 | IOU | IOL, with its NVRAM |
 | Docker | A container with its volumes. Its image is fetched after the import |
 | VPCS | PC simulator, with its startup file |
 | Ethernet switch, hub, Frame Relay and ATM switch | The same, built in |
 | Cloud and NAT | A cloud on the same card, if the new server has it. Otherwise a network inside the lab |
-| Notes, shapes and pictures | On the drawing |
+| Notes and shapes | On the drawing |
 
 Your configurations come with the devices, because they are saved on those disks.
 
 ## What does not
 
 - Nodes of VirtualBox, VMware and TraceNG
-- Dynamips platforms other than the three above, such as 2600 and 3745
+- Dynamips platforms and chassis other than those above, such as 2600, 3745 and 1721
+- Pictures on the drawing
 - The running memory of a device: it starts from its disk
 
 The list names each one before you copy.

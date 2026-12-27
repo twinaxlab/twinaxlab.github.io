@@ -19,12 +19,24 @@ The **Labs** page has two buttons, **Import** and **Move labs here**. Which one 
 | `.unl` | Import | A lab from EVE-NG or PNETLab |
 | `.zip`, `.tar.gz` | Import | An archive of `.unl` or twinax labs, with their folders |
 | `.yml` | Import | A netlab topology. Devices, addresses and OSPF are planned from it |
+| `.yaml` | Import | A lab exported from Cisco Modeling Labs (CML) |
 | `lab.conf` | Import | A Kathará lab, with its machines and links |
 | `.json` | Import | A lab written for the API |
 | `.gns3project` | Move labs here | A portable GNS3 project, with the disks inside it |
 | `.clab.yml` | Move labs here | A containerlab topology |
 
-A file can be up to 200 MB. If something could not be taken over, the app names it after the import.
+With **Import** a file can be up to 200 MB; **Move labs here** has no such limit. If something could not be taken over, the app names it after the import.
+
+## Cisco Modeling Labs
+
+Export the lab in CML and import its `.yaml` file on the Labs page. The devices, their links and their startup configs come with it, and the memory and processors the file sets.
+
+- The images do not come: [upload yours](/docs/images/upload/) for the device types the lab uses.
+- An external connector becomes a NAT network.
+- Notes, drawings, and the delay and loss of a link stay in the file.
+- What a device saved on its disk is not in the file.
+
+A device type twinax lab does not have is left out and named after the import. twinax lab does not write CML files.
 
 ## Move a whole server
 

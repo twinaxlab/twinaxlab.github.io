@@ -1,44 +1,72 @@
 [
  {
-  "name": "twinax-agent-0.9.5-1.noarch.rpm",
+  "name": "twinax-agent-0.10.7-1.noarch.rpm",
   "part": "machine",
   "kind": "rpm",
-  "size": 2801622,
-  "sha256": "9f7b6677a67779f73fcacbccd21f43fc02cee359e442fef7d8e6958e49d9b2ab"
+  "size": 2825268,
+  "sha256": "5b4dacff75c39472f7488eb657f66cd98d0e8a777a75540df22f43eb2c71956f"
  },
  {
-  "name": "twinax-agent-0.9.5.tar.gz",
+  "name": "twinax-agent-0.10.7.tar.gz",
   "part": "machine",
   "kind": "tar",
-  "size": 4415138,
-  "sha256": "697a8bfd2286a55ff709d98aec11c52aeeb242409c57770d7cad668d2e99ae33"
+  "size": 3542611,
+  "sha256": "bbf4222c839f5d703b584494b651005a06c7daf1005ca530bd005d10ef303e02"
  },
  {
-  "name": "twinax-agent_0.9.5_all.deb",
+  "name": "twinax-agent_0.10.7_all.deb",
   "part": "machine",
   "kind": "deb",
-  "size": 2668140,
-  "sha256": "f2b18d3f167b04902c85988e19e27f6c5660f80e103026eee45422bb8e8b58dd"
+  "size": 2696912,
+  "sha256": "8840da5d777c15619b2733e3e42071e15c5fcb4f9856559a5280402cfd0e5a47"
+ },
+ {
+  "name": "twinax-lab-all-in-one-1.0.run",
+  "part": "all",
+  "kind": "run",
+  "size": 18712163,
+  "sha256": "619e39ad77804f26fd54bad34c505a1ad27fe4b8015d52d49d0d9bffc2c72539"
+ },
+ {
+  "name": "twinax-lab-desktop-1.0.run",
+  "part": "app",
+  "kind": "run",
+  "size": 3853845,
+  "sha256": "8d3778eb66c5d1493745c1960fc03fdfc789a1ad9bc78896e5b6a860a2d6e304"
+ },
+ {
+  "name": "twinax-lab-desktop-member-1.0.run",
+  "part": "member",
+  "kind": "run",
+  "size": 9383487,
+  "sha256": "5ecaf4b6c5cf61949b0dd979e9c683d9003827b92be28c97f85d976591dec4b7"
+ },
+ {
+  "name": "twinax-lab-setup-1.0.exe",
+  "part": "windows",
+  "kind": "exe",
+  "size": 2049091,
+  "sha256": "c79711bbbaf673875d66a79547f37bfc798e7fcf1ca422dd687faf607ae7ab35"
  },
  {
   "name": "twinax-master-1.0-1.noarch.rpm",
   "part": "server",
   "kind": "rpm",
-  "size": 4733091,
-  "sha256": "5e2a9d41121d393fc839dee01574e2fe55ff212c71fd0ae7c55d4d4267fe32c3"
+  "size": 4857451,
+  "sha256": "78c34341de76dd80d770553d8dcb8484d448c95f5a9e451c79811bd6c7b48f23"
  },
  {
   "name": "twinax-master-1.0.tar.gz",
   "part": "server",
   "kind": "tar",
-  "size": 6513248,
-  "sha256": "ad46c34d0d3450a2d365aa1da16aecce77cd3d7e6067a4ffab58f16666ce73b3"
+  "size": 6698711,
+  "sha256": "9aad32634c2c86f8c8cbe3295884013d1453ff31d2a7fe16ded8abd7a307888c"
  },
  {
   "name": "twinax-master_1.0_all.deb",
   "part": "server",
   "kind": "deb",
-  "size": 4341552,
-  "sha256": "e021efd2c4ab4cdc7523a85bb97687bbe56fad0a4d3b6a482bc600134fbc55d5"
+  "size": 4468972,
+  "sha256": "6859d28349362d7eba0bd2f18248cdf228518c48c955e8c7a5d88b41982d30cd"
  }
 ]

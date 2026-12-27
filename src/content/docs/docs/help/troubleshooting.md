@@ -3,7 +3,7 @@ title: "Troubleshooting"
 description: "Find what is wrong when the app, a device or a connection does not work."
 ---
 
-Start with the message. The status line at the bottom of a lab says why a device did not start, and **Activity** at the side lists what happened.
+Start with the message. The reason a device did not start is under its name, and **Activity** at the side lists what happened.
 
 ## The app does not open
 
@@ -25,7 +25,7 @@ See [Start problems](/docs/help/start-problems/).
 
 1. Press Enter. Many devices wait for it.
 2. Wait. Large images take several minutes to reach their prompt; the light on the device changes when it is ready.
-3. Check the console kind in its properties. Windows and graphical installers need a screen.
+3. Check the console kind in its details. Windows and graphical installers need a screen.
 
 ## Two devices do not reach each other
 

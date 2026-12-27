@@ -42,7 +42,7 @@ topology:
 | Key | Holds |
 |---|---|
 | `version` | The version of the format, `1` |
-| `id` | The lab's own identity. It stays the same when you rename the lab |
+| `id` | The lab's own identity. It stays the same when you rename the lab. A lab made from the file gets an id of its own |
 | `name`, `meta` | Name, author, description and other details |
 | `topology.nodes` | Devices with type, image, memory, position and ports |
 | `topology.links` | Cables between two ports |

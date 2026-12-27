@@ -1,6 +1,6 @@
 ---
 title: "Move to twinax lab"
-description: "Bring labs, images, accounts and device disks from EVE-NG, PNETLab, GNS3, containerlab or netlab."
+description: "Bring labs, images, accounts and device disks from EVE-NG, PNETLab, GNS3, containerlab or netlab, and lab files from Cisco Modeling Labs."
 ---
 
 You can bring one lab or a whole server. The old one is only read, so it stays as it was and you can go back to it.
@@ -12,6 +12,7 @@ You can bring one lab or a whole server. The old one is only read, so it stays a
 | GNS3 2.2 or 3 | Projects with device disks, configs and images | [From the server or a file](/docs/migrate/gns3/) |
 | containerlab topology | Containers, cEOS and virtual machines, links, startup configs | [Import the file](/docs/migrate/containerlab-and-netlab/) |
 | netlab topology | Devices, links and address pools | [Import the file](/docs/migrate/containerlab-and-netlab/#netlab) |
+| Cisco Modeling Labs (CML) lab file | Devices, links, startup configs | [Import the file](/docs/labs/import-export/#cisco-modeling-labs) |
 
 ## A good order
 

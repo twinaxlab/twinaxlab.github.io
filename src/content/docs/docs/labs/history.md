@@ -15,7 +15,7 @@ Write what changed and choose **Save a version**. Turn on **Read the running con
 
 Under **Copy on a Git server**:
 
-- **GitHub**: choose **Connect GitHub**, enter the code it shows on github.com, then **Create private repository**.
+- **GitHub**, for administrators: choose **Connect GitHub**, enter the code it shows on github.com, then **Create private repository**. The server needs GitHub's own program for this, the package `gh`.
 - **Another server**: enter an address such as `git@server:you/labs.git`, choose **Save address**, and add the key the app shows to that server, with the right to write.
 
 **Send a version each time the lab is saved** keeps the copy up to date by itself.

@@ -7,6 +7,7 @@ export const getStaticPaths = () => labs.map((l) => ({ params: { slug: l.slug },
 const { l } = Astro.props;
 const next = labs[(labs.findIndex((x) => x.slug === l.slug) + 1) % labs.length];
 const kinds = Object.entries(l.devices.reduce((a, d) => ({ ...a, [d.kind]: [...(a[d.kind] ?? []), d.name] }), {} as Record<string, string[]>));
+const fetches = ["FRR router", "Linux host"].filter((k) => l.devices.some((d) => d.kind === k)).join(" and ");
 ---
 <Page title={`${l.title}: twinax lab`} description={l.what}>
   <header class="page-head wrap">
@@ -37,7 +38,7 @@ const kinds = Object.entries(l.devices.reduce((a, d) => ({ ...a, [d.kind]: [...(
       <h2>Images</h2>
       <p>{l.images ?? "No vendor image needed."}</p>
       <h2>Open it</h2>
-      <p>On the Labs page of twinax lab press <strong>Import</strong>, pick the file and press <strong>Start all</strong>. <a class="link" href={to("docs/labs/import-export/")}>More on importing</a></p>
+      <p>On the Labs page of twinax lab press <strong>Import</strong> and pick the file.{fetches && <> On a new server, choose <strong>Missing images</strong> at the bottom and press <strong>Get it</strong>: your server fetches the free {fetches} image.</>} Then press <strong>Start all</strong>. <a class="link" href={to("docs/labs/import-export/")}>More on importing</a></p>
       <h2>Next lab</h2>
       <p><a class="link" href={to(`labs/${next.slug}/`)}>{next.title}</a></p>
     </aside>

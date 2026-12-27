@@ -1,13 +1,14 @@
 ---
 import Text from "../layouts/Text.astro";
 import { site } from "../site.mjs";
+// Read against the product for version 1.0. scripts/public.py stops the site until this names the version going out: before
+// changing it, take out what is built (it goes in data/releases.mjs) and put in what was decided since.
 ---
 <Text title="Roadmap" line="What we are working on after this version.">
   <h2>Next</h2>
   <ul>
-    <li><strong>Desktop app</strong> for Linux and Windows, with the same labs as the browser.</li>
     <li><strong>Firefox</strong> support.</li>
-    <li><strong>More import formats</strong>, and closer matches for the ones there are.</li>
+    <li><strong>Imports that bring more</strong>: notes, drawings and link delay from Cisco Modeling Labs, BGP and VLANs from netlab.</li>
     <li><strong>MCP server</strong>, so an assistant can read and run your labs with your permission.</li>
     <li><strong>More tested devices</strong>, ours and the ones you <a href={`${site.source}/issues/new?template=device_report.yml`}>report</a>.</li>
   </ul>

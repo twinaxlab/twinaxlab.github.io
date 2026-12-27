@@ -1,6 +1,6 @@
 // The documentation's tree: group, folder, pages in reading order. A page named here with no file, or a file not named here, stops the build.
 export const tree = [
-  ["Start", "start", ["what-it-is", "requirements", "install", "virtual-machine", "first-sign-in", "first-lab"]],
+  ["Start", "start", ["what-it-is", "requirements", "install", "desktop-app", "virtual-machine", "first-sign-in", "first-lab"]],
   ["Migrate", "migrate", ["overview", "eve-ng-and-pnetlab", "gns3", "containerlab-and-netlab"]],
   ["Labs", "labs", ["manage", "editor", "drawing", "import-export", "save-points", "history", "share", "appearance"]],
   ["Devices", "devices", ["add", "settings", "startup-configs", "config-sets", "snapshots", "containers", "switches", "chassis", "your-own-type", "contribute"]],

@@ -18,6 +18,7 @@ Choose **Lab, Restore save point** and **Restore** beside the one you want. The 
 ## Good to know
 
 - A save point belongs to the devices on this server. Devices that run on another machine of a cluster are not part of it.
+- A running virtual machine stands still while its memory is written, longer on a busy server. A routing neighbour whose hold time runs out meanwhile, such as 40 seconds in OSPF, drops the session and builds it again by itself.
 - To save one device only, take a [snapshot](/docs/devices/snapshots/).
 - Save points take disk space. Delete old ones from the same list.
 - For configurations in text form, use the [lab's history](/docs/labs/history/) or a [config set](/docs/devices/config-sets/).

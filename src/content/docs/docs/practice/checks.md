@@ -15,12 +15,12 @@ Open **Lab, Workbook, Checks** and choose **Add a check**.
 
 ## Command checks
 
-The text to look for is a word or a regular expression:
+The text to look for is a word or a regular expression, where `^` and `$` are the ends of a line:
 
 | Command | Text |
 |---|---|
 | `show ip ospf neighbor` | `FULL` |
-| `show ip bgp summary` | `10\.0\.12\.2 .* [0-9]+$` |
+| `show ip bgp summary` | `10\.0\.12\.2 .*:\d\d +\d+` |
 | `show spanning-tree vlan 10` | `This bridge is the root` |
 
 Checks only read. Commands have to begin with `show`, `ping`, `traceroute`, `display` or `get`; anything that could change a device is refused.

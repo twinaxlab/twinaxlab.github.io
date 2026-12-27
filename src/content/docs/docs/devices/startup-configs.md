@@ -17,7 +17,7 @@ Turn on more FRRouting protocols in `daemons`: change `vrrpd=no` to `vrrpd=yes`,
 
 ## Generate them
 
-**Configs, Config sets, Plan the addresses** writes a startup config for every device that has none: host name, port descriptions and an address on each cable. Choose the ranges, choose `/30` or `/31` between routers, and look at the **Preview** before you apply it. **Route the whole lab (OSPF)** adds OSPF area 0 on every addressed router port.
+**Configs, Config sets, Day-0 files, Plan the addresses** writes a startup config for every device that has none: host name, port descriptions and an address on each cable. Choose the ranges, choose `/30` or `/31` between routers, and look at the **Preview** before you choose **Write to N devices**. **Route the whole lab (OSPF)** adds OSPF area 0 on every addressed router port.
 
 It never writes passwords or users.
 

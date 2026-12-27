@@ -19,7 +19,7 @@ Each part has its own image, under its own type name. Both parts of a vMX have t
 | vMX | `vmxvcp-<version>` with the VCP's disks, `vmxvfp-<version>` with the VFP's disk |
 | SR OS | `timoscpm-ng-<version>`, or `timoscpm-<version>` for older releases. The line cards use it too |
 
-SR OS also needs a licence from Nokia, in the device's **Properties**. Nokia ties it to the UUID of the machine: enter the one your licence names under **Machine UUID**.
+SR OS also needs a licence from Nokia, in the device's **Details**. Nokia ties it to the UUID of the machine: enter the one your licence names under **Machine UUID**.
 
 ## Use it
 
@@ -27,4 +27,4 @@ SR OS also needs a licence from Nokia, in the device's **Properties**. Nokia tie
 - **Part consoles** at the side open the others, for a card that does not come up.
 - Start, stop, wipe and snapshots act on the whole device.
 
-The parts need memory of their own, so look at the sum in the device's properties before you place several.
+The parts need memory of their own, so look at the sum in the device's details before you place several.

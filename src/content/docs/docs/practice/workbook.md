@@ -7,9 +7,9 @@ Open **Lab, Workbook**. The first tab holds the tasks of the lab. Each has a tit
 
 ## Write a task
 
-1. Choose **Edit**, then **Add a task**.
+1. Choose **Write the first task**. In a workbook that has tasks, choose **Edit**, then **Add a task**.
 2. Give it a **Title** and write **What to do**.
-3. For a check, pick a **Device**, a command such as `show ip route`, and the text the answer must hold.
+3. For a check, choose **Add a check** and pick a **Device**, a command such as `show ip route`, and the text the answer must hold.
 4. **Save workbook**.
 
 ## Work through it

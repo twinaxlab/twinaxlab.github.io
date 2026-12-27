@@ -22,10 +22,10 @@ If the ports do not come up, change the network card. If the boot stops, give it
 
 ## 3. Send it
 
-On the **Images** page find your type and choose **Export**. You get one YAML file. Then pick one:
+Under **Images, Device types** find your type and choose **Export**. You get one YAML file. What you changed on the device in step 2 is not in it: write it under `defaults`, `qemu_nic` for the network card and `ram` for the memory. Then pick one:
 
 - **The form.** Open a [device report](https://github.com/twinaxlab/twinax-lab/issues/new?template=device_report.yml), tick what worked in step 2, and paste the file into it. We add the device and thank you by name in the release notes.
-- **A pull request.** Put the file in `twinax/devices/`, named after the type, and run its test:
+- **A pull request.** Put the file in `twinax/devices/`, named after the type, and run its test. It needs PyYAML (`python3-yaml` on Debian-based systems, `python3-pyyaml` on Red Hat-based ones):
 
 ```sh
 python3 -m unittest discover -s twinax/tests/unit -p test_devdefs.py

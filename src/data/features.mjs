@@ -26,7 +26,7 @@ export const features = [
       { h: "One file per lab", p: "In twinax lab a lab is a single YAML file with its topology, configs, drawing, workbook and cable settings. Read it, compare it in Git, or send it to a colleague." },
       { h: "Take labs elsewhere", p: "Write a lab as a GNS3 project, a containerlab or netlab topology, or a .unl file. twinax lab lists what the other format cannot hold.", shot: "export", alt: "The Lab menu with the lab file, PNG and SVG exports" },
     ],
-    list: ["Single .unl labs and archives of many", "Projects that use several GNS3 computes", "Clouds matched to the new server's networks", "Example labs from known authors, fetched on request", "Pictures as PNG or SVG"],
+    list: ["Single .unl labs and archives of many", "Lab files from Cisco Modeling Labs", "Projects that use several GNS3 computes", "Clouds matched to the new server's networks", "Example labs from known authors, fetched on request", "Pictures as PNG or SVG"],
     docs: [["Move to twinax lab", "migrate/overview"], ["From EVE-NG or PNETLab", "migrate/eve-ng-and-pnetlab"], ["From GNS3", "migrate/gns3"], ["From containerlab or netlab", "migrate/containerlab-and-netlab"], ["Import and export", "labs/import-export"], ["The lab file", "how-it-works/lab-file"]],
   },
   {
@@ -34,7 +34,7 @@ export const features = [
     line: "Every console opens in the browser, with everything it printed since boot.",
     home: "Text consoles, VNC screens and RDP desktops open next to the topology. A text console holds everything the device printed since it started, so the boot messages are there even if you open it an hour later.",
     parts: [
-      { h: "Text consoles with their history", p: "Open one tab per device, show two at once, or give a console its own window. The record is kept for each boot, so you can go back to what a router said before it reloaded.", shot: "console-record", alt: "The record of a router console from its first boot message" },
+      { h: "Text consoles with their history", p: "Open one tab per device, show two at once, or give a console its own window. Each keeps what the device printed since it started, even while nobody was watching.", shot: "console-record", alt: "The record of a router console from its first boot message" },
       { h: "Screens and desktops", p: "Firewalls, servers and Windows guests open with their screen over VNC, or their own desktop over RDP, in the same place as a console.", shot: "screen", alt: "The sign-in screen of a Red Hat server open beside the lab" },
       { h: "Your own terminal", p: "Use the terminal, VNC viewer or RDP client installed on your computer. A helper for Windows and Linux opens the links straight from the lab." },
     ],

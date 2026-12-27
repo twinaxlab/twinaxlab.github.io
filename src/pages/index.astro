@@ -2,7 +2,6 @@
 import Page from "../layouts/Page.astro";
 import HeroFilm from "../components/HeroFilm.astro";
 import Shot from "../components/Shot.astro";
-import Cable from "../components/Cable.astro";
 import Needs from "../components/Needs.astro";
 import LabList from "../components/LabList.astro";
 import { features, onHome } from "../data/features.mjs";
@@ -16,8 +15,8 @@ const FROM = [
   ["GNS3 2.2 and 3", "Projects from the server or a file, with the disks, configs and images of their devices."],
   ["containerlab", "Containers, cEOS and virtual machines, with their links and startup configs."],
   ["netlab", "Devices, links and address pools. twinax lab plans the addresses and OSPF."],
+  ["Cisco Modeling Labs", "A lab file, with its devices, links and startup configs."],
 ];
-const ENDS = [{ from: "BR-A e0/1", to: "WAN-1 e0/0" }, { from: "WAN-1 e0/2", to: "CORE-1 Eth1" }, { from: "WAN-2 e0/2", to: "CORE-1 Eth2" }];   // three cables of the lab in the pictures
 ---
 <Page title="twinax lab: network emulation platform" description="Free, open source network emulation platform. Build labs from real network images on your own Linux servers and work on them in your browser.">
   <section class="hero wrap">
@@ -68,7 +67,6 @@ const ENDS = [{ from: "BR-A e0/1", to: "WAN-1 e0/0" }, { from: "WAN-1 e0/2", to:
         </div>
       </div>
       <div class="pic">
-        {i % 2 === 0 && <Cable {...ENDS[i / 2]} />}
         <Shot name={f.shot} alt={f.alt} sizes={i % 2 ? "(max-width: 1023px) 90vw, 800px" : undefined} />
       </div>
     </section>
@@ -101,7 +99,7 @@ const ENDS = [{ from: "BR-A e0/1", to: "WAN-1 e0/0" }, { from: "WAN-1 e0/2", to:
     <div class="wrap">
       <div class="head">
         <h2>Labs to start with</h2>
-        <p class="text">Download the file, import it and start. Each lab has its tasks, and checks that tell you when it works.</p>
+        <p class="text">Download the file, import it, get its free images once and start. Each lab has its tasks, and checks that tell you when it works.</p>
       </div>
       <LabList most={6} />
       <a class="link after" href={to("labs/")}>See all labs</a>
@@ -147,6 +145,7 @@ const ENDS = [{ from: "BR-A e0/1", to: "WAN-1 e0/0" }, { from: "WAN-1 e0/2", to:
   .what p { font-size: clamp(1.1875rem, 1.5vw, 1.375rem); line-height: 1.55; color: var(--text-2); max-width: 40em; } .what p + p { margin-top: 20px; }
   .more, .after, .devices > .link, .last .link { display: inline-block; margin-top: 20px; }
   .move table { margin-top: 48px; font-size: 1.1875rem; } .move th[scope="row"] { color: var(--text); }
+  .above .pic { margin-top: 48px; }
   .beside { display: grid; grid-template-columns: 4fr 8fr; gap: 32px 64px; align-items: center; }
   .beside .head { grid-template-columns: 1fr; }
   .beside.left { grid-template-columns: 8fr 4fr; } .beside.left .head { order: 2; }

@@ -3,13 +3,12 @@ title: "Add a device"
 description: "Choose a type, place it and set how many ports and how much memory it gets."
 ---
 
-Choose **Device** above the drawing. The list holds every type the server knows. Search by name, vendor or kind, click a tile, then click the drawing.
+Choose **Device** above the drawing. The list holds every type whose image is on the server, and the free types whose image the server can fetch. Search by name or kind. Click a tile to add the device, or drag it to its place. Any other type joins the list when you [upload its image](/docs/images/upload/).
 
 | The tile shows | What to do |
 |---|---|
-| Nothing special | The image is here. Place the device |
-| **Needs its image** | [Upload the image](/docs/images/upload/) under the right name |
-| **Get** | The server fetches a free image, or tells you where the vendor offers it |
+| Its size, or nothing | The image is here. Add the device |
+| **Needs its image** | Click it. The server fetches the free image, or tells you where its maker offers it |
 
 ## The types that need no vendor image
 
@@ -57,4 +56,4 @@ network-interfaces: |
 
 ## Several at once
 
-**Duplicate** on a device makes a copy with the same settings. Select several devices to start, stop, wipe or delete them together.
+**Duplicate** on a device makes a copy with the same settings. Select several devices to start or stop them together from the right-click menu, or to delete them with the **Delete** key. **Lab, Wipe all** wipes the whole lab.

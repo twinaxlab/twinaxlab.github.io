@@ -14,8 +14,8 @@ export TWINAX_TOKEN=evp_...
 
 | Command | What it does |
 |---|---|
-| `deploy lab.yaml` | Creates a lab from a file. `--start` starts it, `--wait 300` waits until every device answers, `--replace` overwrites one of the same name |
-| `apply lab.yaml` | Makes a lab match a file: creates it, or changes only what differs. `--dry-run` says what would change, `--lab /folder/name` names the lab |
+| `deploy lab.yaml` | Creates a lab from a file and prints its id. `--start` starts it, `--wait 300` waits until every device answers, `--replace` deletes the one of the same name first, with its save points and history |
+| `apply lab.yaml` | Makes a lab match a file: creates it, or changes only what differs. `--dry-run` says what would change, The lab is the one with the file's name in the top folder, unless `--lab /folder/name` names another |
 | `export mylab -o lab.yaml` | Writes a lab to a file |
 | `ready mylab --wait 120` | Waits until every device answers |
 | `check mylab checks.json` | Runs commands on devices and compares the answers |
@@ -32,7 +32,7 @@ It exits with 0 on success, 1 on a failure and 2 on a mistake in the command.
 Export the lab, keep the file in Git, and change it there. `apply` brings the lab in line with the file, also while it runs. Devices the file does not change keep running; a device whose change needs a stop is stopped, changed and started again.
 
 ```sh
-./twinax export site -o site.yaml
+./twinax export site -o site.yaml       # the lab /site
 # change site.yaml
 ./twinax apply site.yaml --dry-run
 ./twinax apply site.yaml

@@ -7,13 +7,13 @@ Containers start in a second or two and use little memory. twinax lab pulls and 
 
 ## Get an image
 
-Open **Images**, type a name under **Search Docker Hub** and choose **Install**. For another registry, write the full name, such as `quay.io/frrouting/frr:10.2.1`. A private registry needs a sign-in: **Images, More, Private registries**.
+Open **Images**, choose **Containers**, type a name, choose **Search**, then **Install**. For another registry, write the full name, such as `quay.io/frrouting/frr:10.2.1`. A private registry needs a sign-in: **Images, More, Private registries**.
 
 An image saved to a file with `docker save` can be uploaded like any other.
 
 ## Use it
 
-Add a **Container from a Docker image** device and choose the image in its properties. Its ports are `eth0`, `eth1` and so on. The console is the program the image starts. **Container shell** opens a shell beside it.
+Add a **Container from a Docker image** device and choose the image in its details. Its ports are `eth0`, `eth1` and so on. The console is the program the image starts. **Container shell** opens a shell beside it.
 
 Give it an address in its startup config, or from its shell:
 

@@ -7,15 +7,17 @@ Firewalls with a graphical installer, Windows and desktop Linux open with their 
 
 | Console kind | What you get |
 |---|---|
-| **Screen (VNC)** | The display of the virtual machine, from the BIOS on |
-| **Screen (RDP)** | The remote desktop of the guest itself, once it is on in the guest |
-| **Screen (SPICE)** | The display, in a SPICE viewer on your computer |
+| **VNC** | The display of the virtual machine, from the BIOS on |
+| **RDP** | The remote desktop of the guest itself, once it is on in the guest |
+| **SPICE** | The same display. A SPICE viewer on your computer can open it too, where the machine's QEMU has SPICE |
 
-Choose the kind in the device's properties while it is stopped.
+The screen opens in the browser. A button above it opens it in [a program on your computer](/docs/consoles/own-programs/).
+
+Choose the kind in the device's details while it is stopped.
 
 ## Remote desktop
 
-For Windows, start with **Screen (VNC)**, install the system, turn on Remote Desktop and set a password. Then change the console to **Screen (RDP)**. It follows the size of your window and shares the clipboard.
+For Windows, start with **VNC**, install the system, turn on Remote Desktop and set a password. Then change the console to **RDP**. It follows the size of your window and shares the clipboard.
 
 ## Nothing on the screen
 
