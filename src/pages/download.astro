@@ -5,7 +5,7 @@ import packages from "../data/packages.json";
 import { site, to } from "../site.mjs";
 const out = !!site.released;
 if (out && !packages.some((p) => p.part === "server" && p.name.includes(`_${site.version}_`))) throw new Error("packages.json is of another version: run site/scripts/packages.py on the release's folder");
-const file = (n: string) => `${site.source}/releases/download/v${site.version}/${n}`;
+const file = (n: string) => `${site.source}/releases/download/${site.version}/${n}`;
 const size = (b: number) => `${(b / 1048576).toFixed(1)} MB`;
 const one = (part: string) => packages.find((p) => p.part === part)!;
 // what the reader has, what the file gives, how it is started
@@ -55,7 +55,7 @@ const systems = [
   <section class="wrap step">
     <h2>For a server</h2>
     <div>
-      <p class="text">A server needs both packages: <code>twinax-master</code> is the server and its web app, <code>twinax-agent</code> runs the devices. A second machine needs only <code>twinax-agent</code>. Each has its own version number.</p>
+      <p class="text">A server needs both packages: <code>twinax-master</code> is the server and its web app, <code>twinax-agent</code> runs the devices. A second machine needs only <code>twinax-agent</code>.</p>
       <div class="scroll" tabindex="0" role="region" aria-label="Packages">
         <table>
           <thead><tr><th scope="col">System</th><th scope="col">Package</th><th scope="col">Size</th></tr></thead>

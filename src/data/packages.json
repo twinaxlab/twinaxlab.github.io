@@ -1,72 +1,72 @@
 [
  {
-  "name": "twinax-agent-0.10.7-1.noarch.rpm",
+  "name": "twinax-agent-1.0-1.noarch.rpm",
   "part": "machine",
   "kind": "rpm",
-  "size": 2825268,
-  "sha256": "5b4dacff75c39472f7488eb657f66cd98d0e8a777a75540df22f43eb2c71956f"
+  "size": 2825316,
+  "sha256": "3a88cb937f1c3b4c324892b6fb3187815c1ff6d8c24016c021c85265f878adef"
  },
  {
-  "name": "twinax-agent-0.10.7.tar.gz",
+  "name": "twinax-agent-1.0.tar.gz",
   "part": "machine",
   "kind": "tar",
-  "size": 3542611,
-  "sha256": "bbf4222c839f5d703b584494b651005a06c7daf1005ca530bd005d10ef303e02"
+  "size": 3543030,
+  "sha256": "3119fa6bb4e2e19af62e8dde6f57e56d0596b1db81f22a9e64450631361381d8"
  },
  {
-  "name": "twinax-agent_0.10.7_all.deb",
+  "name": "twinax-agent_1.0_all.deb",
   "part": "machine",
   "kind": "deb",
-  "size": 2696912,
-  "sha256": "8840da5d777c15619b2733e3e42071e15c5fcb4f9856559a5280402cfd0e5a47"
+  "size": 2696856,
+  "sha256": "f735a85ff246eee3a338119ffc5ba56ba1eac3fa31c5004bad99bc1e13ad93f4"
  },
  {
   "name": "twinax-lab-all-in-one-1.0.run",
   "part": "all",
   "kind": "run",
   "size": 18712163,
-  "sha256": "619e39ad77804f26fd54bad34c505a1ad27fe4b8015d52d49d0d9bffc2c72539"
+  "sha256": "2b7786c789385e2e5c150491106fcd2f096374efad6c853c5ea79165e402a4e5"
  },
  {
   "name": "twinax-lab-desktop-1.0.run",
   "part": "app",
   "kind": "run",
   "size": 3853845,
-  "sha256": "8d3778eb66c5d1493745c1960fc03fdfc789a1ad9bc78896e5b6a860a2d6e304"
+  "sha256": "4fbf4e54069023afb127cf591583e6a7121726f286f9d3c859919ec9cd004458"
  },
  {
   "name": "twinax-lab-desktop-member-1.0.run",
   "part": "member",
   "kind": "run",
   "size": 9383487,
-  "sha256": "5ecaf4b6c5cf61949b0dd979e9c683d9003827b92be28c97f85d976591dec4b7"
+  "sha256": "51ab0b929e67bc936d361aa18d7160bdcd8cb42ab0b0c41874194f4468ff7723"
  },
  {
   "name": "twinax-lab-setup-1.0.exe",
   "part": "windows",
   "kind": "exe",
-  "size": 2049091,
-  "sha256": "c79711bbbaf673875d66a79547f37bfc798e7fcf1ca422dd687faf607ae7ab35"
+  "size": 2047933,
+  "sha256": "de71dee16daba1ce4e02680b31e2fd89e01d2bf0eebd8214b0bc98bf196450c8"
  },
  {
   "name": "twinax-master-1.0-1.noarch.rpm",
   "part": "server",
   "kind": "rpm",
-  "size": 4857451,
-  "sha256": "78c34341de76dd80d770553d8dcb8484d448c95f5a9e451c79811bd6c7b48f23"
+  "size": 4857570,
+  "sha256": "3048839693eab3ff32b89ce12579490ba9b7f09c2ca026f9465139c5092d8759"
  },
  {
   "name": "twinax-master-1.0.tar.gz",
   "part": "server",
   "kind": "tar",
-  "size": 6698711,
-  "sha256": "9aad32634c2c86f8c8cbe3295884013d1453ff31d2a7fe16ded8abd7a307888c"
+  "size": 6698678,
+  "sha256": "c8f9e4514fc419ff75d3690c1b1aa527be0765d30c55bb0b6e8bee7906003075"
  },
  {
   "name": "twinax-master_1.0_all.deb",
   "part": "server",
   "kind": "deb",
-  "size": 4468972,
-  "sha256": "6859d28349362d7eba0bd2f18248cdf228518c48c955e8c7a5d88b41982d30cd"
+  "size": 4468844,
+  "sha256": "057ef758167725a705430bf15e3074f148d60b0e3e9d31292d6f1191be1217de"
  }
 ]
