@@ -10,7 +10,7 @@ The server runs in a virtual machine as long as that machine can start virtual m
 - Any Debian-based, Ubuntu-based or Red Hat-based server system, 64-bit.
 - Half of your computer's processors and memory. 8 GB is a comfortable start.
 - A disk of 60 GB or more, on an SSD.
-- A bridged network card, so other computers can reach the server. NAT is enough if only your own computer does.
+- A bridged network card, so other computers can reach the server. In VMware, NAT is enough if only your own computer does. In VirtualBox, NAT hides the machine from your computer too: use bridged.
 
 ## Turn on nested virtualisation
 
