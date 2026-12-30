@@ -18,7 +18,7 @@ To have the desktop app on it too, run the member file instead: `sh twinax-lab-d
 
 ## 2. Add it
 
-On the server open **Machines**, choose **Add machine** and type its address, such as `192.168.1.20`. The two exchange certificates, and from then on every connection between them is encrypted and verified. The machine appears in the list with its processor, memory and devices.
+On the server open **Machines**, choose **Add machine** and type its address, such as `192.168.1.20`. The two exchange certificates, and control connections between them are encrypted from then on. Lab traffic and text consoles between them are not encrypted, so use a trusted network, or a [VPN between sites](/docs/admin/network/#machines-in-different-networks). The machine appears in the list with its processor, memory and devices.
 
 ![The Machines page with three machines](../../../../assets/shots/machines.png)
 

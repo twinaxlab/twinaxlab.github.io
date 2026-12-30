@@ -29,4 +29,4 @@ On one machine, a cable is a pair of virtual ports joined in the Linux kernel. B
 
 ## The machines
 
-The server and the machines talk over mutual TLS. Each has a certificate issued when it was added.
+Control connections between the server and the machines use mutual TLS. Each has a certificate issued when it was added. Lab traffic and text consoles between them are not encrypted, so use a trusted network, or a VPN between sites.

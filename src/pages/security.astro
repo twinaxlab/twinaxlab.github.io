@@ -22,7 +22,8 @@ import { site, to } from "../site.mjs";
 
   <h2>Where to run it</h2>
   <p>twinax lab is made for a network you trust: your own machines, a team, a classroom. Keep the server off the public internet and reach it over a VPN if you work remotely. The server answers over HTTPS as well as HTTP.</p>
-  <p>Roles and folders keep people's work apart. Traffic between the machines of a cluster is encrypted, and each machine proves who it is with its own certificate.</p>
+  <p>Roles and folders keep people's work apart.</p>
+  <p>Control connections between the machines of a cluster are encrypted, and each machine proves who it is with its own certificate. Lab traffic and text consoles between them are not encrypted, so use a trusted network, or a VPN between sites.</p>
 
   <h2>What runs with which rights</h2>
   <p>The three services run as root, and so do the devices they start. They create network interfaces, attach disks and give virtual machines direct use of the processor. Each device is a systemd unit of its own with a memory limit, visible in <code>systemctl</code> like any other.</p>

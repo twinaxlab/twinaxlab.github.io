@@ -114,7 +114,7 @@ export const features = [
     line: "Several Linux machines, one lab.",
     home: "Add another Linux machine by its IP address and labs can use its memory and processors. Devices are placed where there is room, and a running device can be moved to another machine.",
     parts: [
-      { h: "Added by IP address", p: "Install the machine package, then type its address in twinax lab. The two pair with certificates of their own, and no VPN is needed." },
+      { h: "Added by IP address", p: "Install the machine package, then type its address in twinax lab. The two pair with certificates of their own, and control connections between them are encrypted. Lab traffic and text consoles between them are not encrypted, so use a trusted network, or a VPN between sites." },
       { h: "Placed for you, or by you", p: "Start a lab and each device goes where there is free memory, close to its neighbours. Pin a device to a machine when it has to run there.", shot: "placement", alt: "The panel where a device is pinned to a machine or moved to another" },
       { h: "Room for the system", p: "Every machine keeps back memory and processor time that labs cannot use. A heavy lab slows down its own devices and leaves the server responsive." },
     ],
